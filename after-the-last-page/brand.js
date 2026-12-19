@@ -1,5 +1,6 @@
 /* Local theme, responsive navigation and edition-specific cover thumbnails. */
 (()=>{
+ if((location.pathname==='/'||location.pathname==='/index.html')&&/^(#shelf|#hangover|#trope|#books|#book-[a-z0-9-]+)$/.test(location.hash)){location.replace('/books.html'+location.hash);return;}
  const root=document.documentElement;let saved;try{saved=localStorage.getItem('atlp-theme');}catch{}
  if(saved==='dark'||saved==='light')root.dataset.theme=saved;else root.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
  function update(){const b=document.getElementById('theme-toggle');if(b){b.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';b.setAttribute('aria-label','Switch to '+(root.dataset.theme==='dark'?'light':'dark')+' mode');}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',root.dataset.theme==='dark'?'#211e29':'#fffcfa');}

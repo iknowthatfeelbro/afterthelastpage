@@ -18,7 +18,7 @@ def fmt(d): return date.fromisoformat(d).strftime('%B %d, %Y').replace(' 0',' ')
 def write(rel, text):
     f=SITE/rel; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(text,encoding='utf-8')
 def script(src): return f'<script src="/{e(src)}?v=midnight-1" defer></script>'
-links=[('/#shelf','Spice shelf'),('/quizzes.html','Quizzes'),('/news.html','Release Radar'),('/editorial.html','Midnight Edition'),('/club.html','Reading Club'),('/room.html','My Room')]
+links=[('/books.html#shelf','Spice shelf'),('/quizzes.html','Quizzes'),('/news.html','Release Radar'),('/editorial.html','Midnight Edition'),('/club.html','Reading Club'),('/room.html','My Room')]
 def nav(active=''):
     return '<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="logo" href="/">After the <i>Last Page</i><span>.</span></a><nav aria-label="Main">'+''.join(f'<a href="{u}"'+(' aria-current="page"' if t==active else '')+f'>{t}</a>' for u,t in links)+'</nav></header>'
 def footer():
@@ -53,12 +53,12 @@ for b in books:
         if b['id'] in [x[1] for x in items]:
             order='<section class="panel book-order"><h2>Reading order.</h2><p>'+e(name)+'</p><ol>'+''.join('<li>'+ (f'<a href="/books/{id}.html">{e(t)}</a>' if id else e(t)) + (' <strong>(this book)</strong>' if id==b['id'] else '')+'</li>' for t,id in items)+'</ol><p class="notes">'+note+'</p></section>'
     body=f'''<article class="wrap book-detail">
-      <p class="crumb"><a href="/#shelf">Spice shelf</a> / {e(b['genre'])}</p>
+      <p class="crumb"><a href="/books.html#shelf">Spice shelf</a> / {e(b['genre'])}</p>
       <div class="book-top"><div class="book-jacket" style="--cover:{e(b['color'])}"><div class="book-jacket-inner"><span>{e(b['genre'])}</span><b aria-hidden="true">{e(b['art'])}</b><p>{e(b['title'])}</p><small>{e(b['author'])}</small></div><small>Original shelf artwork · not the official cover</small></div>
       <div class="book-overview"><p class="kicker"><span class="dot"></span> THE SPICE SHELF</p><h1>{e(b['title'])}</h1><p class="book-author">{e(b['author'])}</p>{taglist(b['tags'])}<p class="spice">Editorial spice: {e(spice(b))}</p><p class="book-summary">{e(b['hook'])}</p><div class="actions"><button class="pill primary" data-save-book="{e(b['id'])}" type="button">Add to My Room +</button><a class="pill secondary" href="{e(b['url'])}">Official book info ↗</a></div><p class="save-feedback" data-save-feedback role="status"></p></div></div>
       <div class="book-body"><section class="panel"><h2>Before you read.</h2><p>{e(b['notes'])}</p><p class="notes">Our tags and editorial spice estimates are starting points, not complete content warnings. Check the linked publisher or author for details.</p></section>{order}</div>
       <section class="detail-section"><div class="section-head"><h2>Worth the <em>hype?</em></h2><p>Community ratings are based on approved reader submissions, never invented.</p></div><div class="panel hype-poll"><h3>Worth the hype?</h3><div data-poll="hype:{e(b['id'])}"></div></div><div data-community-scope="book:{e(b['id'])}" data-community-mode="review"></div><noscript><p>Enable JavaScript to read or submit community reviews.</p></noscript></section>
-      <section class="detail-section"><div class="section-head"><h2>Try these <em>next.</em></h2><a href="/#hangover">Find more matches ↗</a></div><div class="cards">{''.join(smallbook(x) for x in related(b))}</div></section>
+      <section class="detail-section"><div class="section-head"><h2>Try these <em>next.</em></h2><a href="/books.html#hangover">Find more matches ↗</a></div><div class="cards">{''.join(smallbook(x) for x in related(b))}</div></section>
     </article>'''
     write('books/'+b['id']+'.html',doc(b['title']+' by '+b['author'],b['hook'],'/books/'+b['id'],body,'Spice shelf',('books-data.js','reading-room.js','community.js'),scope=b['id']))
 # Data serves the original homepage and reading room.

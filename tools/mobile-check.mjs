@@ -2,7 +2,7 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
 import assert from 'node:assert/strict';
 const base=(process.argv[2]||'https://after-the-last-page.pages.dev').replace(/\/$/,'');
-const paths=['/','/search.html','/authors.html','/authors/rebecca-yarros.html','/series.html','/books/wing.html','/news.html','/editorial.html','/journal/stormside.html','/quizzes.html','/club.html','/room.html','/shop.html','/videos.html','/events.html','/curation.html','/moderate.html','/editor-studio.html'];
+const paths=['/','/books.html','/search.html','/authors.html','/authors/rebecca-yarros.html','/series.html','/books/wing.html','/news.html','/editorial.html','/journal/stormside.html','/quizzes.html','/club.html','/room.html','/shop.html','/videos.html','/events.html','/curation.html','/moderate.html','/editor-studio.html'];
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
 try{
  for(const width of [320,360,390,430,768,1280]){
@@ -18,13 +18,12 @@ try{
      assert.equal(await page.locator('.radar-book').count(),6);
      const rail=await page.locator('.radar-rail').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth}));
      if(width<=430)assert.ok(rail.scroll>rail.width,'Mobile books should be horizontally browsable');
-     await page.locator('[data-home-trope="Enemies to lovers"]').click();
-     assert.equal(await page.locator('#trope').inputValue(),'Enemies to lovers');
-     await page.locator('#clear').click();
-     assert.equal(await page.locator('#trope').inputValue(),'');
      await page.locator('#start').click();assert.ok(await page.locator('#quiz-heading').isVisible());
      await page.locator('.choices button').first().click();
      assert.match(await page.locator('#quiz-box .kicker').textContent(),/QUESTION 2/);
+     await page.locator('a[href="/books.html?trope=Enemies%20to%20lovers#shelf"]').click();
+     await page.locator('#trope').waitFor();assert.equal(await page.locator('#trope').inputValue(),'Enemies to lovers');
+     await page.locator('#clear').click();assert.equal(await page.locator('#trope').inputValue(),'');
     }
   }
   await page.goto(base+'/');await page.locator('#theme-toggle').click();
