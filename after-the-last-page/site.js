@@ -1,4 +1,7 @@
 const $ = (id) => document.getElementById(id);
+const escBook=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pageFor=b=>b.managed?'/read/'+encodeURIComponent(b.id):'/books/'+encodeURIComponent(b.id)+'.html';
+const coverFor=b=>b.managed&&b.image?'<img class="shelf-image" src="'+escBook(b.image)+'" alt="'+escBook(b.imageAlt)+'" loading="lazy">':`<div class="cover" style="--cover:${escBook(b.color)}"><span>${escBook(b.genre.toUpperCase())}</span><b aria-hidden="true">${escBook(b.art)}</b></div>`;
 const tropeSelect = $('trope');
 const tropeOptions = [...new Set(books.flatMap(b => b.tags))].sort((a,b) => a.localeCompare(b));
 tropeOptions.forEach(t => tropeSelect.add(new Option(t, t)));
@@ -17,10 +20,10 @@ function renderBooks() {
   $('count').textContent = matches.length === 1 ? '1 READ' : `${matches.length} READS`;
   $('books').innerHTML = matches.map(b => `
     <article class="card" id="book-${b.id}">
-      <div class="cover" style="--cover:${b.color}"><span>${b.genre.toUpperCase()}</span><b aria-hidden="true">${b.art}</b></div>
-      <div class="card-body"><h3><a href="/books/${b.id}.html">${b.title}</a></h3><p class="author">${b.author}</p><p class="spice">Spice: ${b.spice === null ? "Not yet rated" : b.spice + " / 5"}</p><p>${b.hook}</p>
-      <ul class="tags" aria-label="Tropes">${b.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-      <details><summary>Before you read</summary><p class="notes">${b.notes}</p><a href="${b.url}">Publisher info ↗</a></details><div class="book-card-actions"><a class="pill primary" href="/books/${b.id}.html">Book page ↗</a><button class="pill secondary" data-save-book="${b.id}" type="button">Save +</button></div><p data-save-feedback role="status" class="save-feedback"></p><button class="pill secondary similar-button" type="button" data-similar="${b.id}">Find similar reads ↗</button></div>
+      ${coverFor(b)}
+      <div class="card-body"><h3><a href="${pageFor(b)}">${escBook(b.title)}</a></h3><p class="author">${escBook(b.author)}</p><p class="spice">Spice: ${b.spice === null ? "Not yet rated" : b.spice + " / 5"}</p><p>${escBook(b.hook)}</p>
+      <ul class="tags" aria-label="Tropes">${b.tags.map(t => `<li>${escBook(t)}</li>`).join('')}</ul>
+      <details><summary>Before you read</summary><p class="notes">${escBook(b.notes)}</p><a href="${escBook(b.url)}">Publisher info ↗</a></details><div class="book-card-actions"><a class="pill primary" href="${pageFor(b)}">Book page ↗</a><button class="pill secondary" data-save-book="${b.id}" type="button">Save +</button></div><p data-save-feedback role="status" class="save-feedback"></p><button class="pill secondary similar-button" type="button" data-similar="${b.id}">Find similar reads ↗</button></div>
     </article>`).join('') || '<p>No matches. Try clearing a filter.</p>';
   if (typeof readingRoom !== 'undefined') readingRoom.refreshButtons();
 }
@@ -85,7 +88,7 @@ function showHangover(focusResult = true) {
   $('hangover-status').textContent = source.spice===null?'Three picks from our shelf. This book has no editorial spice rating, so spice comparisons are unavailable.':'Three picks from our shelf, ranked by your preference.';
   $('hangover-cards').innerHTML = ranked.map(({book:b,common,sameGenre,spiceDiff}) => {
     const reasons = [...(common.length ? [`Shared tropes: ${common.join(', ')}`] : []), ...(sameGenre ? [`Same genre: ${b.genre}`] : []), ...(spiceDiff === 0 ? ['Same spice rating'] : spiceDiff === 1 ? ['Spice rating is one level apart'] : [])];
-    return `<article class="card hangover-card"><div class="cover" style="--cover:${b.color}"><span>${b.genre.toUpperCase()}</span><b aria-hidden="true">${b.art}</b></div><div class="card-body"><h3><a href="/books/${b.id}.html">${b.title}</a></h3><p class="author">${b.author}</p><p class="spice">Spice: ${b.spice === null ? "Not yet rated" : b.spice + " / 5"}</p><p>${b.hook}</p><ul class="match-reasons" aria-label="Why this pick">${(reasons.length ? reasons : ['A different direction from our shelf']).map(r=>`<li>${r}</li>`).join('')}</ul><a class="pill secondary" href="#book-${b.id}" data-hangover-read="${b.id}">Show on shelf ↓</a><a href="/books/${b.id}.html">Open book page ↗</a></div></article>`;
+    return `<article class="card hangover-card">${coverFor(b)}<div class="card-body"><h3><a href="${pageFor(b)}">${escBook(b.title)}</a></h3><p class="author">${escBook(b.author)}</p><p class="spice">Spice: ${b.spice === null ? "Not yet rated" : b.spice + " / 5"}</p><p>${escBook(b.hook)}</p><ul class="match-reasons" aria-label="Why this pick">${(reasons.length ? reasons : ['A different direction from our shelf']).map(r=>`<li>${escBook(r)}</li>`).join('')}</ul><a class="pill secondary" href="#book-${b.id}" data-hangover-read="${b.id}">Show on shelf ↓</a><a href="${pageFor(b)}">Open book page ↗</a></div></article>`;
   }).join('');
   $('hangover-results').hidden = false;
   if (focusResult) $('hangover-heading').focus();
@@ -164,3 +167,5 @@ quiz.addEventListener('click',e => {
 });
 const sharedTwin = /^twin-(violet|feyre|oraya|olive)$/.exec(resultShare.token);
 if (sharedTwin) showResult(sharedTwin[1]);
+
+document.addEventListener('atlp-catalog',()=>{const existing=new Set([...tropeSelect.options].map(o=>o.value));for(const t of [...new Set(books.flatMap(b=>b.tags))].sort())if(!existing.has(t))tropeSelect.add(new Option(t,t));const seen=new Set([...finishedBook.options].map(o=>o.value));for(const b of books)if(!seen.has(b.id))finishedBook.add(new Option(b.title+' — '+b.author,b.id));const genres=document.getElementById('genres');const set=new Set([...genres.querySelectorAll('button')].map(x=>x.dataset.genre));for(const g of new Set(books.map(b=>b.genre)))if(!set.has(g)){const btn=document.createElement('button');btn.type='button';btn.dataset.genre=g;btn.textContent=g;btn.setAttribute('aria-pressed','false');genres.append(btn);}renderBooks();});

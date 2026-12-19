@@ -2,7 +2,7 @@
 export const bookIds=["wing","court","serpent","hypothesis","ice","lights","daggermouth","quicksilver","heated","vow","shield","throne","zodiac","veins","spanish","hate","hating","charlie","butcher","caught","starside","iron-flame","onyx-storm","mist-fury","splintered-harmony","rites-starling","long-game","peculiar-stars"];
 export const articleIds=["stormside","empyrean-book-four","acotar-january","fourth-wing-screen","seven-and-the-swift","unrivaled-news"];
 export const clubScopes={'club:book-club':'comment','club:hot-takes':'opinion','club:confessions':'confession','club:indie':'suggestion'};
-export const polls={'battle-one':['Xaden Riorson','Cardan Greenbriar'],'trope-comeback':['Enemies to lovers','Friends to lovers','Fake dating','Slow burn']};
+export const polls={'battle-one':['Xaden Riorson','Cardan Greenbriar'],'trope-comeback':['Enemies to lovers','Friends to lovers','Fake dating','Slow burn'],'readers-choice-fantasy':['The Empyrean','A Court of Thorns and Roses','Shield of Sparrows','Starside'],'readers-choice-romance':['Heated Rivalry','The Love Hypothesis','Icebreaker','The Hating Game']};
 export function scopeMode(scope){
  if(typeof scope!=='string')return null;
  if(scope.startsWith('book:')&&bookIds.includes(scope.slice(5)))return 'review';

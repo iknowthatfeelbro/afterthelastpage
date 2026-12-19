@@ -1,4 +1,7 @@
 import {scopeMode,pollChoices} from '../_shared/community-config.js';
+import {publishedKind} from '../_shared/catalog-store.js';
+async function modeFor(env,scope){const mode=scopeMode(scope);if(mode)return mode;if(typeof scope!=='string')return null;if(scope.startsWith('book:')&&await publishedKind(env,scope.slice(5),'book'))return 'review';if(scope.startsWith('article:')&&await publishedKind(env,scope.slice(8),'article'))return 'comment';return null;}
+async function choicesFor(env,id){return pollChoices(id)||(typeof id==='string'&&id.startsWith('hype:')&&await publishedKind(env,id.slice(5),'book')?['Worth the hype','Not my favorite']:null);}
 import {json,ready,sameOrigin,getBody,fingerprint,allowWrite} from '../_shared/community-util.js';
 const rating=x=>Number.isInteger(x)&&x>=1&&x<=5;
 function optionalRating(x){return x===null||x===undefined?null:rating(x)?x:undefined;}
@@ -15,14 +18,14 @@ export async function onRequest(ctx){
   if(request.method==='GET'){
    const url=new URL(request.url);
    if(url.searchParams.has('poll')){
-    const poll=url.searchParams.get('poll'),choices=pollChoices(poll);
+    const poll=url.searchParams.get('poll'),choices=await choicesFor(env,poll);
     if(!choices)return json({error:'Unknown poll.'},404);
     const {results}=await env.DB.prepare('SELECT choice,COUNT(*) AS count FROM community_votes WHERE poll=? GROUP BY choice').bind(poll).all();
     const counts=Object.fromEntries(choices.map(c=>[c,0]));
     for(const row of results)if(Object.hasOwn(counts,row.choice))counts[row.choice]=Number(row.count);
     return json({enabled:true,choices,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)});
    }
-   const scope=url.searchParams.get('scope'),mode=scopeMode(scope);
+   const scope=url.searchParams.get('scope'),mode=await modeFor(env,scope);
    if(!mode)return json({error:'Unknown discussion.'},404);
    const {results}=await env.DB.prepare("SELECT id,kind,nickname,body,spoiler,rating,spice,emotion,appeal,created_at FROM community_posts WHERE scope=? AND status='approved' ORDER BY created_at DESC LIMIT 50").bind(scope).all();
    const totals=await env.DB.prepare("SELECT COUNT(rating) AS count,AVG(rating) AS rating,AVG(spice) AS spice,AVG(emotion) AS emotion,AVG(appeal) AS appeal FROM community_posts WHERE scope=? AND status='approved' AND kind='review'").bind(scope).first();
@@ -33,7 +36,7 @@ export async function onRequest(ctx){
   let p;try{p=await getBody(request);}catch{return json({error:'Invalid or oversized submission.'},400);}
   if(p.website)return json({error:'Invalid submission.'},400);
   if(p.action==='vote'){
-   const options=pollChoices(p.poll);
+   const options=await choicesFor(env,p.poll);
    if(!options||!options.includes(p.choice))return json({error:'Choose an available poll option.'},400);
    if(!await allowWrite(env,request))return json({error:'Too many attempts. Try again tomorrow.'},429);
    const voter=await fingerprint(env,request,'vote:'+p.poll);
@@ -49,7 +52,7 @@ export async function onRequest(ctx){
    return json({success:!!result.meta.changes,message:'Report submitted or already recorded.'});
   }
   if(p.action!=='post')return json({error:'Unknown action.'},400);
-  const mode=scopeMode(p.scope);
+  const mode=await modeFor(env,p.scope);
   if(!mode)return json({error:'Unknown discussion.'},400);
   const nickname=cleanText(p.nickname??'',40),body=cleanText(p.body,1800,12);
   if(nickname===null||body===null)return json({error:'Use 12–1800 characters, a short nickname, and no links or contact information.'},400);
