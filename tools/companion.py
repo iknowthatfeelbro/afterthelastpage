@@ -13,7 +13,7 @@ def run(page,out,books,releases,articles,author_data,slug):
     for a in author_data:
         name=a['name']; b=bib.get(name); path=SITE/'authors'/(a['id']+'.html'); s=path.read_text()
         s=s.replace('Books, upcoming releases and coverage on After the Last Page.',e(b['bio']) if b else 'Books, upcoming releases and coverage in our catalog.')
-        s=s.replace('</button></div></div></div><section','</button> <a href="/room.html#following-list" class="text-button">My followed authors</a></div><p class="notes">Following saves this author on this device and adds matching updates to My Room.</p></div></div><section',1)
+        s=s.replace('</button></div></div></div><section','</button> <a href="/room.html#following-list" class="text-button">My followed authors</a></div><p class="notes">Following adds matching updates to My Room and syncs across devices if you sign in.</p></div></div><section',1)
         if not b:
             sources=[x for x in books+releases if x['author']==name and x.get('url')]
             if sources:

@@ -56,13 +56,13 @@ out('watch.html',page('Watchlists','Track book adaptations and special edition a
 out('videos.html',page('Videos','Short original reading-club and book-news videos.','/videos','<h1>From page to screen</h1><p class="intro">Short book-news and reading-club features, made for readers on the go.</p><article class="video-feature panel"><video controls playsinline preload="none" poster="/assets/video-poster.jpg" aria-label="Midnight Edition Stormside release watch"><source src="/assets/stormside-short.mp4" type="video/mp4"><track src="/assets/stormside-short.vtt" kind="captions" srclang="en" label="English" default></video><div><p class="kicker">The Midnight Edition</p><h2>Stormside release watch</h2><p>Alex Aster’s Starside sequel is listed for April 20, 2027. Plot details remain unconfirmed in our sources.</p><p class="notes">Original motion-graphic news short; read the linked coverage for sources.</p><a class="pill primary" href="/journal/stormside.html">Read the story ↗</a><p><a href="/assets/stormside-short.mp4" download>Download MP4 ↓</a></p></div></article>'))
 # Unified header, footer, metadata and scripts for hand-written and generated pages.
 navlinks=[('/books.html','Books'),('/news.html','Releases'),('/editorial.html','News'),('/events.html','Events'),('/quizzes.html','Quizzes'),('/daily.html','Today'),('/club.html','Club'),('/room.html','My Room')]
-morelinks=[('/match.html','Book Match'),('/videos.html','BookTok videos'),('/authors.html','Authors'),('/series.html','Series guides'),('/watch.html','Adaptations & editions'),('/shop.html','Shop'),('/contact.html','Contact'),('/whats-new.html',"What's new")]
+morelinks=[('/account.html','Reader account'),('/match.html','Book Match'),('/videos.html','BookTok videos'),('/authors.html','Authors'),('/series.html','Series guides'),('/watch.html','Adaptations & editions'),('/shop.html','Shop'),('/contact.html','Contact'),('/whats-new.html',"What's new")]
 logo='<a class="logo" href="/"><img src="/assets/brand-mark.png" width="42" height="42" alt=""><span class="wordmark">After the <strong>Last Page.</strong></span></a>'
 def header(path):
     p=path.relative_to(SITE).as_posix()
     def active(u):return (u=='/books.html' and p.startswith('books/')) or (u=='/authors.html' and (p=='authors.html' or p.startswith('authors/'))) or (u=='/editorial.html' and (p=='editorial.html' or p.startswith('journal/'))) or (u=='/' and p=='index.html') or u.lstrip('/')==p
     return '<header class="site-header"><div class="wrap nav">'+logo+'<div class="header-actions"><a class="nav-search" href="/search.html" aria-label="Search the website"><span aria-hidden="true">⌕</span> Search</a><button class="theme-toggle" type="button" id="theme-toggle">☾ Dark</button><button type="button" id="nav-toggle" class="theme-toggle" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button></div><nav id="site-nav" aria-label="Main">'+''.join(f'<a href="{url}"'+(' aria-current="page"' if active(url) else '')+f'>{name}</a>' for url,name in navlinks) + '<details class="nav-more"><summary>More</summary><div>'+''.join(f'<a href="{url}"'+(' aria-current="page"' if active(url) else '')+f'>{e(name)}</a>' for url,name in morelinks)+'</div></details></nav></div></header>'
-footer='<footer class="wrap footer">'+logo+'<p><a href="/community-policy.html">Editorial &amp; community guidelines</a> · Covers via <a href="https://openlibrary.org/">Open Library</a></p><div class="footer-links"><a href="/search.html">Search</a><a href="/authors.html">Authors</a><a href="/shop.html">Shop</a><a href="/contact.html">Contact</a><a href="/feed.xml">RSS feed</a><a href="/whats-new.html">What&#39;s new</a></div></footer>'
+footer='<footer class="wrap footer">'+logo+'<p><a href="/community-policy.html">Editorial &amp; community guidelines</a> · Covers via <a href="https://openlibrary.org/">Open Library</a></p><div class="footer-links"><a href="/search.html">Search</a><a href="/authors.html">Authors</a><a href="/shop.html">Shop</a><a href="/contact.html">Contact</a><a href="/feed.xml">RSS feed</a><a href="/whats-new.html">What&#39;s new</a><a href="/account.html" data-account-link>Sign in</a></div></footer>'
 home=SITE/'index.html';s=home.read_text()
 hero='<section class="hero wrap" aria-labelledby="hero-title"><div class="hero-copy"><p class="kicker">ROMANCE · ROMANTASY · READING COMMUNITY</p><h1 id="hero-title">The story doesn’t<br>end here.</h1><p class="intro">Discover your next read. Keep up with releases, find your favorite authors, read honest reviews and take a quiz or two.</p><form action="/search.html" method="get" class="home-search"><label class="sr-only" for="home-query">Search books, authors and news</label><input id="home-query" name="q" type="search" placeholder="Search books, authors, tropes…" maxlength="150"><button type="submit" class="pill primary">Search</button></form><div class="actions"><a class="pill secondary" href="#shelf">Explore books</a><a class="pill secondary" href="/news.html">Release calendar</a></div></div><figure class="hero-photo"><img src="/assets/reading-table.webp" width="1320" height="880" alt="An open book, burgundy bookmark and iced coffee on a walnut table"></figure></section>'
 s=re.sub(r'<section class="hero wrap".*?</section>',hero,s,count=1,flags=re.S);s=re.sub(r'<div class="strip" aria-hidden="true">.*?</div>','',s,count=1,flags=re.S)
@@ -106,6 +106,8 @@ rss['build'](SITE,articles)
 # Mobile tools, daily hub, and new discussion scopes.
 ms=runpy.run_path(str(ROOT/'tools/mobile_site.py'))
 ms['run'](SITE,page,out,author_data,series_data)
+accounts=runpy.run_path(str(ROOT/'tools/account_site.py'))
+accounts['run'](SITE,page,out)
 # shared styling and navigation, idempotent
 for p in SITE.rglob('*.html'):
  if p.name=='offline.html':continue
@@ -119,9 +121,12 @@ for p in SITE.rglob('*.html'):
  if 'property="og:image"' not in s and 'noindex' not in s:s=s.replace('</head>',f'<meta property="og:image" content="{BASE}/assets/social-card.jpg"><meta name="twitter:card" content="summary_large_image"></head>',1)
  if p.name=='index.html' and 'property="og:title"' not in s:s=s.replace('</head>',f'<meta property="og:title" content="After the Last Page"><meta property="og:description" content="The story doesn’t end here. Book news, reviews, releases and community."><meta property="og:url" content="{BASE}/"><link rel="canonical" href="{BASE}/"></head>',1)
  s=re.sub(r'<nav class="mobile-dock"[^>]*>.*?</nav>','',s,flags=re.S)
- s=re.sub(r'<link rel="manifest"[^>]*>|<link rel="stylesheet" href="/mobile.css[^"]*">|<script (?:type="module" )?src="/(?:install|room-share|retail-config|release-tools|daily)\.js\?v=mobile-1"[^>]*></script>','',s)
+ s=re.sub(r'<script src="/account-store.js[^"]*" defer></script>','',s)
+ s=re.sub(r'<link rel="stylesheet" href="/account.css[^"]*">','',s)
+ s=re.sub(r'<link rel="manifest"[^>]*>|<link rel="stylesheet" href="/mobile.css[^"]*">|<script (?:type="module" )?src="/(?:install|room-share|retail-config|release-tools|daily)\.js\?v=(?:mobile-1|account-1)"[^>]*></script>','',s)
  if p.name not in ('moderate.html','editor-studio.html','curation.html'):
-  additional='<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/mobile.css?v=mobile-1"><script src="/install.js?v=mobile-1" defer></script>'
+  s=s.replace('<head>','<head><script src="/account-store.js?v=account-1" defer></script>',1)
+  additional='<link rel="stylesheet" href="/account.css?v=account-1"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/mobile.css?v=mobile-1"><script src="/install.js?v=mobile-1" defer></script>'
   rel=p.relative_to(SITE).as_posix()
   s=s.replace('</body>',ms['dock'](rel)+'</body>',1)
   if p.name in ('daily.html','match.html') and '/directory-data.js' not in s:additional+='<script src="/directory-data.js?v=mobile-1" defer></script>'
@@ -139,8 +144,9 @@ for p in SITE.rglob('*.html'):
   if p.name=='daily.html':additional+='<script type="module" src="/daily.js?v=mobile-1"></script>'
   if additional:s=s.replace('</head>',additional+'</head>',1)
  s=re.sub(r'src="/?(community|moderator|reading-room|result-share|club|share-page|discovery|books-data|release-data|directory-data|book-match)\.js\?v=[a-z0-9-]+', r'src="/\1.js?v=mobile-1',s)
+ s=re.sub(r'src="/?(reading-room|room-share|catalog|community|book-match|moderator)\.js\?v=[a-z0-9-]+',r'src="/\1.js?v=account-1',s)
  p.write_text(s)
 # Updated sitemap includes all public static guides, no dashboards/search/shell routes.
 routes=['/','/books','/quizzes','/news','/editorial','/club','/room','/community-policy','/authors','/series','/shop','/videos','/watch','/events','/contact','/daily','/match','/whats-new']+['/books/'+b['id'] for b in books]+['/journal/'+a['id'] for a in articles]+['/authors/'+a['id'] for a in author_data]
 out('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{e(r)}</loc></url>' for r in routes)+'</urlset>\n')
-out('robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /moderate\nDisallow: /editor-studio\nDisallow: /curation\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/publication-sitemap\n')
+out('robots.txt','User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /moderate\nDisallow: /editor-studio\nDisallow: /curation\nDisallow: /account\nSitemap: '+BASE+'/sitemap.xml\nSitemap: '+BASE+'/publication-sitemap\n')

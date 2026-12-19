@@ -49,7 +49,8 @@
   if(mode==='review')root.append(scoreSummary(data.totals));
   const form=node('form',undefined,'panel community-form');
   const nickname=makeInput('Nickname (optional)','text','nickname',40,'Anonymous reader');
-  try{nickname.querySelector('input').value=localStorage.getItem('atlp-reader-nickname')||'';}catch{}
+  try{nickname.querySelector('input').value=(window.ATLPStorage||localStorage).getItem('atlp-reader-nickname')||'';}catch{}
+  document.addEventListener('atlp-account-change',()=>{const input=nickname.querySelector('input');if(input.isConnected&&!input.value)try{input.value=(window.ATLPStorage||localStorage).getItem('atlp-reader-nickname')||'';}catch{}});
   form.append(node('h3',reply?'Write a reply':scope==='club:feedback'?'Suggest an improvement':modes[mode]?.[0]||'Join the conversation'),nickname);
   if(mode==='review'){
    form.append(node('p','Choose ratings for a review, or leave them all blank to write a comment.','notes'));

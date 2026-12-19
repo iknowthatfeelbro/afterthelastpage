@@ -1,3 +1,4 @@
+import {ensureReaderSchema} from '../_shared/reader-schema.js';
 import {json,ready,sameOrigin,getBody,adminOK} from '../_shared/community-util.js';
 export async function onRequest({request,env}){
  if(!ready(env))return json({error:'Community is not configured.'},503);
@@ -5,6 +6,19 @@ export async function onRequest({request,env}){
  try{
   if(request.method==='GET'){
    const url=new URL(request.url),view=url.searchParams.get('view')||'queue',q=(url.searchParams.get('q')||'').trim().toLowerCase().slice(0,100),offset=Math.max(0,Math.min(10000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
+   if(view==='accounts'){
+    await ensureReaderSchema(env.DB);
+    const now=Math.floor(Date.now()/1000);
+    const stats=await env.DB.prepare(`SELECT COUNT(*) AS total,
+     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new24h,
+     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new7d,
+     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new30d,
+     COALESCE(SUM(CASE WHEN revision>0 THEN 1 ELSE 0 END),0) AS withSavedData,
+     (SELECT COUNT(DISTINCT s.account_id) FROM reader_sessions s JOIN reader_accounts a ON a.id=s.account_id AND a.auth_version=s.auth_version WHERE s.expires>?) AS activeAccounts
+     FROM reader_accounts`).bind(now-86400,now-7*86400,now-30*86400,now).first();
+    const {results}=await env.DB.prepare("SELECT strftime('%Y-%m-%d',created,'unixepoch') AS day, COUNT(*) AS count FROM reader_accounts WHERE created>=? GROUP BY day ORDER BY day DESC").bind(now-14*86400).all();
+    return json({stats,signups:results,asOf:new Date(now*1000).toISOString()});
+   }
    const filters={queue:"(p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)))",published:"p.status='approved'",history:"p.status='rejected'",all:"1=1"};
    if(!Object.hasOwn(filters,view))return json({error:'Unknown moderation view.'},400);
    const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports,(SELECT x.body FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_body,(SELECT x.status FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_status FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(view==='queue'?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
