@@ -144,6 +144,8 @@ where provided, or the linked publisher/distributor catalogues for alternate
 editions (e.g. Fourth Wing paperback 9781649377371, ACOTAR 9781635575569,
 The Love Hypothesis 9780593336823, Lights Out 9781638932239, Heated Rivalry
 9781335534637). Open Library hosts the thumbnails; do not bulk download them.
+The image-only CSP permits Internet Archive hosts as well, because the Covers API
+redirects some JPEG requests to archive.org storage servers.
 Covers may differ by edition or be unavailable, and the layout retains a clearly
 labeled text tile instead of a broken image. No new account or paid API key is
 needed. The policy explains the external image requests. Do not use book jackets
