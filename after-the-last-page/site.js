@@ -67,8 +67,14 @@ $('roulette-book').addEventListener('click', () => {
   card.tabIndex = -1;
   card.focus({preventScroll:true});
 });
-const initialTrope=new URLSearchParams(location.search||'').get('trope');
+let initialFiltersUntouched=true;
+for(const id of ['genres','quick-tropes','clear','search','heat','trope']){const field=$(id);field?.addEventListener('click',()=>{initialFiltersUntouched=false;});field?.addEventListener('input',()=>{initialFiltersUntouched=false;});field?.addEventListener('change',()=>{initialFiltersUntouched=false;});}
+const initialParams=new URLSearchParams(location.search||'');
+const initialTrope=initialParams.get('trope'),initialGenre=initialParams.get('genre'),initialHeat=initialParams.get('heat'),initialQuery=initialParams.get('q');
 if(initialTrope&&tropeOptions.includes(initialTrope))tropeSelect.value=initialTrope;
+if(initialGenre&&books.some(b=>b.genre===initialGenre)){genre=initialGenre;document.querySelectorAll('#genres button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genre===genre)));}
+if(initialHeat&&/^(?:[1-5]|unrated)$/.test(initialHeat))$('heat').value=initialHeat;
+if(initialQuery)$('search').value=initialQuery.slice(0,150);
 renderBooks();
 if(location.hash.startsWith('#book-'))ensureVisible(location.hash.slice(6));
 
@@ -124,4 +130,4 @@ $('hangover-cards').addEventListener('click', e => {
   card.scrollIntoView({block:'start'});
 });
 
-document.addEventListener('atlp-catalog',()=>{const existing=new Set([...tropeSelect.options].map(o=>o.value));for(const t of [...new Set(books.flatMap(b=>b.tags))].sort())if(!existing.has(t))tropeSelect.add(new Option(t,t));const seen=new Set([...finishedBook.options].map(o=>o.value));for(const b of books)if(!seen.has(b.id))finishedBook.add(new Option(b.title+' — '+b.author,b.id));const genres=document.getElementById('genres');const set=new Set([...genres.querySelectorAll('button')].map(x=>x.dataset.genre));for(const g of new Set(books.map(b=>b.genre)))if(!set.has(g)){const btn=document.createElement('button');btn.type='button';btn.dataset.genre=g;btn.textContent=g;btn.setAttribute('aria-pressed','false');genres.append(btn);}const oldLimit=visibleLimit;renderBooks();visibleLimit=Math.max(oldLimit,visibleLimit);drawBooks();if(location.hash.startsWith('#book-'))ensureVisible(location.hash.slice(6));});
+document.addEventListener('atlp-catalog',()=>{const existing=new Set([...tropeSelect.options].map(o=>o.value));for(const t of [...new Set(books.flatMap(b=>b.tags))].sort())if(!existing.has(t))tropeSelect.add(new Option(t,t));const seen=new Set([...finishedBook.options].map(o=>o.value));for(const b of books)if(!seen.has(b.id))finishedBook.add(new Option(b.title+' — '+b.author,b.id));const genres=document.getElementById('genres');const set=new Set([...genres.querySelectorAll('button')].map(x=>x.dataset.genre));for(const g of new Set(books.map(b=>b.genre)))if(!set.has(g)){const btn=document.createElement('button');btn.type='button';btn.dataset.genre=g;btn.textContent=g;btn.setAttribute('aria-pressed','false');genres.append(btn);}if(initialFiltersUntouched){if(initialTrope&&[...tropeSelect.options].some(o=>o.value===initialTrope))tropeSelect.value=initialTrope;if(initialGenre&&books.some(b=>b.genre===initialGenre)){genre=initialGenre;document.querySelectorAll('#genres button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.genre===genre)));}initialFiltersUntouched=false;}const oldLimit=visibleLimit;renderBooks();visibleLimit=Math.max(oldLimit,visibleLimit);drawBooks();if(location.hash.startsWith('#book-'))ensureVisible(location.hash.slice(6));});

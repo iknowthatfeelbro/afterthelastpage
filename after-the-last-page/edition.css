@@ -589,3 +589,12 @@ h3,.card h3,.card-body h3{font-size:1.07rem;line-height:1.32;letter-spacing:-.01
  .daily-explore{gap:15px}
  .book-browser .book-extras:has(section:not([hidden])){grid-template-columns:1fr}
 }
+
+/* Compact page-sharing controls; native share sheet on supported phones. */
+.page-share-control{display:inline-flex;align-items:center;gap:.4rem;flex-wrap:wrap;max-width:100%}
+.page-share{font:inherit;font-size:.84rem;font-weight:650;color:var(--pink);background:transparent;border:1px solid var(--line);padding:.38rem .7rem;min-height:40px;border-radius:999px;cursor:pointer}
+.page-share:hover,.page-share:focus-visible{border-color:var(--pink);text-decoration:underline}
+.page-share-status{font-size:.8rem;color:var(--muted);max-width:100%}
+.page-share-status input{max-width:100%;min-width:0}
+.footer-links{align-items:center}
+.article-page>.page-share-control,.article-page header>.page-share-control,.book-overview>.page-share-control{margin:.65rem 0}
