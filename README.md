@@ -158,3 +158,8 @@ The editor studio, moderation, D1 community database, video curation, author
 follows and reading-room storage are unchanged. The global nav still includes
 all destinations, with the author directory, series guides, edition watches,
 and coming-soon shop under More.
+
+## Daily homepage and book discovery
+The homepage now has a compact hero, six book picks, trope links, news, one playable quiz, three upcoming releases and short event/video/club previews. The dedicated `/books.html` page contains the catalog, filters, save controls, TBR Roulette, similar-book finder, and follow/trending updates. Legacy homepage shelf and recommendation anchors redirect to the new route. Homepage quiz code is independent from the book tools.
+
+The public root IndexNow key file verifies the site for free search engine URL notifications. It is not a login secret. Submit the canonical homepage and changed public URLs only after production deploy; acceptance does not guarantee indexing or ranking.

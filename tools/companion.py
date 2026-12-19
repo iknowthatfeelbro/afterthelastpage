@@ -39,13 +39,19 @@ def run(page,out,books,releases,articles,author_data,slug):
     p=SITE/'index.html';s=p.read_text()
     start=s.index('<main id="main"');end=s.index('</main>',start)
     main=s[start:end]
+    # On subsequent builds, the tools live in their own checked-in route.
+    catalog_source=main if '<section id="shelf"' in main else (SITE/'books.html').read_text()
     def section(prefix):
-        i=main.index(prefix); j=main.index('</section>',i)+len('</section>');return main[i:j]
+        i=catalog_source.index(prefix); j=catalog_source.index('</section>',i)+len('</section>');return catalog_source[i:j]
     hangover=section('<section id="hangover"');shelf=section('<section id="shelf"')
     shelf=shelf.replace('<p class="kicker"><span class="dot"></span> DISCOVER</p>','').replace('Explore the book shelf','Find your next book')
     if 'id="show-more-books"' not in shelf:
         shelf=shelf.replace('<div id="books" class="cards"></div>','<div id="books" class="cards"></div><div class="shelf-more"><button id="show-more-books" class="pill secondary" type="button" hidden>Show more books</button></div>')
-    s=s[:start]+'<main id="main" class="social-home">'+social_home.build_home(books,releases,articles,events,shelf,hangover)+s[end:]
+    book_page=page('Discover books','Browse romance and romantasy by genre, trope and spice, find similar reads or try TBR Roulette.','/books',social_home.build_books(shelf,hangover),('books-data.js','reading-room.js','site.js','discovery.js'),False,'book-browser')
+    out('books.html',book_page.replace('<main id="main" class="wrap book-browser">','<main id="main" class="book-browser">'))
+    s=s[:start]+'<main id="main" class="social-home daily-home">'+social_home.build_home(books,releases,articles,events)+s[end:]
+    s=re.sub(r'<script src="(?:/)?site.js[^"]*" defer></script>','',s)
+    if 'featured-quiz.js' not in s:s=s.replace('</head>','<script src="/featured-quiz.js?v=daily-1" defer></script></head>')
     if '/companion.js' not in s:s=s.replace('</head>','<script src="/event-data.js?v=companion-1" defer></script><script src="/companion.js?v=companion-1" defer></script></head>')
     p.write_text(s)
     # Video player starts with our own clip; third-party posts only after an editor approves.

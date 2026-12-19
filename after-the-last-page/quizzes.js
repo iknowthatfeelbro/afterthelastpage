@@ -82,7 +82,7 @@ function showHubResult(winner, shared = false) {
   const [name, copy] = outcomes[winner];
   selectedOutcome = winner;
   play.hidden = false;
-  play.innerHTML = `<div class="hub-result">${art(active)}<div><p class="kicker">${shared ? 'Shared result' : 'Your result'} / ${label}</p><h2 tabindex="-1">${name}</h2><p>${copy}</p><div class="actions"><button class="pill primary" data-retry type="button">${shared ? 'Take this quiz' : 'Retake quiz'}</button><a class="pill secondary" href="/#shelf">Explore the spice shelf</a></div>${resultShare.controls}<button type="button" class="hub-close" data-close>Back to all quizzes</button></div></div>`;
+  play.innerHTML = `<div class="hub-result">${art(active)}<div><p class="kicker">${shared ? 'Shared result' : 'Your result'} / ${label}</p><h2 tabindex="-1">${name}</h2><p>${copy}</p><div class="actions"><button class="pill primary" data-retry type="button">${shared ? 'Take this quiz' : 'Retake quiz'}</button><a class="pill secondary" href="/books.html#shelf">Explore the spice shelf</a></div>${resultShare.controls}<button type="button" class="hub-close" data-close>Back to all quizzes</button></div></div>`;
   play.querySelector('h2').focus({preventScroll:true});
 }
 function render() {
