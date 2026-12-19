@@ -34,7 +34,7 @@ def build_home(books, releases, articles, events):
       <div class="social-hero-copy"><h1 id="hero-title">Find your next read.</h1>
         <p>Romance, romantasy, book news and a community of readers.</p>
         <form action="/search.html" method="get" class="home-search"><label class="sr-only" for="home-query">Search books, authors and tropes</label><input id="home-query" name="q" type="search" placeholder="Search books, authors, tropes…" maxlength="150"><button type="submit" class="pill primary">Search</button></form>
-        <a class="hero-browse" href="/books.html">Browse the book shelf <span aria-hidden="true">→</span></a>
+        <div class="home-quick-tools"><a href="/books.html">Browse all books</a><a href="/match.html">Book Match →</a><a href="/daily.html">Today’s poll →</a></div>
       </div>
       <img class="social-hero-photo" src="/assets/reading-nook.webp" alt="An open, tabbed novel, stacked hardbacks and iced coffee in a sunlit reading nook" width="1440" height="810" fetchpriority="high">
     </section>'''

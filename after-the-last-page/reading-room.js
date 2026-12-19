@@ -1,7 +1,7 @@
 /* Private browser-local reading list. No network calls. */
 const readingRoom = (() => {
  const KEY='atlp-room-v1', CHALLENGE='atlp-challenge-v1';
- const statuses=['Want to read','Reading','Read'];
+ const statuses=['Want to read','Reading','Read','Did not finish'];
  const challenges=['A book with dragons','A slow burn','An indie author','A sports romance','A book from your TBR','A new-to-you author','A book with magic','A standalone','A reread'];
  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  let storage;
@@ -27,12 +27,15 @@ const readingRoom = (() => {
   try{const type=button.dataset.saveBook?'book':'release';add({id:type+':'+book.id,type,sourceId:book.id,title:book.title,author:book.author,date:book.date||null,precision:book.precision||null});feedback(button,'Saved in My Room. Your list is private to this browser.');}catch{feedback(button,'Could not save. Check your browser storage settings.');}
  });
  const listEl=document.getElementById('room-list'), stats=document.getElementById('room-stats'), status=document.getElementById('room-status');
- const update=(id,next)=>{let list=all();list=list.map(x=>x.id===id?{...x,status:next}:x);save(KEY,list);render();};
+ const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+ const update=(id,next)=>{let list=all();list=list.map(x=>x.id===id?{...x,status:next,finishedAt:next==='Read'?(x.finishedAt||localDate()):null}:x);save(KEY,list);render();};
+ const favorite=id=>{save(KEY,all().map(x=>x.id===id?{...x,loved:!x.loved}:x));render();};
  const remove=id=>{save(KEY,all().filter(x=>x.id!==id));render();};
  function render(){
   if(!listEl)return;
   const list=all();listEl.replaceChildren();stats.replaceChildren();
   for(const s of statuses){const card=node('div',undefined,'room-stat');card.append(node('strong',String(list.filter(x=>x.status===s).length)),node('span',s));stats.append(card);}
+  queueMicrotask(()=>document.dispatchEvent(new Event('atlp-room-update')));
   if(!storage)status.textContent='Browser storage is unavailable; enable it to keep your reading room.';
   if(!list.length){listEl.append(node('p','An empty shelf is just a future TBR. Add a book from the Spice Shelf or enter your own title.','notes'));return;}
   for(const s of statuses){
@@ -45,11 +48,14 @@ const readingRoom = (() => {
     }else info.append(node('strong',item.title));
     info.append(node('p',item.author||'','notes'));
     if(item.date)info.append(node('p','Listed release: '+(item.precision==='month'?item.date.slice(0,7):item.date),'notes'));
+    if(item.type==='release'&&item.precision==='day'&&item.date){const calendar=node('div',undefined,'room-calendar');Object.assign(calendar.dataset,{roomCalendar:item.sourceId,date:item.date,precision:item.precision,title:item.title,author:item.author||''});info.append(calendar);}
+    if(item.finishedAt)info.append(node('p','Finished '+item.finishedAt,'notes'));
     row.append(info);
     const change=node('select');change.setAttribute('aria-label','Reading status for '+item.title);for(const value of statuses){const option=node('option',value);option.value=value;option.selected=value===item.status;change.append(option);}
     change.addEventListener('change',()=>{try{update(item.id,change.value);status.textContent='Reading status updated.';}catch{status.textContent='Unable to save this update.';}});
     const del=node('button','Remove','pill secondary');del.type='button';del.setAttribute('aria-label','Remove '+item.title);del.onclick=()=>{try{remove(item.id);status.textContent='Removed from your list.';}catch{status.textContent='Unable to remove.';}};
-    row.append(change,del);section.append(row);
+    const controls=node('div',undefined,'room-entry-controls');const love=node('button',item.loved?'♥ Loved':'♡ Favorite','pill secondary');love.type='button';love.setAttribute('aria-pressed',String(!!item.loved));love.setAttribute('aria-label',(item.loved?'Unfavorite ':'Favorite ')+item.title);love.onclick=()=>{try{favorite(item.id);}catch{status.textContent='Unable to save favorite.';}};
+    controls.append(change,love,del);row.append(controls);section.append(row);
    }listEl.append(section);
   }
  }
@@ -64,5 +70,5 @@ const readingRoom = (() => {
  }
  refreshButtons();
  document.addEventListener('atlp-catalog',()=>{refreshButtons();render();});
- return {refreshButtons};
+ return {refreshButtons,all,addBook(book){add({id:'book:'+book.id,type:'book',sourceId:book.id,title:book.title,author:book.author,date:null,precision:null});},hasBook(id){return all().some(x=>x.id==='book:'+id);},removeBook(id){remove('book:'+id);refreshButtons();}};
 })();

@@ -1,0 +1,73 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import vm from 'node:vm';
+import {dailyFor,easternDay,publicDay,pollOpen,scheduledPoll,dateFromIndex,dayIndex} from '../after-the-last-page/daily-config.js';
+import {onRequest as community} from '../after-the-last-page/functions/api/community.js';
+import {onRequest as moderate} from '../after-the-last-page/functions/api/moderate.js';
+const site=new URL('../after-the-last-page/',import.meta.url);
+const text=name=>readFileSync(new URL(name,site),'utf8');
+test('Eastern daily and weekly rotation is deterministic; prior results remain readable but closed',()=>{
+ const now=new Date('2026-12-21T04:59:00Z'),next=new Date('2026-12-21T05:00:00Z');
+ assert.equal(easternDay(now),'2026-12-20');assert.equal(easternDay(next),'2026-12-21');
+ const sunday=dailyFor(easternDay(now)),monday=dailyFor(easternDay(next));assert.equal(sunday.week,'2026-12-14');assert.equal(monday.week,'2026-12-21');
+ assert.deepEqual(scheduledPoll(sunday.poll,now),sunday.choices);assert.ok(pollOpen(sunday.poll,now));assert.ok(!pollOpen(sunday.poll,next));assert.ok(!pollOpen(sunday.matchup,next));assert.ok(pollOpen(monday.matchup,next));
+ assert.equal(scheduledPoll('daily:2027-01-01',now),null);assert.equal(publicDay('2026-02-30',now),false);
+ assert.equal(dateFromIndex(dayIndex('2026-12-20')+1),'2026-12-21');
+});
+test('moderated replies, useful votes, authors, series, feedback and daily polls reuse existing D1 schema safely',async()=>{
+ const sqlite=new DatabaseSync(':memory:');sqlite.exec(readFileSync(new URL('../cloudflare/community-schema.sql',import.meta.url),'utf8'));
+ const DB={prepare(sql){const statement=sqlite.prepare(sql);return {bind(...params){return {all:async()=>({results:statement.all(...params)}),first:async()=>statement.get(...params),run:async()=>({meta:{changes:statement.run(...params).changes}})};},all:async()=>({results:statement.all()})};}};
+ const env={DB,COMMUNITY_SALT:'test salt sufficiently long',MODERATION_KEY:'another distinct test password'};
+ const origin='https://example.test';const send=async(handler,path,payload,ip='192.0.2.1',admin=false)=>{
+  const headers={'CF-Connecting-IP':ip,Origin:origin};if(payload!==undefined)headers['Content-Type']='application/json';if(admin)headers.Authorization='Bearer '+env.MODERATION_KEY;
+  const r=await handler({request:new Request(origin+path,{method:payload===undefined?'GET':'POST',headers,...(payload===undefined?{}:{body:JSON.stringify(payload)})}),env});return {status:r.status,body:await r.json()};
+ };
+ const post=(x,ip)=>send(community,'/api/community',x,ip),get=scope=>send(community,'/api/community?scope='+encodeURIComponent(scope)),admin=x=>send(moderate,'/api/moderate',x,'192.0.2.200',true);
+ const entry=(scope,spoiler=false)=>({action:'post',scope,nickname:'Fixture',body:'A legitimate test message that stays in moderation.',spoiler});
+ assert.equal((await post(entry('author:sarah-j-maas',true))).status,201);
+ let pending=(await admin()).body.posts;const parent=pending[0].id;
+ assert.equal((await post(entry('reply:'+parent))).status,400,'a pending parent cannot receive replies');
+ assert.equal((await post({action:'helpful',id:parent})).status,404);
+ await admin({id:parent,decision:'approve'});
+ assert.equal((await post(entry('reply:'+parent))).status,201);
+ assert.equal((await get('reply:'+parent)).body.posts.length,0);
+ pending=(await admin()).body.posts;const reply=pending.find(x=>x.scope==='reply:'+parent);assert.ok(reply);assert.equal(reply.spoiler,1);assert.equal(reply.parent_status,'approved');
+ await admin({id:reply.id,decision:'approve'});
+ assert.equal((await get('author:sarah-j-maas')).body.posts[0].replies,1);
+ assert.equal((await get('reply:'+parent)).body.posts.length,1);
+ assert.equal((await post(entry('reply:'+reply.id))).status,400,'no nested reply scopes');
+ const first=await post({action:'helpful',id:parent},'192.0.2.2');assert.equal(first.body.count,1);
+ const duplicate=await post({action:'helpful',id:parent},'192.0.2.2');assert.equal(duplicate.body.count,1);assert.equal(duplicate.body.already,true);
+ assert.equal((await post({action:'helpful',id:parent},'192.0.2.3')).body.count,2);
+ assert.equal((await get('author:sarah-j-maas')).body.posts[0].helpful,2);
+ assert.equal((await post(entry('series:fae-alchemy'),'192.0.2.4')).status,201);assert.equal((await post(entry('club:feedback'),'192.0.2.4')).status,201);
+ const daily=dailyFor();assert.equal((await post(entry('daily:'+daily.day),'192.0.2.4')).status,201);
+ const vote=await post({action:'vote',poll:daily.poll,choice:daily.choices[0]},'192.0.2.4');assert.equal(vote.status,201);
+ const poll=await send(community,'/api/community?poll='+encodeURIComponent(daily.poll));assert.equal(poll.body.total,1);assert.equal(poll.body.canVote,true);
+ const prior=dailyFor(dateFromIndex(dayIndex(daily.day)-1));assert.equal((await post({action:'vote',poll:prior.poll,choice:prior.choices[0]},'192.0.2.4')).status,409);
+ await admin({id:parent,decision:'reject'});
+ assert.equal((await get('reply:'+parent)).status,404);
+ assert.equal((await post({action:'helpful',id:reply.id},'192.0.2.5')).status,404);
+ sqlite.close();
+});
+test('release calendar only accepts actual days, escapes calendar text and includes an alarm',()=>{
+ const document={readyState:'loading',addEventListener(){}},window={};
+ const context={document,window,Date,TextEncoder,URL,encodeURIComponent};
+ vm.runInNewContext(text('release-tools.js'),context);
+ const make=window.ATLPReleaseTools.makeCalendar;
+ assert.equal(make({id:'bad',date:'2027-02-30',precision:'day'}),null);assert.equal(make({id:'month',date:'2027-02-01',precision:'month'}),null);
+ const cal=make({id:'book',title:'Magic; books, more\nlines',author:'Author',date:'2027-12-31',precision:'day'});assert.match(cal,/DTSTART;VALUE=DATE:20271231/);assert.match(cal,/DTEND;VALUE=DATE:20280101/);assert.match(cal,/SUMMARY:Magic\\; books\\, more\\nlines/);assert.match(cal,/TRIGGER:-P1D/);
+});
+test('all public mobile feature routes contain correct controls, install metadata and no duplicated scripts',()=>{
+ const pages=['index.html','daily.html','match.html','room.html','whats-new.html','quizzes.html','club.html','authors/sarah-j-maas.html','series.html','news.html','books/wing.html'];
+ for(const page of pages){const s=text(page);assert.match(s,/rel="manifest"/);assert.equal((s.match(/class="mobile-dock"/g)||[]).length,1);const scripts=[...s.matchAll(/<script[^>]+src="([^"?]+)(?:\?[^"]*)?"/g)].map(x=>x[1].replace(/^\//,''));assert.equal(scripts.length,new Set(scripts).size,page);}
+ for(const page of ['moderate.html','editor-studio.html','curation.html'])assert.doesNotMatch(text(page),/rel="manifest"|class="mobile-dock"/);
+ for(const id of ['match-save','match-pass','match-undo','match-reset'])assert.match(text('match.html'),new RegExp('id="'+id+'"'));
+ assert.match(text('index.html'),/href="\/match.html"/);assert.match(text('daily.html'),/id="daily-discussion"/);
+ assert.match(text('whats-new.html'),/data-community-scope="club:feedback"/);
+ assert.match(text('room.html'),/id="share-reading-card"/);assert.match(text('quizzes.html'),/result-share\.js\?v=mobile-1/);
+ assert.match(text('retail-config.js'),/enabled:false/);
+ const manifest=JSON.parse(text('manifest.webmanifest'));assert.equal(manifest.display,'standalone');assert.equal(manifest.icons.length,2);assert.match(text('sw.js'),/req\.mode!=='navigate'/);
+});

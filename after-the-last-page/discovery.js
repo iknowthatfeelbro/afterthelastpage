@@ -11,7 +11,10 @@
    ...base.series.map(x=>({type:'Series',title:x.name,summary:x.items.map(i=>i[0]).join(' · '),href:'/series.html#'+x.id})),
    ...(base.events||[]).map(x=>({type:'Event',title:x.title,author:x.location,summary:x.summary,tags:x.kind+' '+x.start,href:'/events.html#'+x.id})),
    ...Object.entries(base.bibliographies||{}).flatMap(([author,b])=>b.groups.filter(g=>!g.unordered).flatMap(g=>g.titles.filter(t=>!base.books.some(x=>x.title.toLowerCase()===t.toLowerCase()&&x.author===author)).map(t=>({type:'Backlist',title:t,author,summary:g.name,tags:'Previous work '+g.name,href:'/authors/'+ATLP.slug(author)+'.html#backlist'})))),
-   ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'}))
+   ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'})),
+   {type:'Feature',title:'Daily BookTok',summary:'Daily poll, book of the day and weekly character matchups',href:'/daily.html'},
+   {type:'Feature',title:'Book Match',summary:'Swipe right to discover and save your next read',href:'/match.html'},
+   {type:'Feature',title:"What's new",summary:'Changelog, app installation and feature suggestions',href:'/whats-new.html'}
   ];
   for(const x of ATLP.entries){items.push({type:x.kind==='book'?'Book':x.kind==='article'?'Article':'Release',title:x.title,author:x.author,summary:x.summary,tags:[x.genre,x.category,x.series,...(x.tags||[])].filter(Boolean).join(' '),href:ATLP.entryHref(x.id)});}
   const known=new Set(base.authors.map(a=>ATLP.slug(a.name)));for(const e of ATLP.entries){if(e.kind==='article')continue;const id=ATLP.slug(e.author);if(!known.has(id)){known.add(id);items.push({type:'Author',title:e.author,summary:'Published catalog entries',href:ATLP.authorHref(e.author)});}}

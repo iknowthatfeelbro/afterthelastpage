@@ -8,10 +8,11 @@ const resultShare = (() => {
     history.replaceState(history.state, '', url);
   }
   async function copy(button, token, anchor = '') {
-    const url = new URL(location.pathname, location.origin);
+    const url = new URL(location.pathname, 'https://after-the-last-page.pages.dev');
     url.searchParams.set('result', token);
     url.hash = anchor;
     const slot = button.closest('[data-sharing]').querySelector('[data-share-feedback]');
+    if(navigator.share){try{await navigator.share({title:'My After the Last Page quiz result',url:url.href});slot.textContent='';return;}catch(e){if(e.name==='AbortError')return;}}
     try {
       await navigator.clipboard.writeText(url.href);
       slot.textContent = 'Result link copied.';
@@ -96,10 +97,15 @@ const resultShare = (() => {
     try {
       const canvas = buildCard(data);
       const blob = await new Promise((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG unavailable')), 'image/png'));
+      const filename='after-the-last-page-' + data.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.png';
+      if(button.dataset.nativeCard==='true' && typeof File!=='undefined' && navigator.canShare && navigator.share){
+        const file=new File([blob],filename,{type:'image/png'});
+        if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:data.label});slot.textContent='';return;}catch(e){if(e.name==='AbortError'){slot.textContent='Share cancelled.';return;}}}
+      }
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'after-the-last-page-' + data.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.png';
+      link.download = filename;
       document.body.append(link);
       link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
@@ -112,6 +118,6 @@ const resultShare = (() => {
   }
   return {
     token: params.get('result') || '', clear, copy, download,
-    controls: '<div class="share-result" data-sharing><div class="share-buttons"><button class="pill primary" data-download type="button">Save story card ↓</button><button class="pill secondary" data-share type="button">Copy result link</button></div><p data-share-feedback role="status"></p></div>',
+    controls: '<div class="share-result" data-sharing><div class="share-buttons"><button class="pill primary" data-download data-native-card="true" type="button">Share or save story card</button><button class="pill secondary" data-share type="button">Share result link</button></div><p data-share-feedback role="status"></p></div>',
   };
 })();
