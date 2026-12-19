@@ -42,7 +42,7 @@ function renderBooks() {
       <div class="cover" style="--cover:${b.color}"><span>${b.genre.toUpperCase()}</span><b aria-hidden="true">${b.art}</b></div>
       <div class="card-body"><h3>${b.title}</h3><p class="author">${b.author}</p><p class="spice">Spice: ${b.spice} / 5</p><p>${b.hook}</p>
       <ul class="tags" aria-label="Tropes">${b.tags.map(t => `<li>${t}</li>`).join('')}</ul>
-      <details><summary>Before you read</summary><p class="notes">${b.notes}</p><a href="${b.url}">Publisher info ↗</a></details></div>
+      <details><summary>Before you read</summary><p class="notes">${b.notes}</p><a href="${b.url}">Publisher info ↗</a></details><button class="pill secondary similar-button" type="button" data-similar="${b.id}">Find similar reads ↗</button></div>
     </article>`).join('') || '<p>No matches. Try clearing a filter.</p>';
 }
 function setGenre(next) {
@@ -80,6 +80,57 @@ $('roulette-book').addEventListener('click', () => {
 });
 renderBooks();
 
+// Book Hangover: transparent matches based on the existing editorial shelf.
+// It runs locally; no account, external requests, or user data collection.
+const finishedBook = $('finished-book');
+[...books].sort((a,b) => a.title.localeCompare(b.title)).forEach(b =>
+  finishedBook.add(new Option(`${b.title} — ${b.author}`, b.id)));
+function scoreRead(source, candidate, priority) {
+  const common = source.tags.filter(t => candidate.tags.includes(t));
+  const sameGenre = source.genre === candidate.genre;
+  const spiceDiff = Math.abs(source.spice - candidate.spice);
+  const weights = {balanced:[6,5,2], tropes:[12,3,1], genre:[4,25,1], spice:[4,4,22]}[priority];
+  const score = common.length * weights[0] + Number(sameGenre) * weights[1] + (2 - spiceDiff) * weights[2];
+  return {book:candidate, common, sameGenre, spiceDiff, score};
+}
+function showHangover(focusResult = true) {
+  const source = books.find(b => b.id === finishedBook.value);
+  if (!source) return;
+  const priority = $('hangover-priority').value;
+  const ranked = books.filter(b => b.id !== source.id)
+    .map(b => scoreRead(source,b,priority))
+    .sort((a,b) => b.score-a.score || b.common.length-a.common.length || a.spiceDiff-b.spiceDiff || a.book.title.localeCompare(b.book.title))
+    .slice(0,3);
+  $('hangover-heading').textContent = `After ${source.title}, try…`;
+  $('hangover-status').textContent = 'Three picks from our shelf, ranked by your preference.';
+  $('hangover-cards').innerHTML = ranked.map(({book:b,common,sameGenre,spiceDiff}) => {
+    const reasons = [...(common.length ? [`Shared tropes: ${common.join(', ')}`] : []), ...(sameGenre ? [`Same genre: ${b.genre}`] : []), ...(spiceDiff === 0 ? ['Same spice rating'] : spiceDiff === 1 ? ['Spice rating is one level apart'] : [])];
+    return `<article class="card hangover-card"><div class="cover" style="--cover:${b.color}"><span>${b.genre.toUpperCase()}</span><b aria-hidden="true">${b.art}</b></div><div class="card-body"><h3>${b.title}</h3><p class="author">${b.author}</p><p class="spice">Spice: ${b.spice} / 5</p><p>${b.hook}</p><ul class="match-reasons" aria-label="Why this pick">${(reasons.length ? reasons : ['A different direction from our shelf']).map(r=>`<li>${r}</li>`).join('')}</ul><a class="pill secondary" href="#book-${b.id}" data-hangover-read="${b.id}">See book details ↓</a></div></article>`;
+  }).join('');
+  $('hangover-results').hidden = false;
+  if (focusResult) $('hangover-heading').focus();
+}
+$('hangover-form').addEventListener('submit', e => { e.preventDefault(); showHangover(); });
+$('books').addEventListener('click', e => {
+  const button = e.target.closest('[data-similar]');
+  if (!button) return;
+  finishedBook.value = button.dataset.similar;
+  showHangover(false);
+  $('hangover-title').focus({preventScroll:true});
+  $('hangover').scrollIntoView({block:'start'});
+});
+$('hangover-cards').addEventListener('click', e => {
+  const link = e.target.closest('[data-hangover-read]');
+  if (!link) return;
+  e.preventDefault();
+  resetFilters();
+  const card = $(`book-${link.dataset.hangoverRead}`);
+  card.querySelector('details').open = true;
+  card.tabIndex = -1;
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:'start'});
+});
+
 const people = {
   violet: {name:'Violet Sorrengail', book:'wing', bio:'You notice things other people miss. When somebody mistakes that for weakness, that’s usually the moment you win.'},
   feyre: {name:'Feyre Archeron', book:'court', bio:'You stick up for your people, even when the smarter move would be to walk away. And you’re allowed to want something for yourself, too.'},
@@ -116,6 +167,10 @@ quiz.addEventListener('click',e => {
   if (!b) return;
   if (b.id==='start' || b.id==='retry') return startQuiz();
   if (b.hasAttribute('data-share')) return resultShare.copy(b, `twin-${twin}`, 'quiz');
+  if (b.hasAttribute('data-download')) {
+    const p = people[twin], book = books.find(b => b.id === p.book);
+    return resultShare.download(b, {label:'My BookTok twin', name:p.name, description:`${p.bio} Meet her in ${book.title}.`});
+  }
   if (b.dataset.book) {
     resetFilters();
     const card=$(`book-${b.dataset.book}`); card.querySelector('details').open=true;
