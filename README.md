@@ -131,11 +131,10 @@ other existing catalog IDs as coverage changes.
 
 The shared palette, navigation, type and two-column discovery layout are in the
 last section of `after-the-last-page/edition.css`. The new photo-style asset
-`after-the-last-page/assets/book-club-cafe.webp` was generated with the built-in
-image generator, from the prompt direction "candid film-like bookstore café
-photograph of three adult friends chatting over paperbacks and iced coffee, natural
-light, genuine casual smiles, no readable titles or watermark." It is editorial
-illustration rather than a photo of real community members.
+`after-the-last-page/assets/reading-nook.webp` was generated with the built-in
+image generator as a warm, naturally lit reading nook with an annotated paperback,
+stacked burgundy and rose hardbacks, soft linen, and iced coffee. It is an editorial
+photo-style illustration, not a photo of a real location or community members.
 
 Book jackets are loaded lazily using the ISBN-to-edition mapping in
 `after-the-last-page/brand.js` and the

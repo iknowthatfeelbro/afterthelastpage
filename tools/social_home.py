@@ -35,7 +35,7 @@ def build_home(books, releases, articles, events, shelf, hangover):
         <form action="/search.html" method="get" class="home-search"><label class="sr-only" for="home-query">Search books, authors and tropes</label><input id="home-query" name="q" type="search" placeholder="Search books, authors, tropes…" maxlength="150"><button type="submit" class="pill primary">Search</button></form>
         <a class="hero-browse" href="#shelf">Browse the book shelf <span aria-hidden="true">→</span></a>
       </div>
-      <img class="social-hero-photo" src="/assets/book-club-cafe.webp" alt="Friends reading and chatting over coffee in a bookshop" width="1320" height="880" fetchpriority="high">
+      <img class="social-hero-photo" src="/assets/reading-nook.webp" alt="An open, tabbed novel, stacked hardbacks and iced coffee in a sunlit reading nook" width="1440" height="810" fetchpriority="high">
     </section>'''
     radar='<section class="wrap radar-shelf" aria-labelledby="radar-title"><div class="section-head"><h2 id="radar-title">Books on our radar</h2><a href="#shelf">All books <span aria-hidden="true">→</span></a></div><div class="radar-rail" aria-label="Editorial book picks" tabindex="0">'+''.join(picks)+'</div><p class="cover-credit">Our editorial picks, not a live popularity chart. Covers via <a href="https://openlibrary.org/">Open Library</a>; editions may vary.</p></section>'
     browse='<section class="wrap trope-strip" aria-label="Browse by trope"><h2>Browse by trope</h2><div>'+''.join(f'<a href="#shelf" data-home-trope="{e(t)}">{e(t)}</a>' for t in TROPES)+'<a href="#trope">All tropes →</a></div></section>'
