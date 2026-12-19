@@ -7,17 +7,15 @@
 <meta name="theme-color" content="#260f21">
 <meta name="description" content="A late-night reading club for BookTok fans. Find your fictional twin and your next romance by trope or spice level.">
 <title>After the Last Page | A late-night reading club</title>
-<link rel="stylesheet" href="style.css?v=hangover-cards">
-<script src="result-share.js?v=hangover-cards" defer></script>
-<script src="site.js?v=hangover-cards" defer></script>
+<link rel="stylesheet" href="style.css?v=midnight-1">
+<script src="result-share.js?v=midnight-1" defer></script>
+<script src="books-data.js?v=midnight-1" defer></script>
+<script src="reading-room.js?v=midnight-1" defer></script>
+<script src="site.js?v=midnight-1" defer></script>
 </head>
 <body id="top">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBRTBPCX" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav wrap">
-  <a class="logo" href="#top">After the <i>Last Page</i><span>.</span></a>
-  <nav aria-label="Main"><a href="#shelf">Spice shelf</a><a href="/#hangover">Next read</a><a href="/quizzes.html">Quizzes</a><a href="/news.html">Book news</a></nav>
-</header>
+<a class="skip" href="#main">Skip to content</a><header class="nav wrap"><a class="logo" href="/">After the <i>Last Page</i><span>.</span></a><nav aria-label="Main"><a href="/#shelf">Spice shelf</a><a href="/quizzes.html">Quizzes</a><a href="/news.html">Release Radar</a><a href="/editorial.html">Midnight Edition</a><a href="/club.html">Reading Club</a><a href="/room.html">My Room</a></nav></header>
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
@@ -38,6 +36,7 @@
     </figure>
   </section>
   <div class="strip" aria-hidden="true"><span>ENEMIES TO LOVERS</span><b>✦</b><span>FAKE DATING</span><b>✦</b><span>HOCKEY RIVALS</span><b>✦</b><span>FAE COURTS</span><b>✦</b><span>VAMPIRE TRIALS</span></div>
+  <section class="wrap home-edition" aria-labelledby="home-edition-title"><div><p class="kicker"><span class="dot"></span> THE MIDNIGHT EDITION</p><h2 id="home-edition-title">The group chat, <em>with receipts.</em></h2><p>Book news and theories for the readers who are always checking for the next announcement.</p><div class="actions"><a class="pill primary" href="/editorial.html">Read the edition ↗</a><a href="/news.html">Browse upcoming releases ↗</a></div></div><a class="edition-teaser" href="/journal/stormside.html"><img src="/midnight-edition.webp" alt="An imaginary stormy fantasy kingdom beyond a candlelit reading room" width="1200" height="800" loading="lazy"><div><p class="kicker">RUMOR WATCH</p><h3>Stormside is on the calendar.</h3><p>What we know — and what we're just hoping for.</p></div></a></section>
   <section id="hangover" class="hangover wrap" aria-labelledby="hangover-title">
     <div class="hangover-intro">
       <p class="kicker"><span class="dot"></span> THE NEXT CHAPTER</p>
@@ -64,13 +63,13 @@
     <div id="quick-tropes" class="genres quick-tropes" role="group" aria-label="Popular tropes"><button type="button" aria-pressed="false" data-trope="Enemies to lovers">Enemies to lovers</button><button type="button" aria-pressed="false" data-trope="Rivals to lovers">Rivals to lovers</button><button type="button" aria-pressed="false" data-trope="Fake dating">Fake dating</button><button type="button" aria-pressed="false" data-trope="Forced proximity">Forced proximity</button><button type="button" aria-pressed="false" data-trope="Slow burn">Slow burn</button></div>
     <div class="filters">
       <div id="genres" class="genres" role="group" aria-label="Filter by genre"><button type="button" aria-pressed="true" data-genre="All">All reads</button><button type="button" aria-pressed="false" data-genre="Romantasy">Romantasy</button><button type="button" aria-pressed="false" data-genre="Contemporary">Contemporary</button><button type="button" aria-pressed="false" data-genre="Sports romance">Sports romance</button><button type="button" aria-pressed="false" data-genre="Dark romance">Dark romance</button></div>
-      <div class="filter-inputs"><label>Search <input id="search" type="search" placeholder="Title, author or trope"></label><label>Trope <select id="trope"><option value="">Any trope</option></select></label><label>Spice <select id="heat"><option value="">Any level</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option></select></label><button id="clear" class="pill secondary" type="button">Clear filters</button></div>
+      <div class="filter-inputs"><label>Search <input id="search" type="search" placeholder="Title, author or trope"></label><label>Trope <select id="trope"><option value="">Any trope</option></select></label><label>Spice <select id="heat"><option value="">Any level</option><option value="3">3 / 5</option><option value="4">4 / 5</option><option value="5">5 / 5</option><option value="unrated">Not yet rated</option></select></label><button id="clear" class="pill secondary" type="button">Clear filters</button></div>
     </div>
     <aside class="roulette" aria-labelledby="roulette-title">
       <div><p class="kicker">CAN’T PICK?</p><h3 id="roulette-title">TBR Roulette</h3><p>Let the shelf pick your next read from the books that match your filters.</p></div>
       <div><button class="pill primary" id="spin" type="button">Spin for a book</button><p id="roulette-pick" role="status"></p><a id="roulette-book" hidden>See the pick ↓</a></div>
     </aside>
-    <p class="scale">Adult romance shelf. House spice scale: 1 = kisses only · 2 = suggestive / fade to black · 3 = some open-door scenes · 4 = several explicit scenes · 5 = frequent explicit scenes. These are editorial estimates for each book, not quality scores or content warnings.</p>
+    <p class="scale">Adult romance shelf. House spice scale: 1 = kisses only · 2 = suggestive / fade to black · 3 = some open-door scenes · 4 = several explicit scenes · 5 = frequent explicit scenes. Some titles are not yet rated. Scores are editorial estimates, not quality scores or content warnings.</p>
     <p id="count" class="count" role="status"></p><div id="books" class="cards"></div>
     <details class="shelf-sources"><summary>How we picked these books</summary><p>We looked at BookTok coverage from <a href="https://www.kobo.com/blog/the-best-of-booktok-of-2026">Kobo</a>, <a href="https://www.libbylife.com/blog/20-booktok-favorites-to-add-to-your-tbr-in-2026">Libby Life</a>, and <a href="https://www.owlcrate.com/blogs/community/spicy-booktok-books">OwlCrate</a>, then used publisher listings for book details. The shelf mixes recent picks and older favorites; it isn’t a live TikTok chart.</p></details>
   </section>
@@ -79,8 +78,8 @@
     <div id="quiz-box" class="quiz-box"><img class="featured-quiz-art" src="featured-quiz.webp" alt="Four illustrated heroine archetypes, from dragon riders and fae courts to a contemporary scholar" width="1200" height="800" loading="lazy" decoding="async"><button id="start" class="pill primary" type="button">Start the quiz <span aria-hidden="true">↗</span></button></div>
   </div></section>
   <section class="news-teaser wrap" aria-labelledby="news-title"><p class="kicker"><span class="dot"></span> 03 / BOOK NEWS</p><h2 id="news-title">Release <em>radar.</em></h2><p>See what’s coming to romance and romantasy, with spoiler-free previews and release countdowns.</p><div class="actions"><a class="pill secondary" href="/news.html">See upcoming releases ↗</a></div></section>
-  <noscript><p class="wrap">Enable JavaScript to use the book filters and play the character quiz.</p></noscript>
+  <section class="wrap club-teaser" aria-labelledby="club-teaser-title"><h2 id="club-teaser-title">Stay in the <em>club.</em></h2><p>Reader discussions, opening book-boyfriend brackets, and your own reading room.</p><div class="actions"><a href="/club.html" class="pill primary">Join the discussion ↗</a><a href="/room.html" class="pill secondary">Open My Room ↗</a></div></section><noscript><p class="wrap">Enable JavaScript to use the book filters and play the character quiz.</p></noscript>
 </main>
-<footer class="wrap footer"><a class="logo" href="#top">After the <i>Last Page</i><span>.</span></a><p>An independent reading club. Not affiliated with TikTok, authors, or publishers.</p><a href="https://www.tiktok.com/tag/booktok">Explore #BookTok ↗</a></footer>
+<footer class="wrap footer"><a class="logo" href="/">After the <i>Last Page</i><span>.</span></a><p>Independent reading club. Not affiliated with TikTok, authors or publishers. <a href="/community-policy.html">Community &amp; editorial guidelines</a></p><a href="/editorial.html">Read the Midnight Edition ↗</a></footer>
 </body>
 </html>

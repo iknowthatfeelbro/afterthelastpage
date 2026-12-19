@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /moderate
+Sitemap: https://after-the-last-page.pages.dev/sitemap.xml

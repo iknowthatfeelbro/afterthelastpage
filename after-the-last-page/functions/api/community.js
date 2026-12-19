@@ -1,0 +1,68 @@
+import {scopeMode,pollChoices} from '../_shared/community-config.js';
+import {json,ready,sameOrigin,getBody,fingerprint,allowWrite} from '../_shared/community-util.js';
+const rating=x=>Number.isInteger(x)&&x>=1&&x<=5;
+function optionalRating(x){return x===null||x===undefined?null:rating(x)?x:undefined;}
+const noLinks=x=>!/(https?:\/\/|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,})/i.test(x);
+function cleanText(value,max,min=0){
+ if(typeof value!=='string')return null;
+ const text=value.trim();
+ return text.length>=min&&text.length<=max&&noLinks(text)?text:null;
+}
+export async function onRequest(ctx){
+ const {request,env}=ctx;
+ if(!ready(env))return json({enabled:false,error:'Community is not configured yet.'},503);
+ try{
+  if(request.method==='GET'){
+   const url=new URL(request.url);
+   if(url.searchParams.has('poll')){
+    const poll=url.searchParams.get('poll'),choices=pollChoices(poll);
+    if(!choices)return json({error:'Unknown poll.'},404);
+    const {results}=await env.DB.prepare('SELECT choice,COUNT(*) AS count FROM community_votes WHERE poll=? GROUP BY choice').bind(poll).all();
+    const counts=Object.fromEntries(choices.map(c=>[c,0]));
+    for(const row of results)if(Object.hasOwn(counts,row.choice))counts[row.choice]=Number(row.count);
+    return json({enabled:true,choices,counts,total:Object.values(counts).reduce((a,b)=>a+b,0)});
+   }
+   const scope=url.searchParams.get('scope'),mode=scopeMode(scope);
+   if(!mode)return json({error:'Unknown discussion.'},404);
+   const {results}=await env.DB.prepare("SELECT id,kind,nickname,body,spoiler,rating,spice,emotion,appeal,created_at FROM community_posts WHERE scope=? AND status='approved' ORDER BY created_at DESC LIMIT 50").bind(scope).all();
+   const totals=await env.DB.prepare("SELECT COUNT(rating) AS count,AVG(rating) AS rating,AVG(spice) AS spice,AVG(emotion) AS emotion,AVG(appeal) AS appeal FROM community_posts WHERE scope=? AND status='approved' AND kind='review'").bind(scope).first();
+   return json({enabled:true,posts:results,totals});
+  }
+  if(request.method!=='POST')return json({error:'Method not allowed.'},405);
+  if(!sameOrigin(request))return json({error:'Submit from this website.'},403);
+  let p;try{p=await getBody(request);}catch{return json({error:'Invalid or oversized submission.'},400);}
+  if(p.website)return json({error:'Invalid submission.'},400);
+  if(p.action==='vote'){
+   const options=pollChoices(p.poll);
+   if(!options||!options.includes(p.choice))return json({error:'Choose an available poll option.'},400);
+   if(!await allowWrite(env,request))return json({error:'Too many attempts. Try again tomorrow.'},429);
+   const voter=await fingerprint(env,request,'vote:'+p.poll);
+   const result=await env.DB.prepare('INSERT OR IGNORE INTO community_votes(poll,voter,choice,created_at) VALUES(?,?,?,?)').bind(p.poll,voter,p.choice,new Date().toISOString()).run();
+   if(!result.meta.changes)return json({error:'A vote from this network is already recorded.'},409);
+   return json({success:true},201);
+  }
+  if(p.action==='report'){
+   if(typeof p.id!=='string'||!/^[0-9a-f-]{36}$/.test(p.id))return json({error:'Unknown post.'},400);
+   if(!await allowWrite(env,request))return json({error:'Too many attempts. Try again tomorrow.'},429);
+   const reporter=await fingerprint(env,request,'report:'+p.id);
+   const result=await env.DB.prepare("INSERT OR IGNORE INTO community_reports(post_id,reporter,created_at) SELECT id,?,? FROM community_posts WHERE id=? AND status='approved'").bind(reporter,new Date().toISOString(),p.id).run();
+   return json({success:!!result.meta.changes,message:'Report submitted or already recorded.'});
+  }
+  if(p.action!=='post')return json({error:'Unknown action.'},400);
+  const mode=scopeMode(p.scope);
+  if(!mode)return json({error:'Unknown discussion.'},400);
+  const nickname=cleanText(p.nickname??'',40),body=cleanText(p.body,1800,12);
+  if(nickname===null||body===null)return json({error:'Use 12–1800 characters, a short nickname, and no links or contact information.'},400);
+  if(typeof p.spoiler!=='boolean')return json({error:'Choose the spoiler setting.'},400);
+  const overall=optionalRating(p.rating),spice=optionalRating(p.spice),emotion=optionalRating(p.emotion),appeal=optionalRating(p.appeal);
+  if([overall,spice,emotion,appeal].some(x=>x===undefined))return json({error:'Ratings must be whole numbers from 1 to 5.'},400);
+  if(mode!=='review'&&[overall,spice,emotion,appeal].some(x=>x!==null))return json({error:'Ratings are supported only on book pages.'},400);
+  if(mode==='review'&&!overall&&[spice,emotion,appeal].some(x=>x!==null))return json({error:'Select an overall rating or leave all ratings blank for a discussion comment.'},400);
+  const kind=mode==='review'?(overall?'review':'comment'):mode;
+  if(!await allowWrite(env,request))return json({error:'Too many submissions. Try again tomorrow.'},429);
+  const id=crypto.randomUUID();
+  await env.DB.prepare("INSERT INTO community_posts(id,scope,kind,nickname,body,spoiler,rating,spice,emotion,appeal,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?)")
+   .bind(id,p.scope,kind,nickname||'Anonymous reader',body,p.spoiler?1:0,overall,spice,emotion,appeal,new Date().toISOString()).run();
+  return json({success:true,message:'Submitted for moderation. It is not public yet.'},201);
+ }catch(error){console.error('Community request failed',error?.message);return json({enabled:false,error:'Community is temporarily unavailable.'},503);}
+}
