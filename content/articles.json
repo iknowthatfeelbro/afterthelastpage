@@ -1,56 +1,411 @@
 [
- {
-  "id":"stormside","title":"Stormside is on the calendar. The theories can officially begin.","category":"Rumor watch","status":"Release listed","date":"2026-12-18","theme":"storm","glyph":"✧","dek":"Alex Aster’s Starside sequel has an April date, but the listing is still keeping its secrets.",
-  "sections":[
-   {"heading":"Okay, group chat. Put down the highlighters.","paragraphs":["Alex Aster is taking us back to the world of Starside, and there is finally a date worth circling. Bloomsbury lists Stormside for April 20, 2027. A US Bookshop.org listing gives the same date for the deluxe edition. If you have been waiting to put the sequel on your TBR, this is the bit we can actually put on a calendar.","The less convenient part? The public description is still keeping things extremely close to the chest. We know this is book two, but there is not enough confirmed plot information in the publisher listing to start assigning betrayals, endgames, or character deaths. And honestly, that is where the fun of the waiting period begins."]},
-   {"heading":"What we know — and what we're just hoping for","paragraphs":["Starside introduced a realm divided between magic-rich immortals and mortals who have to fight for access to that power. That setup alone leaves plenty of questions to argue over while we wait. Will the second book spend more time on the other side of the divide? What will it mean to earn power rather than inherit it? Those are questions, not leaks or promises about the plot.","The deluxe limited edition is also listed, but don't let a retailer mockup or a placeholder page convince you that every design detail is final. Editions, covers, and publication schedules can change. We’ll update this page when a reliable reveal gives us something new."]},
-   {"heading":"What we'd love to see","paragraphs":["More of the world beyond the competition, relationships that have to survive real consequences, and revelations that make the first book worth rereading. If you have a completely unhinged theory, please label it as a theory and bring it to the discussion. No ending spoilers in the open, okay?"]}
-  ],
-  "sources":[{"label":"Bloomsbury — Stormside listing","url":"https://www.bloomsbury.com/uk/stormside-9781037202872/"},{"label":"Bookshop.org US — deluxe edition listing","url":"https://bookshop.org/p/books/stormside-deluxe-limited-edition-a-novel-alex-aster/e1df2f099188c0bc?ean=9780063462489"},{"label":"Bloomsbury — Starside","url":"https://www.bloomsbury.com/uk/starside-9781037202377/"}],"related":"starside","release":"stormside"
- },
- {
-  "id":"empyrean-book-four","title":"Fourth Wing book four: please do not fall for that release date.","category":"Rumor watch","status":"In development · no date verified","date":"2026-12-18","theme":"dragon","glyph":"♜","dek":"There is a next Empyrean book in the works. A shiny graphic-novel preorder is not the same thing.",
-  "sections":[
-   {"heading":"The group chat needs a fact check.","paragraphs":["There is a very particular kind of excitement that comes with an unfinished romantasy series. Every vague announcement starts looking suspicious, and every date found on a retailer page feels like a clue. But before we start booking time off work: we have not found an official release date or public title for the fourth Empyrean novel.","In a November 23 report about Rebecca Yarros's This Is Audible interview, she discussed how working on a different romance gave her fresh ideas for book four. That is encouraging evidence that the story is being developed, not a publication announcement. Her official coming-soon page currently gives a date for a different project."]},
-   {"heading":"The April date is real. The book is different.","paragraphs":["April 6, 2027 is the announced date for volume one of the Fourth Wing graphic novel, adapted by Yarros. That is worth getting excited about in its own right. It is not the next numbered novel in the Empyrean series. If you see a countdown labeling that date book four, keep scrolling until you find a source.","For anyone doing a reread before the next installment, the numbered novels are Fourth Wing, Iron Flame, and Onyx Storm. The author’s site is a much better place to start than a cropped screenshot without context."]},
-   {"heading":"The theory corner","paragraphs":["What do we want from the next installment? Answers that feel earned, room for the characters to breathe, and a story that makes the wait worth it. That's our wishlist, not an early look at the manuscript. Until the author or publisher posts something definite, we're leaving the release date blank."]}
-  ],
-  "sources":[{"label":"Rebecca Yarros — coming-soon page","url":"https://rebeccayarros.com/coming-soon/"},{"label":"Rebecca Yarros — Empyrean series","url":"https://rebeccayarros.com/empyrean"},{"label":"The Bookfeed — reporting on the November Audible interview","url":"https://thebookfeed.com/news/rebecca-yarros-audible-interview-fourth-wing-4/"}],"related":"wing","release":"wing-graphic"
- },
- {
-  "id":"acotar-january","title":"ACOTAR in January? Apparently we're not getting a recovery period.","category":"Book news","status":"Publisher confirmed","date":"2026-12-18","theme":"court","glyph":"♛","dek":"A Court of Forgotten Melody follows Splintered Harmony on January 12, 2027.",
-  "sections":[
-   {"heading":"Clear another spot on the nightstand.","paragraphs":["Bloomsbury has put January 12, 2027 on the calendar for A Court of Forgotten Melody, the seventh book in Sarah J. Maas’s A Court of Thorns and Roses series. It comes less than three months after A Court of Splintered Harmony, released October 27, 2026. That is a relatively short gap between installments, especially when you have an entire fictional world to process.","The publisher has an official series hub, and the author's news page also lists the publication schedule. For once, this date is not something we are trying to piece together from an emoji."]},
-   {"heading":"The no-spoilers reading order","paragraphs":["If you're catching up, start with A Court of Thorns and Roses, followed by A Court of Mist and Fury, A Court of Wings and Ruin, A Court of Frost and Starlight, A Court of Silver Flames, and A Court of Splintered Harmony. Read A Court of Forgotten Melody after those. Save sequel blurbs and discussion threads until you're ready; some publisher descriptions give away earlier events.","If your group chat is already deep into theories, make a separate spoiler thread. Everyone deserves the chance to meet these characters at their own pace."]},
-   {"heading":"Our wishlist, not a prediction","paragraphs":["More time with characters whose stories feel unfinished, relationships that are allowed to be messy, and a conclusion that makes sense emotionally rather than just surprising people. No promises, no imaginary insider tips. January has enough pressure as it is."]}
-  ],
-  "sources":[{"label":"Bloomsbury — official ACOTAR hub","url":"https://www.bloomsbury.com/us/discover/sarah-j-maas/a-court-of-thorns-and-roses/"},{"label":"Sarah J. Maas — latest news","url":"https://sarahjmaas.com/news/"},{"label":"Bloomsbury — series reading order","url":"https://www.bloomsbury.com/us/series/a-court-of-thorns-and-roses/"}],"related":"court","release":"forgotten-melody"
- },
- {
-  "id":"fourth-wing-screen","title":"Fourth Wing on screen: the dragons are coming, but let's talk about casting rumors.","category":"Rumor watch","status":"Adaptation in development","date":"2026-12-18","theme":"dragon","glyph":"ϟ","dek":"Prime Video's adaptation is real. Fan casting is still fan casting.",
-  "sections":[
-   {"heading":"Yes, the screen adaptation is happening.","paragraphs":["Rebecca Yarros's site reports that Amazon MGM and Outlier Society are developing a television version of Fourth Wing. A December Variety interview with Amazon television executive Peter Friedlander discussed getting the series greenlit. So we have a real production to follow, rather than a hopeful viral rumor.","The details we are not treating as confirmed are a premiere date and a complete cast. Those are exactly the kinds of things that can change, even after a project moves forward. A fan edit can be beautiful without being a press release."]},
-   {"heading":"Our dream adaptation checklist","paragraphs":["Dragons need to feel like characters, not background decoration. The world needs to have room for friendships, tension, and those quiet conversations that make the spectacular moments work. And please, let the characters earn their dynamics instead of rushing through them to get to the next big scene.","That is editorial opinion, obviously. We are not pretending to have seen scripts, footage, or an unreleased casting list. We will update this coverage when the studio makes an official announcement."]},
-   {"heading":"While we wait","paragraphs":["Start with the first novel if the series is new to you. If you are already caught up, the site has an Empyrean reading-order guide and a Violet-or-Xaden quiz. And if you want to fancast the whole war college, label it your dream cast in the club rather than calling it leaked information."]}
-  ],
-  "sources":[{"label":"Rebecca Yarros — news","url":"https://rebeccayarros.com/news"},{"label":"Variety — Amazon television executive interview","url":"https://au.variety.com/2026/tv/features/amazon-tv-peter-friedlander-more-shows-quick-decisions-43474/"}],"related":"wing"
- },
- {
-  "id":"seven-and-the-swift","title":"The Shield of Sparrows finale is coming. Here's why we're watching the date.","category":"Rumor watch","status":"Title confirmed · date listed","date":"2026-12-18","theme":"court","glyph":"♜","dek":"Seven and the Swift is confirmed as Devney Perry’s trilogy conclusion; March 9 is the date currently listed by multiple sources.",
-  "sections":[
-   {"heading":"A finale is basically an emotional threat.","paragraphs":["Devney Perry has officially named the third Shield of Sparrows book Seven and the Swift. Her author page describes it as the conclusion to the trilogy. Penguin UK's listing and a US bookseller currently show March 9, 2027. We are keeping that date on Release Radar as listed, with a little extra caution because publication metadata can conflict or be revised.","The most useful thing to know is that the trilogy has a clear order: Shield of Sparrows, Rites of the Starling, and then Seven and the Swift. If you have only read the first, you have a second book to catch up on while we wait."]},
-   {"heading":"How much of the future plot do we actually know?","paragraphs":["The author’s official description points toward a final quest in Calandra. We’re intentionally not recapping the character-specific details here, because they may spoil the second book. There is a big difference between a publisher synopsis and a leaked ending, and neither belongs in a spoiler-free headline.","We can speculate about what makes a good finale without declaring that anyone is going to live, die, or end up with a particular character. A few answers to the larger worldbuilding questions would be lovely. So would an ending that has the courage to let the characters' choices matter."]},
-   {"heading":"Before you preorder","paragraphs":["Check the edition, the retailer and the date. A gorgeous special edition is still a book you want to receive — and release days can move. We'll keep the calendar sourced and mark a confirmed date change instead of quietly swapping the countdown."]}
-  ],
-  "sources":[{"label":"Devney Perry — official Seven and the Swift page","url":"https://devneyperry.com/books/seven-and-the-swift/"},{"label":"Penguin UK — listed release date","url":"https://www.penguin.co.uk/books/476863/seven-and-the-swift-by-perry-devney/9781911750222"},{"label":"Harvard Book Store — US listing","url":"https://www.harvard.com/book/9781682818251"}],"related":"shield","release":"seven-swift"
- },
- {
-  "id":"unrivaled-news","title":"Shane and Ilya are not done with us, and we are very much not complaining.","category":"Book news","status":"Author confirmed","date":"2026-12-18","theme":"rink","glyph":"✧","dek":"Rachel Reid confirms Unrivaled, the seventh Game Changers book, for June 1, 2027.",
-  "sections":[
-   {"heading":"Hockey romance friends, come closer.","paragraphs":["Rachel Reid’s official FAQ says Unrivaled will be released on June 1, 2027, and that the story picks up after The Long Game. Harlequin's listing agrees on the on-sale date. So if you have been wondering whether Shane and Ilya are getting another chapter of their lives, the answer is officially yes.","For anyone arriving from the Heated Rivalry adaptation, the two novels to put on your immediate reading list are Heated Rivalry and The Long Game. You can absolutely explore the other Game Changers couples too. Just don't read the Unrivaled description if you want to stay completely unspoiled for the earlier books."]},
-   {"heading":"Why this is such a fun release to follow","paragraphs":["A relationship after its big romantic milestone can be as compelling as the journey toward it. What happens when two people have to work out how to live with the choices they made? There is space for humor, difficult conversations, and an entirely different kind of tension than the first meeting.","That's what we're looking forward to, not a prediction about the manuscript. No fake excerpt from us, and no quotes lifted from another reader’s review."]},
-   {"heading":"Your wait-time assignment","paragraphs":["If you're a hockey romance reader, tell us which trope keeps pulling you back: enemies to lovers, a rival team, or the slow-burn teammate situation. You can save Unrivaled in Release Radar and join the next character matchup in the Reading Club."]}
-  ],
-  "sources":[{"label":"Rachel Reid — official FAQ","url":"https://www.rachelreidwrites.com/faqs"},{"label":"Harlequin — Unrivaled listing","url":"https://harlequin.com/products/unrivaled"},{"label":"Rachel Reid — The Long Game","url":"https://www.rachelreidwrites.com/the-long-game"}],"related":"heated","release":"unrivaled"
- }
+  {
+    "id": "stormside",
+    "title": "Stormside is on the calendar. The theories can officially begin.",
+    "category": "Rumor watch",
+    "status": "Release listed",
+    "date": "2026-12-18",
+    "theme": "storm",
+    "glyph": "✧",
+    "dek": "Alex Aster’s Starside sequel has an April date, but the listing is still keeping its secrets.",
+    "sections": [
+      {
+        "heading": "Okay, group chat. Put down the highlighters.",
+        "paragraphs": [
+          "Alex Aster is taking us back to the world of Starside, and there is finally a date worth circling. Bloomsbury lists Stormside for April 20, 2027. A US Bookshop.org listing gives the same date for the deluxe edition. If you have been waiting to put the sequel on your TBR, this is the bit we can actually put on a calendar.",
+          "The less convenient part? The public description is still keeping things extremely close to the chest. We know this is book two, but there is not enough confirmed plot information in the publisher listing to start assigning betrayals, endgames, or character deaths. And honestly, that is where the fun of the waiting period begins."
+        ]
+      },
+      {
+        "heading": "What we know — and what we're just hoping for",
+        "paragraphs": [
+          "Starside introduced a realm divided between magic-rich immortals and mortals who have to fight for access to that power. That setup alone leaves plenty of questions to argue over while we wait. Will the second book spend more time on the other side of the divide? What will it mean to earn power rather than inherit it? Those are questions, not leaks or promises about the plot.",
+          "The deluxe limited edition is also listed, but don't let a retailer mockup or a placeholder page convince you that every design detail is final. Editions, covers, and publication schedules can change. We’ll update this page when a reliable reveal gives us something new."
+        ]
+      },
+      {
+        "heading": "What we'd love to see",
+        "paragraphs": [
+          "More of the world beyond the competition, relationships that have to survive real consequences, and revelations that make the first book worth rereading. If you have a completely unhinged theory, please label it as a theory and bring it to the discussion. No ending spoilers in the open, okay?"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Bloomsbury — Stormside listing",
+        "url": "https://www.bloomsbury.com/uk/stormside-9781037202872/"
+      },
+      {
+        "label": "Bookshop.org US — deluxe edition listing",
+        "url": "https://bookshop.org/p/books/stormside-deluxe-limited-edition-a-novel-alex-aster/e1df2f099188c0bc?ean=9780063462489"
+      },
+      {
+        "label": "Bloomsbury — Starside",
+        "url": "https://www.bloomsbury.com/uk/starside-9781037202377/"
+      }
+    ],
+    "related": "starside",
+    "release": "stormside"
+  },
+  {
+    "id": "january-2027-reading-list",
+    "title": "Five January releases worth making room for",
+    "category": "Book news",
+    "status": "Publisher listings checked",
+    "date": "2026-12-19",
+    "theme": "court",
+    "glyph": "✧",
+    "dek": "From a hockey broadcast booth to a mountain university, the first few weeks of 2027 are already getting crowded.",
+    "sections": [
+      {
+        "heading": "January 5 has a little bit of everything",
+        "paragraphs": [
+          "If you like a romance built around banter, Amy Lea’s The Rivalry Reset is an easy one to put on the list. Instead of another player as the lead, the premise centers on hockey broadcasters. One wakes up with amnesia and a very different opinion of his cohost.",
+          "Leena Kazak’s Between Tides & Thunder is the option for anyone who immediately clicks on arranged-marriage or enemies-to-lovers recommendations. It is billed as a standalone, and the first hardcover printing has deluxe features.",
+          "Prefer a creepy university over a warring kingdom? RuNyx returns to Verenmore with Arkana, a Gothikana prequel. That makes three very different reasons to get excited about January 5."
+        ]
+      },
+      {
+        "heading": "A little more for the TBR",
+        "paragraphs": [
+          "Hannah Bonam-Young’s People Pleasing also lands January 5, with a return-home setup and a former love. And A Court of Forgotten Melody is currently listed for January 12. If you are catching up on that series, do yourself a favor and save the sequel descriptions until you finish the earlier books.",
+          "These are publisher-listed dates, not a guarantee that every retailer will deliver every edition on time. If you are trying to stick to a budget, pick the one you are genuinely looking forward to rather than preordering every pretty edition. The full calendar is here whenever you want to revisit it."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Penguin Random House — The Rivalry Reset",
+        "url": "https://www.penguinrandomhouse.com/books/740350/the-rivalry-reset-by-amy-lea/"
+      },
+      {
+        "label": "Simon & Schuster — Between Tides & Thunder",
+        "url": "https://www.simonandschuster.com/books/Between-Tides-Thunder/Leena-Kazak/9798347127894"
+      },
+      {
+        "label": "Macmillan — Arkana",
+        "url": "https://us.macmillan.com/books/9781250458346/arkana/"
+      },
+      {
+        "label": "Penguin Random House — People Pleasing",
+        "url": "https://www.penguinrandomhouse.com/books/799500/people-pleasing-by-hannah-bonam-young/"
+      },
+      {
+        "label": "Bloomsbury — ACOTAR series",
+        "url": "https://www.bloomsbury.com/us/discover/sarah-j-maas/a-court-of-thorns-and-roses/"
+      }
+    ],
+    "related": "court",
+    "release": "rivalry-reset"
+  },
+  {
+    "id": "arkana-gothikana",
+    "title": "Going back to Verenmore: what we know about Arkana",
+    "category": "Book news",
+    "status": "Publisher listed",
+    "date": "2026-12-19",
+    "theme": "court",
+    "glyph": "☾",
+    "dek": "RuNyx’s Gothikana prequel has a January 5 release date. Here’s what to read before it arrives.",
+    "sections": [
+      {
+        "heading": "The new book takes us backward, not forward",
+        "paragraphs": [
+          "Macmillan lists Arkana, a prequel to Gothikana, for January 5, 2027. The description introduces Lenore Emmeranne, who accepts a mysterious employment offer at the mountain university of Verenmore. The setting alone leaves plenty of room for old secrets.",
+          "The connection to Gothikana is the interesting part. The earlier-published book follows Corvina Clemm at the same secluded university, with mysterious disappearances and a forbidden romance. The prequel gives us a chance to see a different part of its history."
+        ]
+      },
+      {
+        "heading": "Should you read Gothikana first?",
+        "paragraphs": [
+          "Our suggestion for a first-time reader is to start with Gothikana, simply because that was the story published first. It introduces the setting on its own terms. If the author offers a more specific reading-order recommendation, we will update the guide.",
+          "Both books are adult gothic romances. Gothikana includes an academic power imbalance and dark themes; check the publisher and the book’s warnings. No need to spoil the mysteries for yourself in the name of getting ready."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Macmillan — Arkana",
+        "url": "https://us.macmillan.com/books/9781250458346/arkana/"
+      },
+      {
+        "label": "Macmillan — Gothikana",
+        "url": "https://us.macmillan.com/books/9781250334206/gothikana/"
+      }
+    ],
+    "related": "gothikana",
+    "release": "arkana"
+  },
+  {
+    "id": "fae-alchemy-screen-watch",
+    "title": "Quicksilver is heading toward the screen. Here is what is actually known.",
+    "category": "Rumor watch",
+    "status": "Feature film in development",
+    "date": "2026-12-19",
+    "theme": "dragon",
+    "glyph": "✦",
+    "dek": "The Fae & Alchemy film project is real, but the publisher has not given us a complete cast or premiere date.",
+    "sections": [
+      {
+        "heading": "A film project is not a trailer",
+        "paragraphs": [
+          "Hachette’s listing for Brimstone identifies a Quicksilver series feature film as being in development with Netflix. That is encouraging if you love Callie Hart’s world, but it is important to distinguish the development announcement from a finished production.",
+          "We have not verified a cast or a premiere date. That means any fancast belongs squarely in the theory corner, however convincing an edit might look."
+        ]
+      },
+      {
+        "heading": "Two books to catch up on",
+        "paragraphs": [
+          "Quicksilver is where to begin. Brimstone, released in 2025, is the second Fae & Alchemy novel, and it is already available. The publisher’s Brimstone description reveals parts of the first book’s plot; if you are going in fresh, skip it until you are caught up.",
+          "The fantasy world, the magic system and the chemistry are where we would want an adaptation to spend its time. That is a reader wishlist, not information from a script. We are keeping a place on the watchlist for genuine announcements rather than inventing updates."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Hachette — Brimstone and feature film development",
+        "url": "https://www.hachettebookgroup.com/titles/callie-hart/brimstone-standard-edition/9781538776001/?lens=grand-central-publishing"
+      },
+      {
+        "label": "Hachette — Quicksilver",
+        "url": "https://www.hachettebookgroup.com/titles/callie-hart/quicksilver/9781538774212/"
+      }
+    ],
+    "related": "quicksilver"
+  },
+  {
+    "id": "empyrean-book-four",
+    "title": "Fourth Wing book four: please do not fall for that release date.",
+    "category": "Rumor watch",
+    "status": "In development · no date verified",
+    "date": "2026-12-18",
+    "theme": "dragon",
+    "glyph": "♜",
+    "dek": "There is a next Empyrean book in the works. A shiny graphic-novel preorder is not the same thing.",
+    "sections": [
+      {
+        "heading": "The group chat needs a fact check.",
+        "paragraphs": [
+          "There is a very particular kind of excitement that comes with an unfinished romantasy series. Every vague announcement starts looking suspicious, and every date found on a retailer page feels like a clue. But before we start booking time off work: we have not found an official release date or public title for the fourth Empyrean novel.",
+          "In a November 23 report about Rebecca Yarros's This Is Audible interview, she discussed how working on a different romance gave her fresh ideas for book four. That is encouraging evidence that the story is being developed, not a publication announcement. Her official coming-soon page currently gives a date for a different project."
+        ]
+      },
+      {
+        "heading": "The April date is real. The book is different.",
+        "paragraphs": [
+          "April 6, 2027 is the announced date for volume one of the Fourth Wing graphic novel, adapted by Yarros. That is worth getting excited about in its own right. It is not the next numbered novel in the Empyrean series. If you see a countdown labeling that date book four, keep scrolling until you find a source.",
+          "For anyone doing a reread before the next installment, the numbered novels are Fourth Wing, Iron Flame, and Onyx Storm. The author’s site is a much better place to start than a cropped screenshot without context."
+        ]
+      },
+      {
+        "heading": "The theory corner",
+        "paragraphs": [
+          "What do we want from the next installment? Answers that feel earned, room for the characters to breathe, and a story that makes the wait worth it. That's our wishlist, not an early look at the manuscript. Until the author or publisher posts something definite, we're leaving the release date blank."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rebecca Yarros — coming-soon page",
+        "url": "https://rebeccayarros.com/coming-soon/"
+      },
+      {
+        "label": "Rebecca Yarros — Empyrean series",
+        "url": "https://rebeccayarros.com/empyrean"
+      },
+      {
+        "label": "The Bookfeed — reporting on the November Audible interview",
+        "url": "https://thebookfeed.com/news/rebecca-yarros-audible-interview-fourth-wing-4/"
+      }
+    ],
+    "related": "wing",
+    "release": "wing-graphic"
+  },
+  {
+    "id": "acotar-january",
+    "title": "ACOTAR in January? Apparently we're not getting a recovery period.",
+    "category": "Book news",
+    "status": "Publisher confirmed",
+    "date": "2026-12-18",
+    "theme": "court",
+    "glyph": "♛",
+    "dek": "A Court of Forgotten Melody follows Splintered Harmony on January 12, 2027.",
+    "sections": [
+      {
+        "heading": "Clear another spot on the nightstand.",
+        "paragraphs": [
+          "Bloomsbury has put January 12, 2027 on the calendar for A Court of Forgotten Melody, the seventh book in Sarah J. Maas’s A Court of Thorns and Roses series. It comes less than three months after A Court of Splintered Harmony, released October 27, 2026. That is a relatively short gap between installments, especially when you have an entire fictional world to process.",
+          "The publisher has an official series hub, and the author's news page also lists the publication schedule. For once, this date is not something we are trying to piece together from an emoji."
+        ]
+      },
+      {
+        "heading": "The no-spoilers reading order",
+        "paragraphs": [
+          "If you're catching up, start with A Court of Thorns and Roses, followed by A Court of Mist and Fury, A Court of Wings and Ruin, A Court of Frost and Starlight, A Court of Silver Flames, and A Court of Splintered Harmony. Read A Court of Forgotten Melody after those. Save sequel blurbs and discussion threads until you're ready; some publisher descriptions give away earlier events.",
+          "If your group chat is already deep into theories, make a separate spoiler thread. Everyone deserves the chance to meet these characters at their own pace."
+        ]
+      },
+      {
+        "heading": "Our wishlist, not a prediction",
+        "paragraphs": [
+          "More time with characters whose stories feel unfinished, relationships that are allowed to be messy, and a conclusion that makes sense emotionally rather than just surprising people. No promises, no imaginary insider tips. January has enough pressure as it is."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Bloomsbury — official ACOTAR hub",
+        "url": "https://www.bloomsbury.com/us/discover/sarah-j-maas/a-court-of-thorns-and-roses/"
+      },
+      {
+        "label": "Sarah J. Maas — latest news",
+        "url": "https://sarahjmaas.com/news/"
+      },
+      {
+        "label": "Bloomsbury — series reading order",
+        "url": "https://www.bloomsbury.com/us/series/a-court-of-thorns-and-roses/"
+      }
+    ],
+    "related": "court",
+    "release": "forgotten-melody"
+  },
+  {
+    "id": "fourth-wing-screen",
+    "title": "Fourth Wing on screen: the dragons are coming, but let's talk about casting rumors.",
+    "category": "Rumor watch",
+    "status": "Adaptation in development",
+    "date": "2026-12-18",
+    "theme": "dragon",
+    "glyph": "ϟ",
+    "dek": "Prime Video's adaptation is real. Fan casting is still fan casting.",
+    "sections": [
+      {
+        "heading": "Yes, the screen adaptation is happening.",
+        "paragraphs": [
+          "Rebecca Yarros's site reports that Amazon MGM and Outlier Society are developing a television version of Fourth Wing. A December Variety interview with Amazon television executive Peter Friedlander discussed getting the series greenlit. So we have a real production to follow, rather than a hopeful viral rumor.",
+          "The details we are not treating as confirmed are a premiere date and a complete cast. Those are exactly the kinds of things that can change, even after a project moves forward. A fan edit can be beautiful without being a press release."
+        ]
+      },
+      {
+        "heading": "Our dream adaptation checklist",
+        "paragraphs": [
+          "Dragons need to feel like characters, not background decoration. The world needs to have room for friendships, tension, and those quiet conversations that make the spectacular moments work. And please, let the characters earn their dynamics instead of rushing through them to get to the next big scene.",
+          "That is editorial opinion, obviously. We are not pretending to have seen scripts, footage, or an unreleased casting list. We will update this coverage when the studio makes an official announcement."
+        ]
+      },
+      {
+        "heading": "While we wait",
+        "paragraphs": [
+          "Start with the first novel if the series is new to you. If you are already caught up, the site has an Empyrean reading-order guide and a Violet-or-Xaden quiz. And if you want to fancast the whole war college, label it your dream cast in the club rather than calling it leaked information."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rebecca Yarros — news",
+        "url": "https://rebeccayarros.com/news"
+      },
+      {
+        "label": "Variety — Amazon television executive interview",
+        "url": "https://au.variety.com/2026/tv/features/amazon-tv-peter-friedlander-more-shows-quick-decisions-43474/"
+      }
+    ],
+    "related": "wing"
+  },
+  {
+    "id": "seven-and-the-swift",
+    "title": "The Shield of Sparrows finale is coming. Here's why we're watching the date.",
+    "category": "Rumor watch",
+    "status": "Title confirmed · date listed",
+    "date": "2026-12-18",
+    "theme": "court",
+    "glyph": "♜",
+    "dek": "Seven and the Swift is confirmed as Devney Perry’s trilogy conclusion; March 9 is the date currently listed by multiple sources.",
+    "sections": [
+      {
+        "heading": "A finale is basically an emotional threat.",
+        "paragraphs": [
+          "Devney Perry has officially named the third Shield of Sparrows book Seven and the Swift. Her author page describes it as the conclusion to the trilogy. Penguin UK's listing and a US bookseller currently show March 9, 2027. We are keeping that date on Release Radar as listed, with a little extra caution because publication metadata can conflict or be revised.",
+          "The most useful thing to know is that the trilogy has a clear order: Shield of Sparrows, Rites of the Starling, and then Seven and the Swift. If you have only read the first, you have a second book to catch up on while we wait."
+        ]
+      },
+      {
+        "heading": "How much of the future plot do we actually know?",
+        "paragraphs": [
+          "The author’s official description points toward a final quest in Calandra. We’re intentionally not recapping the character-specific details here, because they may spoil the second book. There is a big difference between a publisher synopsis and a leaked ending, and neither belongs in a spoiler-free headline.",
+          "We can speculate about what makes a good finale without declaring that anyone is going to live, die, or end up with a particular character. A few answers to the larger worldbuilding questions would be lovely. So would an ending that has the courage to let the characters' choices matter."
+        ]
+      },
+      {
+        "heading": "Before you preorder",
+        "paragraphs": [
+          "Check the edition, the retailer and the date. A gorgeous special edition is still a book you want to receive — and release days can move. We'll keep the calendar sourced and mark a confirmed date change instead of quietly swapping the countdown."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Devney Perry — official Seven and the Swift page",
+        "url": "https://devneyperry.com/books/seven-and-the-swift/"
+      },
+      {
+        "label": "Penguin UK — listed release date",
+        "url": "https://www.penguin.co.uk/books/476863/seven-and-the-swift-by-perry-devney/9781911750222"
+      },
+      {
+        "label": "Harvard Book Store — US listing",
+        "url": "https://www.harvard.com/book/9781682818251"
+      }
+    ],
+    "related": "shield",
+    "release": "seven-swift"
+  },
+  {
+    "id": "unrivaled-news",
+    "title": "Shane and Ilya are not done with us, and we are very much not complaining.",
+    "category": "Book news",
+    "status": "Author confirmed",
+    "date": "2026-12-18",
+    "theme": "rink",
+    "glyph": "✧",
+    "dek": "Rachel Reid confirms Unrivaled, the seventh Game Changers book, for June 1, 2027.",
+    "sections": [
+      {
+        "heading": "Hockey romance friends, come closer.",
+        "paragraphs": [
+          "Rachel Reid’s official FAQ says Unrivaled will be released on June 1, 2027, and that the story picks up after The Long Game. Harlequin's listing agrees on the on-sale date. So if you have been wondering whether Shane and Ilya are getting another chapter of their lives, the answer is officially yes.",
+          "For anyone arriving from the Heated Rivalry adaptation, the two novels to put on your immediate reading list are Heated Rivalry and The Long Game. You can absolutely explore the other Game Changers couples too. Just don't read the Unrivaled description if you want to stay completely unspoiled for the earlier books."
+        ]
+      },
+      {
+        "heading": "Why this is such a fun release to follow",
+        "paragraphs": [
+          "A relationship after its big romantic milestone can be as compelling as the journey toward it. What happens when two people have to work out how to live with the choices they made? There is space for humor, difficult conversations, and an entirely different kind of tension than the first meeting.",
+          "That's what we're looking forward to, not a prediction about the manuscript. No fake excerpt from us, and no quotes lifted from another reader’s review."
+        ]
+      },
+      {
+        "heading": "Your wait-time assignment",
+        "paragraphs": [
+          "If you're a hockey romance reader, tell us which trope keeps pulling you back: enemies to lovers, a rival team, or the slow-burn teammate situation. You can save Unrivaled in Release Radar and join the next character matchup in the Reading Club."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rachel Reid — official FAQ",
+        "url": "https://www.rachelreidwrites.com/faqs"
+      },
+      {
+        "label": "Harlequin — Unrivaled listing",
+        "url": "https://harlequin.com/products/unrivaled"
+      },
+      {
+        "label": "Rachel Reid — The Long Game",
+        "url": "https://www.rachelreidwrites.com/the-long-game"
+      }
+    ],
+    "related": "heated",
+    "release": "unrivaled"
+  }
 ]
