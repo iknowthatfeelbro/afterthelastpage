@@ -1,0 +1,1 @@
+.account-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.account-stat-grid .room-stat{min-width:0}.account-signups>div{padding:9px 0;border-bottom:1px solid var(--line)}#mod-controls [hidden]{display:none!important}@media(max-width:650px){.account-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

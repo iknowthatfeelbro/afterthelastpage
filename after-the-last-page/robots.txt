@@ -4,5 +4,6 @@ Disallow: /api/
 Disallow: /moderate
 Disallow: /editor-studio
 Disallow: /curation
+Disallow: /account
 Sitemap: https://after-the-last-page.pages.dev/sitemap.xml
 Sitemap: https://after-the-last-page.pages.dev/publication-sitemap

@@ -1,11 +1,11 @@
-/* Private browser-local reading list. No network calls. */
+/* Private reading room: local guest storage or signed-in account sync. */
 const readingRoom = (() => {
  const KEY='atlp-room-v1', CHALLENGE='atlp-challenge-v1';
  const statuses=['Want to read','Reading','Read','Did not finish'];
  const challenges=['A book with dragons','A slow burn','An indie author','A sports romance','A book from your TBR','A new-to-you author','A book with magic','A standalone','A reread'];
  const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
  let storage;
- try{localStorage.setItem(KEY+'-test','1');localStorage.removeItem(KEY+'-test');storage=localStorage;}catch{}
+ try{storage=window.ATLPStorage||localStorage;}catch{}
  const read=(key,fallback)=>{try{return JSON.parse(storage?.getItem(key)||'null')??fallback;}catch{return fallback;}};
  const save=(key,value)=>{if(!storage)throw Error('Private storage is unavailable.');storage.setItem(key,JSON.stringify(value));};
  const all=()=>{const raw=read(KEY,[]);return Array.isArray(raw)?raw.filter(x=>x&&typeof x.id==='string'&&typeof x.title==='string'&&statuses.includes(x.status)):[];};
@@ -24,7 +24,7 @@ const readingRoom = (() => {
   const button=e.target.closest('[data-save-book],[data-save-release]');if(!button)return;
   const book=button.dataset.saveBook?findBook(button.dataset.saveBook):findRelease(button.dataset.saveRelease);
   if(!book)return;
-  try{const type=button.dataset.saveBook?'book':'release';add({id:type+':'+book.id,type,sourceId:book.id,title:book.title,author:book.author,date:book.date||null,precision:book.precision||null});feedback(button,'Saved in My Room. Your list is private to this browser.');}catch{feedback(button,'Could not save. Check your browser storage settings.');}
+  try{const type=button.dataset.saveBook?'book':'release';add({id:type+':'+book.id,type,sourceId:book.id,title:book.title,author:book.author,date:book.date||null,precision:book.precision||null});feedback(button,'Saved in My Room. Check your account sync status there.');}catch{feedback(button,'Could not save. Check your browser storage settings.');}
  });
  const listEl=document.getElementById('room-list'), stats=document.getElementById('room-stats'), status=document.getElementById('room-status');
  const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -63,12 +63,13 @@ const readingRoom = (() => {
   document.getElementById('custom-book-form').addEventListener('submit',e=>{e.preventDefault();const title=document.getElementById('custom-title').value.trim(),author=document.getElementById('custom-author').value.trim();if(!title)return;try{add({id:'custom:'+crypto.randomUUID(),type:'custom',title,author});e.target.reset();status.textContent='Added to your reading room.';}catch{status.textContent='Unable to save your book.';}});
   document.getElementById('room-roulette').addEventListener('click',()=>{const pool=all().filter(x=>x.status==='Want to read'&&x.type!=='release');document.getElementById('room-pick').textContent=pool.length?'Tonight’s pick: '+pool[Math.floor(Math.random()*pool.length)].title:'Add at least one released book to your want-to-read list first.';});
   document.getElementById('room-export').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(all(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download='after-the-last-page-reading-room.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});
-  const challengeGrid=document.getElementById('challenge-grid');let done=read(CHALLENGE,[]);if(!Array.isArray(done))done=[];
-  challenges.forEach((prompt,i)=>{const label=node('label');const check=node('input');check.type='checkbox';check.checked=done.includes(i);check.onchange=()=>{const updated=check.checked?[...done,i]:done.filter(x=>x!==i);try{save(CHALLENGE,updated);done=updated;}catch{check.checked=done.includes(i);status.textContent='Unable to save challenge progress.';}};label.append(check,node('span',prompt));challengeGrid.append(label);});
+  const challengeGrid=document.getElementById('challenge-grid');const checked=()=>{const d=read(CHALLENGE,[]);return Array.isArray(d)?d:[];};
+  challenges.forEach((prompt,i)=>{const label=node('label');const check=node('input');check.type='checkbox';check.checked=checked().includes(i);check.onchange=()=>{const done=checked(),updated=check.checked?[...done,i]:done.filter(x=>x!==i);try{save(CHALLENGE,updated);}catch{check.checked=done.includes(i);status.textContent='Unable to save challenge progress.';}};document.addEventListener('atlp-account-change',()=>{check.checked=checked().includes(i);});label.append(check,node('span',prompt));challengeGrid.append(label);});
   document.getElementById('print-challenge').onclick=()=>window.print();
   render();
  }
  refreshButtons();
  document.addEventListener('atlp-catalog',()=>{refreshButtons();render();});
+ document.addEventListener('atlp-account-change',()=>{refreshButtons();render();});
  return {refreshButtons,all,addBook(book){add({id:'book:'+book.id,type:'book',sourceId:book.id,title:book.title,author:book.author,date:null,precision:null});},hasBook(id){return all().some(x=>x.id==='book:'+id);},removeBook(id){remove('book:'+id);refreshButtons();}};
 })();
