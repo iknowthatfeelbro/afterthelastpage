@@ -5,7 +5,7 @@
  function update(){const b=document.getElementById('theme-toggle');if(b){b.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';b.setAttribute('aria-label','Switch to '+(root.dataset.theme==='dark'?'light':'dark')+' mode');}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',root.dataset.theme==='dark'?'#211e29':'#fffcfa');}
 
  // ISBNs correspond to identifiable editions in publisher listings (or library/book distribution catalogues).
- // Covers are loaded on demand from Open Library's public Covers API, linked back in the footer.
+ // Covers are loaded on demand from Open Library or selected publisher listings.
  // An absent cover never becomes a broken image or a fabricated jacket.
  const editions=Object.freeze({
   wing:'9781649377371',court:'9781635575569',serpent:'9781250343178',
@@ -15,25 +15,33 @@
   zodiac:'9781916926257',veins:'9780316587600',spanish:'9781398515628',
   hate:'9781728274881',hating:'9780349414263',charlie:'9781464219351',
   butcher:'9781638931737',caught:'9781638932253',starside:'9781037202377',
-  'mist-fury':'9781635575583','splintered-harmony':'9781639739134','long-game':'9781335534644'
+  'mist-fury':'9781635575583','splintered-harmony':'9781639739134','long-game':'9781335534644',
+  'iron-flame':'9781649374172','onyx-storm':'9781649377159','rites-starling':'9781649378095'
  });
  const coverHref=isbn=>'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false';
+ const publisherCovers=Object.freeze({
+  heated:{url:'https://harlequin.com/cdn/shop/files/9781335534637.jpg?v=1781821450&width=250',page:'https://harlequin.com/products/heated-rivalry?variant=44992799637680',credit:'Harlequin'},
+  'long-game':{url:'https://harlequin.com/cdn/shop/files/9780369704436_5269399f-4df6-4fce-9fc0-f078cce3f371.jpg?v=1781821449&width=200',page:'https://harlequin.com/products/the-long-game',credit:'Harlequin'}
+ });
  const mounted=new WeakSet();
  function showCover(target){
   if(mounted.has(target))return;
   mounted.add(target);
-  const isbn=editions[target.dataset.coverBook];if(!isbn)return;
+  const id=target.dataset.coverBook,isbn=editions[id];if(!isbn)return;
+  const library={url:coverHref(isbn),page:'https://openlibrary.org/isbn/'+isbn,credit:'Open Library'};
+  const sources=publisherCovers[id]?[publisherCovers[id],library]:[library];let n=0;
   const img=document.createElement('img');img.className='edition-cover';img.alt=(target.dataset.coverTitle||'Book')+' cover';
-  img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  img.loading=target.classList.contains('radar-cover')?'eager':'lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+  function next(){if(++n<sources.length)img.src=sources[n].url;else img.remove();}
   img.addEventListener('load',()=>{
-   if(img.naturalWidth<30||img.naturalHeight<45){img.remove();return;}
+   if(img.naturalWidth<30||img.naturalHeight<45){next();return;}
    target.classList.add('has-cover');const placeholder=target.querySelector('.cover-placeholder');if(placeholder)placeholder.setAttribute('aria-hidden','true');
    if(target.classList.contains('book-jacket-inner')){
     const caption=target.parentElement.querySelector(':scope > small');
-    if(caption){const a=document.createElement('a');a.href='https://openlibrary.org/isbn/'+isbn;a.textContent='Edition cover via Open Library';caption.replaceChildren(a);}
+    if(caption){const a=document.createElement('a');a.href=sources[n].page;a.textContent='Edition cover via '+sources[n].credit;caption.replaceChildren(a);}
    }
-  },{once:true});
-  img.addEventListener('error',()=>img.remove(),{once:true});img.src=coverHref(isbn);target.append(img);
+  });
+  img.addEventListener('error',next);img.src=sources[0].url;target.append(img);
  }
  function enhanceCoverTree(node){
   if(node.nodeType!==1)return;
@@ -56,6 +64,7 @@
    jacket.classList.add('cover-art');jacket.dataset.coverBook=document.body.dataset.bookId;jacket.dataset.coverTitle=document.querySelector('.book-overview h1')?.textContent||'Book';
   }
   enhanceCoverTree(document.body);
+  document.querySelectorAll('.cover-credit a[href="https://openlibrary.org/"], .footer a[href="https://openlibrary.org/"]').forEach(a=>{a.after(document.createTextNode(' and publisher listings'));});
   // The filter, recommendations and published catalogue replace their book cards dynamically.
   for(const id of ['books','hangover-cards']){
    const list=document.getElementById(id);if(!list)continue;
