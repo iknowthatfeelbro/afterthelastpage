@@ -41,5 +41,5 @@ test('all six homepage picks have independent publisher sources allowed by CSP',
  const ids=[...site.matchAll(/data-cover-book="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,6);
  for(const id of ids)assert.match(script,new RegExp('\\b'+id+':\\{url:'));
  for(const domain of ['img.raincoastgroup.com','images.penguinrandomhouse.com','res.cloudinary.com','d28hgpri8am2if.cloudfront.net','harlequin.com','covers.openlibrary.org'])assert.ok(header.includes('https://'+domain));
- assert.match(site,/brand\.js\?v=cover-2/);
+ assert.match(site,/brand\.js\?v=mobile-1/);
 });

@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "After the Last Page",
+  "short_name": "Last Page",
+  "description": "Discover books, follow releases, and join the reading community.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffcfa",
+  "theme_color": "#fffcfa",
+  "icons": [
+    {"src":"/assets/touch-icon.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/assets/app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ],
+  "shortcuts": [
+    {"name":"Daily BookTok","short_name":"Today","url":"/daily.html"},
+    {"name":"Book Match","url":"/match.html"},
+    {"name":"My Room","url":"/room.html"}
+  ]
+}

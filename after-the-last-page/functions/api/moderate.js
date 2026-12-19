@@ -7,7 +7,7 @@ export async function onRequest({request,env}){
    const url=new URL(request.url),view=url.searchParams.get('view')||'queue',q=(url.searchParams.get('q')||'').trim().toLowerCase().slice(0,100),offset=Math.max(0,Math.min(10000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
    const filters={queue:"(p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)))",published:"p.status='approved'",history:"p.status='rejected'",all:"1=1"};
    if(!Object.hasOwn(filters,view))return json({error:'Unknown moderation view.'},400);
-   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(view==='queue'?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
+   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports,(SELECT x.body FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_body,(SELECT x.status FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_status FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(view==='queue'?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
    return json({posts:results.slice(0,50),hasMore:results.length>50,offset});
 
   }
@@ -22,7 +22,14 @@ export async function onRequest({request,env}){
   }
   if(p.decision==='dismiss'){await env.DB.prepare('DELETE FROM community_reports WHERE post_id=?').bind(p.id).run();return json({success:true});}
   const status=p.decision==='approve'?'approved':'rejected';
-  if(p.decision==='approve')await env.DB.prepare("UPDATE community_posts SET status=?,moderated_at=? WHERE id=? AND status='pending'").bind(status,new Date().toISOString(),p.id).run();
+  if(p.decision==='approve'){
+   const current=await env.DB.prepare('SELECT scope FROM community_posts WHERE id=?').bind(p.id).first();
+   if(current?.scope?.startsWith('reply:')){
+    const parent=await env.DB.prepare("SELECT id FROM community_posts WHERE id=? AND status='approved' AND scope NOT LIKE 'reply:%'").bind(current.scope.slice(6)).first();
+    if(!parent)return json({error:'Approve the original comment first, or reject this reply.'},409);
+   }
+   await env.DB.prepare("UPDATE community_posts SET status=?,moderated_at=? WHERE id=? AND status='pending'").bind(status,new Date().toISOString(),p.id).run();
+  }
   else await env.DB.prepare("UPDATE community_posts SET status=?,moderated_at=? WHERE id=? AND status IN ('pending','approved')").bind(status,new Date().toISOString(),p.id).run();
   await env.DB.prepare('DELETE FROM community_reports WHERE post_id=?').bind(p.id).run();
   return json({success:true,message:'Moderation decision applied.'});

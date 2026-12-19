@@ -11,6 +11,7 @@
    if(!result.posts.length)list.append(node('p','No matching submissions.','notes'));
    for(const p of result.posts){
     const card=node('article',undefined,'panel');card.append(node('p',p.scope+' · '+p.kind+' · '+p.status,'kicker'),node('h3',p.nickname),node('p',p.body,'reader-copy'),node('p',(p.spoiler?'Spoiler flagged. ':'')+(p.rating?'Rating '+p.rating+'/5. ':'')+p.reports+' report(s). · '+new Date(p.created_at).toLocaleDateString(),'notes'));
+    if(p.scope.startsWith('reply:'))card.append(node('p','Reply to '+(p.parent_status||'removed')+' post: '+(p.parent_body||'Original post unavailable.').slice(0,250),'notes'));
     const actions=node('div',undefined,'actions');const choices=p.status==='pending'?[['approve','Approve'],['reject','Reject']]:p.status==='approved'?[['reject','Remove from public view'],...(p.reports?[['dismiss','Dismiss reports']]:[])]:[['purge','Permanently delete']];
     for(const [decision,label] of choices){const b=node('button',label,'pill '+(decision==='approve'?'primary':'secondary'));b.type='button';b.onclick=async()=>{if(!key)return;if(decision==='purge'&&!window.confirm('Permanently delete this rejected submission? This cannot be undone.'))return;actions.querySelectorAll('button').forEach(x=>x.disabled=true);try{await request({id:p.id,decision});await load();}catch(err){status.textContent=err.message;actions.querySelectorAll('button').forEach(x=>x.disabled=false);}};actions.append(b);}
     card.append(actions);list.append(card);

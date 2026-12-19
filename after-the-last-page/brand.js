@@ -86,6 +86,7 @@
   if(node.matches('[data-cover-book]'))showCover(node);
   node.querySelectorAll('[data-cover-book]').forEach(showCover);
  }
+ window.ATLPBrand={enhance:enhanceCoverTree};
  function init(){
   update();document.getElementById('theme-toggle')?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('atlp-theme',root.dataset.theme);}catch{}update();});
   const menu=document.getElementById('nav-toggle'),nav=document.getElementById('site-nav');

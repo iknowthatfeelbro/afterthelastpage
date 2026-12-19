@@ -176,3 +176,13 @@ published articles, combines these with the six (or more) curated JSON articles,
 and keeps drafts, future items, archived posts and reader data out of the feed.
 The content builder also regenerates a static XML fallback for static hosts.
 For feed directories, submit https://after-the-last-page.pages.dev/feed.xml.
+
+## Mobile reader tools (December 19, 2026)
+- `/daily.html` rotates a daily question and catalog selection on the Eastern calendar. Daily votes close at the end of that date; weekly matchups close Sunday night. Archive links remain readable for 90 days, with real recorded totals only.
+- `/match.html` uses browser-local pass/save signals and genre/trope affinity. Buttons and arrow keys provide the same actions as horizontal gestures; saves go to My Room.
+- My Room now has a local nickname, favorites, DNF status, completion dates, month-specific goals and opt-in vertical reading-summary cards. Previously completed books have no inferred completion date. No cross-device accounts.
+- Community replies use `reply:<approved parent UUID>` in the existing posts table; helpful votes use `helpful:<post UUID>` in the existing votes table. No additional D1 migration or binding is required. Replies are one level deep, approved by the existing moderation queue, and inaccessible if their parent is removed. Author/series/feedback discussions use existing moderation too.
+- Exact-day release listings offer an all-day .ics calendar item with an optional calendar-app reminder; month-only dates do not get fabricated days. Date changes require re-adding the calendar item.
+- `/whats-new.html` provides the changelog, installation guidance, and moderated suggestions. The manifest and service worker support installing the mobile web app; the worker never caches reader records, API responses, admin dashboards, or online page HTML, and supplies only a simple offline fallback.
+- `retail-config.js` is intentionally disabled for affiliate sales. Ordinary Amazon search links do not earn commissions. Following successful Associates registration, put actual generated product links (including the assigned tag) in the ID-keyed map, set enabled true, and verify program-compliant link and website disclosures. No unofficial price feeds, product reviews, or guessed affiliate tags.
+- New features preserve Google Tag Manager and all existing community/editor bindings. Test with `node --test tools/*.test.mjs` and `python tools/check_site.py`.

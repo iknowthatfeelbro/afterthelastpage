@@ -14,6 +14,7 @@
    const genre=document.querySelector('#genres [aria-pressed="true"]')?.dataset.genre;
    for(const [key,value] of [['genre',genre==='All'?'':genre],['trope',get('trope')?.value],['heat',get('heat')?.value],['q',get('search')?.value.trim()]])if(value)url.searchParams.set(key,value.slice(0,150));
    if(url.search)url.hash='shelf';
+  }else if(path==='/daily'){const day=document.getElementById('daily-date')?.dateTime||source.get('day');if(day&&/^\d{4}-\d{2}-\d{2}$/.test(day))url.searchParams.set('day',day);
   }else if(path==='/search'||path==='/author'){
    const key=path==='/search'?'q':'name',value=source.get(key);
    if(value)url.searchParams.set(key,value.slice(0,150));
