@@ -114,3 +114,11 @@ and pencil. Built-in image generation was used, then optimized as WebP.
 The original page-turn logo and social card were composed as raster assets.
 `assets/stormside-short.mp4` is an original 15-second vertical motion graphic with
 original instrumental bed and captions; no borrowed music or voiceover.
+
+## BookTok companion update
+- The homepage now prioritizes concise news, near-term release listings, the playable featured quiz, book events, and a six-at-a-time book shelf. The catalog, filters, quiz results, reading-room saves and recommendations remain available.
+- `/events.html` includes sourced starter events, city/type filters and all-day calendar downloads. A calendar download does not guarantee admission; confirm local times, venue and tickets with the organizer. Starter source data is in `content/events.json`.
+- `/videos.html` includes three original captioned shorts and a randomized queue that accepts reviewed public TikToks. A TikTok-only filter is intentionally empty until an editor approves posts. Videos are not downloaded or rehosted; the official TikTok player is loaded on a reader's explicit click. Removed or blocked posts can be skipped.
+- From **Editorial Studio**, choose **Manage BookTok videos & events** (`/curation.html`). Unlock with the same existing moderation key, paste a full public TikTok URL (`https://www.tiktok.com/@creator/video/...`) or an official event link, review the original, confirm suitability and publish. Archive an item to remove it. This dashboard uses a separate D1 table automatically created on the first authenticated request; no new binding or password is necessary. Do not add third-party material that you have not reviewed or that cannot be embedded.
+- Selected author backlists are maintained in `content/bibliographies.json`. These are not exhaustive, and titles without a full book page are not presented as reviewed. Follows are browser-local; My Room and the homepage show matching releases and coverage instead of promising alerts.
+- Build: `python tools/build_content.py`; check: `python tools/check_site.py` and `node --test tools/community.test.mjs tools/editor.test.mjs tools/curation.test.mjs tools/companion.test.mjs`. For viewport checks run `CHROMIUM_PATH=/path/to/chromium node tools/mobile-check.mjs <preview-url>`.

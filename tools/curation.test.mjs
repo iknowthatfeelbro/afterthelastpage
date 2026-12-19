@@ -1,0 +1,28 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {onRequest} from '../after-the-last-page/functions/api/curation.js';
+test('curated video and event publication requires authenticated human review',async()=>{
+ const sqlite=new DatabaseSync(':memory:');
+ const DB={prepare(sql){const s=sqlite.prepare(sql);const run=params=>({all:async()=>({results:s.all(...params)}),first:async()=>s.get(...params),run:async()=>({meta:{changes:s.run(...params).changes}})});return {bind(...p){return run(p);},...run([])};}};
+ const env={DB,COMMUNITY_SALT:'fake curation test salt only',MODERATION_KEY:'fake test moderation credential only'};
+ const origin='https://example.test';
+ const call=async(path,payload,key=false,badOrigin=false)=>{const headers={Origin:badOrigin?'https://elsewhere.test':origin};if(key)headers.Authorization='Bearer '+env.MODERATION_KEY;if(payload)headers['Content-Type']='application/json';const r=await onRequest({request:new Request(origin+path,{headers,method:payload?'POST':'GET',...(payload?{body:JSON.stringify(payload)}:{})}),env});return {status:r.status,body:await r.json()};};
+ const pub='/api/curation',admin=pub+'?admin=1';
+ const clip={action:'publish',kind:'clip',title:'Test clip',summary:'Example review, not real content.',url:'https://www.tiktok.com/@booktest/video/1234567890123456789?share=1',reviewed:true};
+ assert.deepEqual((await call(pub)).body,{events:[],clips:[]});
+ assert.equal((await call(admin)).status,401);
+ assert.equal((await call(pub,clip)).status,401);
+ assert.equal((await call(admin,clip,true,true)).status,403);
+ assert.equal((await call(admin,{...clip,reviewed:false},true)).status,400);
+ assert.equal((await call(admin,{...clip,url:'https://tiktok.com.evil.test/@x/video/1234567890123456789'},true)).status,400);
+ const v=await call(admin,clip,true);assert.equal(v.status,201);const data=(await call(pub)).body;
+ assert.equal(data.clips.length,1);assert.equal(data.clips[0].creator,'@booktest');assert.match(data.clips[0].url,/video\/1234567890123456789$/);
+ const event={action:'publish',kind:'event',eventKind:'Author signing',title:'TEST event',summary:'Example event for testing only.',start:'2027-03-04',end:'2027-03-05',location:'Test City',venue:'Example venue',time:'Local time',source:'Organizer',url:'https://example.test/event',reviewed:true};
+ assert.equal((await call(admin,{...event,end:'2027-03-03'},true)).status,400);
+ assert.equal((await call(admin,{...event,start:'2027-02-30'},true)).status,400);
+ const ev=await call(admin,event,true);assert.equal(ev.status,201);assert.equal((await call(pub)).body.events[0].title,event.title);
+ assert.equal((await call(admin,{action:'archive',id:v.body.id},true)).status,200);
+ assert.equal((await call(pub)).body.clips.length,0);assert.equal((await call(admin,undefined,true)).body.records.length,2);
+ sqlite.close();
+});

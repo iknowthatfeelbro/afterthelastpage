@@ -6,19 +6,24 @@ const tropeSelect = $('trope');
 const tropeOptions = [...new Set(books.flatMap(b => b.tags))].sort((a,b) => a.localeCompare(b));
 tropeOptions.forEach(t => tropeSelect.add(new Option(t, t)));
 let genre = 'All';
-let matches = [], lastSpin;
+let matches = [], lastSpin, visibleLimit=6;
 function renderBooks() {
   const query = $('search').value.toLowerCase().trim().replace(/[’‘]/g,"'");
   const spice = $('heat').value;
   const trope = tropeSelect.value;
   matches = books.filter(b => (genre === 'All' || genre === b.genre) && (!spice || (spice === "unrated" ? b.spice === null : Number(spice) === b.spice)) && (!trope || b.tags.includes(trope)) && [b.title,b.author,b.genre,...b.tags].join(' ').toLowerCase().replace(/[’‘]/g,"'").includes(query));
+  visibleLimit=6;
   lastSpin = undefined;
   $('spin').disabled = !matches.length;
   $('roulette-pick').textContent = matches.length ? '' : 'No matching books. Try a different filter.';
   $('roulette-book').hidden = true;
   document.querySelectorAll('[data-trope]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.trope === trope)));
-  $('count').textContent = matches.length === 1 ? '1 READ' : `${matches.length} READS`;
-  $('books').innerHTML = matches.map(b => `
+  drawBooks();
+}
+function drawBooks(){
+  $('count').textContent='Showing '+Math.min(visibleLimit,matches.length)+' of '+matches.length+' books';
+  const more=$('show-more-books');if(more){more.hidden=visibleLimit>=matches.length;more.textContent='Show more books ('+Math.max(0,matches.length-visibleLimit)+' remaining)';}
+  $('books').innerHTML = matches.slice(0,visibleLimit).map(b => `
     <article class="card" id="book-${b.id}">
       ${coverFor(b)}
       <div class="card-body"><h3><a href="${pageFor(b)}">${escBook(b.title)}</a></h3><p class="author">${escBook(b.author)}</p><p class="spice">Spice: ${b.spice === null ? "Not yet rated" : b.spice + " / 5"}</p><p>${escBook(b.hook)}</p>
@@ -27,6 +32,8 @@ function renderBooks() {
     </article>`).join('') || '<p>No matches. Try clearing a filter.</p>';
   if (typeof readingRoom !== 'undefined') readingRoom.refreshButtons();
 }
+function ensureVisible(id){const index=matches.findIndex(b=>b.id===id);if(index>=visibleLimit){visibleLimit=index+1;drawBooks();}return $('book-'+id);}
+$('show-more-books')?.addEventListener('click',()=>{const first=matches[visibleLimit]?.id;visibleLimit+=6;drawBooks();const card=first&&ensureVisible(first);if(card){card.tabIndex=-1;card.focus({preventScroll:true});}});
 function setGenre(next) {
   genre = next;
   document.querySelectorAll('#genres button').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.genre === genre)));
@@ -56,11 +63,12 @@ $('spin').addEventListener('click', () => {
 });
 $('roulette-book').addEventListener('click', () => {
   if (!lastSpin) return;
-  const card = $(`book-${lastSpin.id}`);
+  const card = ensureVisible(lastSpin.id);if(!card)return;
   card.tabIndex = -1;
   card.focus({preventScroll:true});
 });
 renderBooks();
+if(location.hash.startsWith('#book-'))ensureVisible(location.hash.slice(6));
 
 // Book Hangover: transparent matches based on the existing editorial shelf.
 // It runs locally; no account, external requests, or user data collection.
@@ -107,7 +115,7 @@ $('hangover-cards').addEventListener('click', e => {
   if (!link) return;
   e.preventDefault();
   resetFilters();
-  const card = $(`book-${link.dataset.hangoverRead}`);
+  const card = ensureVisible(link.dataset.hangoverRead);if(!card)return;
   card.querySelector('details').open = true;
   card.tabIndex = -1;
   card.focus({preventScroll:true});
@@ -156,7 +164,7 @@ quiz.addEventListener('click',e => {
   }
   if (b.dataset.book) {
     resetFilters();
-    const card=$(`book-${b.dataset.book}`); card.querySelector('details').open=true;
+    const card=ensureVisible(b.dataset.book);if(!card)return;card.querySelector('details').open=true;
     card.tabIndex=-1; card.focus({preventScroll:true});
     return;
   }
@@ -168,4 +176,4 @@ quiz.addEventListener('click',e => {
 const sharedTwin = /^twin-(violet|feyre|oraya|olive)$/.exec(resultShare.token);
 if (sharedTwin) showResult(sharedTwin[1]);
 
-document.addEventListener('atlp-catalog',()=>{const existing=new Set([...tropeSelect.options].map(o=>o.value));for(const t of [...new Set(books.flatMap(b=>b.tags))].sort())if(!existing.has(t))tropeSelect.add(new Option(t,t));const seen=new Set([...finishedBook.options].map(o=>o.value));for(const b of books)if(!seen.has(b.id))finishedBook.add(new Option(b.title+' — '+b.author,b.id));const genres=document.getElementById('genres');const set=new Set([...genres.querySelectorAll('button')].map(x=>x.dataset.genre));for(const g of new Set(books.map(b=>b.genre)))if(!set.has(g)){const btn=document.createElement('button');btn.type='button';btn.dataset.genre=g;btn.textContent=g;btn.setAttribute('aria-pressed','false');genres.append(btn);}renderBooks();});
+document.addEventListener('atlp-catalog',()=>{const existing=new Set([...tropeSelect.options].map(o=>o.value));for(const t of [...new Set(books.flatMap(b=>b.tags))].sort())if(!existing.has(t))tropeSelect.add(new Option(t,t));const seen=new Set([...finishedBook.options].map(o=>o.value));for(const b of books)if(!seen.has(b.id))finishedBook.add(new Option(b.title+' — '+b.author,b.id));const genres=document.getElementById('genres');const set=new Set([...genres.querySelectorAll('button')].map(x=>x.dataset.genre));for(const g of new Set(books.map(b=>b.genre)))if(!set.has(g)){const btn=document.createElement('button');btn.type='button';btn.dataset.genre=g;btn.textContent=g;btn.setAttribute('aria-pressed','false');genres.append(btn);}const oldLimit=visibleLimit;renderBooks();visibleLimit=Math.max(oldLimit,visibleLimit);drawBooks();if(location.hash.startsWith('#book-'))ensureVisible(location.hash.slice(6));});

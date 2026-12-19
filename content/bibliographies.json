@@ -1,0 +1,471 @@
+{
+  "Sarah J. Maas": {
+    "source": "https://sarahjmaas.com/reading-guide/",
+    "bio": "Three interconnected fantasy worlds, with romantic fantasy, epic stakes and long-running character arcs.",
+    "groups": [
+      {
+        "name": "Throne of Glass — publication order",
+        "titles": [
+          "Throne of Glass",
+          "Crown of Midnight",
+          "The Assassin’s Blade",
+          "Heir of Fire",
+          "Queen of Shadows",
+          "Empire of Storms",
+          "Tower of Dawn",
+          "Kingdom of Ash"
+        ]
+      },
+      {
+        "name": "A Court of Thorns and Roses",
+        "titles": [
+          "A Court of Thorns and Roses",
+          "A Court of Mist and Fury",
+          "A Court of Wings and Ruin",
+          "A Court of Frost and Starlight",
+          "A Court of Silver Flames",
+          "A Court of Splintered Harmony"
+        ]
+      },
+      {
+        "name": "Crescent City",
+        "titles": [
+          "House of Earth and Blood",
+          "House of Sky and Breath",
+          "House of Flame and Shadow"
+        ]
+      }
+    ]
+  },
+  "Rebecca Yarros": {
+    "source": "https://rebeccayarros.com/flightandglory",
+    "bio": "Romantasy readers know The Empyrean; her earlier books also include military and contemporary romance.",
+    "groups": [
+      {
+        "name": "The Empyrean",
+        "titles": [
+          "Fourth Wing",
+          "Iron Flame",
+          "Onyx Storm"
+        ]
+      },
+      {
+        "name": "Flight & Glory",
+        "titles": [
+          "Full Measures",
+          "Eyes Turned Skyward",
+          "Beyond What Is Given",
+          "Hallowed Ground",
+          "The Reality of Everything"
+        ]
+      },
+      {
+        "name": "Renegades",
+        "source": "https://rebeccayarros.com/renegades",
+        "titles": [
+          "Wilder",
+          "Nova",
+          "Rebel"
+        ]
+      }
+    ]
+  },
+  "Ana Huang": {
+    "source": "https://anahuang.com/reading-order/",
+    "bio": "Contemporary romances featuring ambitious leads, billionaire and sports settings, and linked series.",
+    "groups": [
+      {
+        "name": "If Love",
+        "titles": [
+          "If We Ever Meet Again",
+          "If the Sun Never Sets",
+          "If Love Had a Price",
+          "If We Were Perfect"
+        ]
+      },
+      {
+        "name": "Twisted",
+        "titles": [
+          "Twisted Love",
+          "Twisted Games",
+          "Twisted Hate",
+          "Twisted Lies"
+        ]
+      },
+      {
+        "name": "Kings of Sin",
+        "titles": [
+          "King of Wrath",
+          "King of Pride",
+          "King of Greed",
+          "King of Sloth",
+          "King of Envy",
+          "King of Gluttony"
+        ]
+      },
+      {
+        "name": "Gods of the Game",
+        "titles": [
+          "The Striker",
+          "The Defender"
+        ]
+      }
+    ]
+  },
+  "Ali Hazelwood": {
+    "source": "https://www.penguinrandomhouse.com/authors/2245496/ali-hazelwood/",
+    "bio": "STEM-centered rom-coms, paranormal romance and contemporary stories with sharp banter.",
+    "groups": [
+      {
+        "name": "Selected contemporary romances",
+        "titles": [
+          "The Love Hypothesis",
+          "Love on the Brain",
+          "Love, Theoretically",
+          "Not in Love",
+          "Deep End",
+          "Problematic Summer Romance",
+          "Check & Mate"
+        ]
+      },
+      {
+        "name": "Paranormal romance",
+        "titles": [
+          "Bride",
+          "Mate"
+        ]
+      }
+    ]
+  },
+  "Carissa Broadbent": {
+    "source": "https://carissabroadbentbooks.com/crowns-of-nyaxia/",
+    "bio": "Romantic fantasy with dangerous alliances, magic and high-stakes relationships.",
+    "groups": [
+      {
+        "name": "Crowns of Nyaxia — main sequence",
+        "titles": [
+          "The Serpent & the Wings of Night",
+          "The Ashes & the Star-Cursed King",
+          "The Songbird & the Heart of Stone",
+          "The Fallen & the Kiss of Dusk",
+          "The Lion & the Deathless Dark"
+        ]
+      },
+      {
+        "name": "Optional Nyaxia standalones",
+        "titles": [
+          "Six Scorched Roses",
+          "Slaying the Vampire Conqueror"
+        ]
+      }
+    ]
+  },
+  "Alex Aster": {
+    "source": "https://www.simonandschuster.com/authors/Alex-Aster/263867234",
+    "bio": "Fantasy adventure, romance and the world of Lightlark alongside the Starside series.",
+    "groups": [
+      {
+        "name": "Lightlark saga",
+        "titles": [
+          "Lightlark",
+          "Nightbane",
+          "Skyshade",
+          "Crowntide"
+        ]
+      },
+      {
+        "name": "Lightlark companion",
+        "titles": [
+          "Grim and Oro"
+        ]
+      },
+      {
+        "name": "Starside",
+        "titles": [
+          "Starside"
+        ]
+      }
+    ]
+  },
+  "Elle Kennedy": {
+    "source": "https://www.ellekennedy.com/series",
+    "bio": "College hockey romance, linked university stories and contemporary romantic fiction.",
+    "groups": [
+      {
+        "name": "Off-Campus",
+        "source": "https://www.ellekennedy.com/offcampus",
+        "titles": [
+          "The Deal",
+          "The Mistake",
+          "The Score",
+          "The Goal",
+          "The Legacy"
+        ]
+      },
+      {
+        "name": "Briar U",
+        "titles": [
+          "The Chase",
+          "The Risk",
+          "The Play",
+          "The Dare"
+        ],
+        "source": "https://www.ellekennedy.com/briar-u"
+      },
+      {
+        "name": "Campus Diaries",
+        "source": "https://www.ellekennedy.com/campus-diaries",
+        "titles": [
+          "The Graham Effect",
+          "The Dixon Rule",
+          "The Charlie Method"
+        ]
+      }
+    ]
+  },
+  "Brynne Weaver": {
+    "source": "https://www.brynneweaverbooks.com/",
+    "bio": "Dark romantic comedy and suspense; check content notices before picking up her more intense books.",
+    "groups": [
+      {
+        "name": "Ruinous Love trilogy",
+        "source": "https://www.ruinouslovetrilogy.com/",
+        "titles": [
+          "Butcher & Blackbird",
+          "Leather & Lark",
+          "Scythe & Sparrow"
+        ]
+      },
+      {
+        "name": "Other selected works",
+        "titles": [
+          "Tourist Season",
+          "The Diviner",
+          "A Shadow in the Reaping",
+          "Black Sheep",
+          "Marrow"
+        ]
+      }
+    ]
+  },
+  "Rachel Reid": {
+    "source": "https://www.rachelreidwrites.com/books",
+    "bio": "Queer hockey romance set both on and away from the ice.",
+    "groups": [
+      {
+        "name": "Game Changers",
+        "titles": [
+          "Game Changer",
+          "Heated Rivalry",
+          "Tough Guy",
+          "Common Goal",
+          "Role Model",
+          "The Long Game"
+        ]
+      },
+      {
+        "name": "Standalones",
+        "titles": [
+          "Time to Shine",
+          "The Shots You Take"
+        ]
+      }
+    ]
+  },
+  "Ashley Poston": {
+    "source": "https://www.ashposton.com/a-novel-love-story",
+    "bio": "Romance that plays with magical realism, time and the experience of being a reader.",
+    "groups": [
+      {
+        "name": "Selected adult novels",
+        "titles": [
+          "The Dead Romantics",
+          "The Seven Year Slip",
+          "A Novel Love Story"
+        ]
+      }
+    ]
+  },
+  "Elena Armas": {
+    "source": "https://authorelenaarmas.com/",
+    "bio": "Contemporary romantic comedies with slow-burning relationships and emotionally engaging leads.",
+    "groups": [
+      {
+        "name": "Love Deception books",
+        "titles": [
+          "The Spanish Love Deception",
+          "The American Roommate Experiment"
+        ]
+      }
+    ]
+  },
+  "Devney Perry": {
+    "source": "https://devneyperry.com/reading-order/",
+    "bio": "Montana-set contemporary romance and romantic suspense, alongside her fantasy series.",
+    "groups": [
+      {
+        "name": "Shield of Sparrows",
+        "titles": [
+          "Shield of Sparrows",
+          "Rites of the Starling"
+        ]
+      },
+      {
+        "name": "The Edens",
+        "titles": [
+          "Indigo Ridge",
+          "Juniper Hill",
+          "Garnet Flats",
+          "Jasper Vale",
+          "Crimson River",
+          "Sable Peak"
+        ]
+      },
+      {
+        "name": "Other series to explore",
+        "titles": [
+          "Jamison Valley",
+          "Clifton Forge",
+          "Haven River Ranch",
+          "Treasure State Wildcats",
+          "Lark Cove"
+        ],
+        "unordered": true
+      }
+    ]
+  },
+  "Hannah Grace": {
+    "source": "https://www.simonandschuster.com/books/Daydream/Hannah-Grace/The-Maple-Hills-Series/9781668026250",
+    "bio": "College-set sports and contemporary romance with friendships and found family.",
+    "groups": [
+      {
+        "name": "Maple Hills",
+        "titles": [
+          "Icebreaker",
+          "Wildfire",
+          "Daydream"
+        ]
+      }
+    ]
+  },
+  "Navessa Allen": {
+    "source": "https://www.penguinrandomhouse.com/authors/2338045/navessa-allen/",
+    "bio": "Dark romance and suspense; review the content notices on individual titles.",
+    "groups": [
+      {
+        "name": "Into Darkness",
+        "titles": [
+          "Lights Out",
+          "Caught Up",
+          "Game On"
+        ]
+      },
+      {
+        "name": "Other work",
+        "titles": [
+          "The Kings of Kearny"
+        ]
+      }
+    ]
+  },
+  "Hannah Bonam-Young": {
+    "source": "https://www.hannahbywrites.com/",
+    "bio": "Contemporary romance centered on relationships, disability representation and ordinary lives.",
+    "groups": [
+      {
+        "name": "Next books",
+        "titles": [
+          "Next of Kin",
+          "Next to You"
+        ]
+      },
+      {
+        "name": "Other selected works",
+        "titles": [
+          "Out on a Limb",
+          "Out of the Woods",
+          "Time Will Tell",
+          "People Watching",
+          "Set the Record Straight"
+        ]
+      }
+    ]
+  },
+  "Cara Bastone": {
+    "source": "https://www.carabastone.com/books",
+    "bio": "Character-driven contemporary romance with slow-building relationships.",
+    "groups": [
+      {
+        "name": "Hearts of New York",
+        "titles": [
+          "Ready or Not",
+          "Promise Me Sunshine",
+          "No Matter What"
+        ]
+      },
+      {
+        "name": "Love Lines",
+        "titles": [
+          "Call Me Maybe",
+          "Sweet Talk",
+          "Seatmate"
+        ]
+      },
+      {
+        "name": "Forever Yours",
+        "titles": [
+          "When We First Met",
+          "Just a Heartbeat Away",
+          "Can't Help Falling",
+          "Flirting with Forever"
+        ]
+      }
+    ]
+  },
+  "Sally Thorne": {
+    "source": "https://www.sallythorneauthor.com/",
+    "bio": "Contemporary romantic comedies and offbeat love stories.",
+    "groups": [
+      {
+        "name": "Selected novels",
+        "titles": [
+          "The Hating Game",
+          "99 Percent Mine",
+          "Second First Impressions",
+          "Angelika Frankenstein Makes Her Match"
+        ]
+      }
+    ]
+  },
+  "Kerri Maniscalco": {
+    "source": "https://www.hachettebookgroup.com/contributor/kerri-maniscalco/",
+    "bio": "Gothic mystery, fantasy and romantasy with atmospheric settings.",
+    "groups": [
+      {
+        "name": "Kingdom of the Wicked",
+        "titles": [
+          "Kingdom of the Wicked",
+          "Kingdom of the Cursed",
+          "Kingdom of the Feared"
+        ]
+      },
+      {
+        "name": "Prince of Sin",
+        "titles": [
+          "Throne of the Fallen",
+          "Throne of Secrets",
+          "Throne of Nightmares"
+        ]
+      },
+      {
+        "name": "Stalking Jack the Ripper",
+        "titles": [
+          "Stalking Jack the Ripper",
+          "Hunting Prince Dracula",
+          "Escaping from Houdini",
+          "Capturing the Devil"
+        ]
+      }
+    ]
+  }
+}
