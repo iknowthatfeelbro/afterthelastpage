@@ -4,13 +4,22 @@ export async function onRequest({request,env}){
  if(!await adminOK(env,request))return json({error:'Unauthorized.'},401);
  try{
   if(request.method==='GET'){
-   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports FROM community_posts p WHERE p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)) ORDER BY p.created_at ASC LIMIT 100").all();
-   return json({posts:results});
+   const url=new URL(request.url),view=url.searchParams.get('view')||'queue',q=(url.searchParams.get('q')||'').trim().toLowerCase().slice(0,100),offset=Math.max(0,Math.min(10000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
+   const filters={queue:"(p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)))",published:"p.status='approved'",history:"p.status='rejected'",all:"1=1"};
+   if(!Object.hasOwn(filters,view))return json({error:'Unknown moderation view.'},400);
+   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(view==='queue'?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
+   return json({posts:results.slice(0,50),hasMore:results.length>50,offset});
+
   }
   if(request.method!=='POST')return json({error:'Method not allowed.'},405);
   if(!sameOrigin(request))return json({error:'Same origin required.'},403);
   let p;try{p=await getBody(request);}catch{return json({error:'Invalid request.'},400);}
-  if(typeof p.id!=='string'||!/^[0-9a-f-]{36}$/.test(p.id)||!['approve','reject','dismiss'].includes(p.decision))return json({error:'Invalid moderation action.'},400);
+  if(typeof p.id!=='string'||!/^[0-9a-f-]{36}$/.test(p.id)||!['approve','reject','dismiss','purge'].includes(p.decision))return json({error:'Invalid moderation action.'},400);
+  if(p.decision==='purge'){
+   // Only rejected entries can be deleted permanently. Reports are already cleared on rejection.
+   const result=await env.DB.prepare("DELETE FROM community_posts WHERE id=? AND status='rejected'").bind(p.id).run();
+   return result.meta.changes?json({success:true}):json({error:'Reject the post before permanently deleting it.'},409);
+  }
   if(p.decision==='dismiss'){await env.DB.prepare('DELETE FROM community_reports WHERE post_id=?').bind(p.id).run();return json({success:true});}
   const status=p.decision==='approve'?'approved':'rejected';
   if(p.decision==='approve')await env.DB.prepare("UPDATE community_posts SET status=?,moderated_at=? WHERE id=? AND status='pending'").bind(status,new Date().toISOString(),p.id).run();

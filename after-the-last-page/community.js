@@ -69,6 +69,6 @@
    row.append(info,meter,vote);rows.append(row);
   }root.append(rows,status,node('p','One vote per network for this poll; these are not verified unique-person counts.','notes'));
  }
- document.querySelectorAll('[data-community-scope]').forEach(loadDiscussion);
- document.querySelectorAll('[data-poll]').forEach(loadPoll);
+ window.ATLPCommunity={init(root=document){root.querySelectorAll('[data-community-scope]').forEach(loadDiscussion);root.querySelectorAll('[data-poll]').forEach(loadPoll);}};
+ ATLPCommunity.init();
 })();

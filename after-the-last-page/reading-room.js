@@ -41,7 +41,7 @@ const readingRoom = (() => {
    for(const item of entries){
     const row=node('div',undefined,'room-entry');const info=node('div',undefined,'room-entry-info');
     if(item.type==='book'||item.type==='release'){
-     const a=node('a',item.title);a.href=item.type==='book'?'/books/'+encodeURIComponent(item.sourceId)+'.html':'/news.html#release-'+encodeURIComponent(item.sourceId);info.append(a);
+     const a=node('a',item.title);a.href=item.type==='book'?(item.sourceId.startsWith('editor-')?'/read/'+encodeURIComponent(item.sourceId):'/books/'+encodeURIComponent(item.sourceId)+'.html'):'/news.html#release-'+encodeURIComponent(item.sourceId);info.append(a);
     }else info.append(node('strong',item.title));
     info.append(node('p',item.author||'','notes'));
     if(item.date)info.append(node('p','Listed release: '+(item.precision==='month'?item.date.slice(0,7):item.date),'notes'));
@@ -63,5 +63,6 @@ const readingRoom = (() => {
   render();
  }
  refreshButtons();
+ document.addEventListener('atlp-catalog',()=>{refreshButtons();render();});
  return {refreshButtons};
 })();

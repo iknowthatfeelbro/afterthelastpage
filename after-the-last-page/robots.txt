@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /moderate
+Disallow: /editor-studio
 Sitemap: https://after-the-last-page.pages.dev/sitemap.xml
+Sitemap: https://after-the-last-page.pages.dev/publication-sitemap

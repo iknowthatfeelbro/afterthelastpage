@@ -67,3 +67,50 @@ Cloudflare documentation:
 Run `python3 tools/check_site.py` to verify all generated HTML links, anchors and catalog routes.
 `node --test tools/community.test.mjs` exercises the real endpoint handlers against
 a temporary SQLite database (Node 22.13+). It does not deploy to Cloudflare.
+
+## Magazine update: editorial studio
+After deploying, open **/editor-studio.html** and unlock with your existing
+moderation key. The first authenticated request creates the new editor table and
+index automatically in the existing D1 database, without modifying the existing
+community tables or requiring a new binding. If automatic initialization fails,
+run the idempotent `cloudflare/editorial-schema.sql` in the D1 console.
+No password is stored by the studio: it stays in tab memory until locked/reloaded.
+Rotate the moderation key privately before public promotion if it has been shared.
+
+Create **books, editorial stories, or upcoming releases** with optional uploaded
+artwork, a source URL, and an optional future publish time. Entries appear in
+global search and their appropriate catalog/listing; author's pages incorporate
+new entries. Public pages for saved editor content use `/read/editor-…` with
+server-rendered headline, body and social metadata. The publication sitemap lists
+only visible entries; unpublished or archived content and images return 404.
+Images are client-resized and stored in D1 (330 KB maximum file size, up to
+500 studio entries in this initial version). Use only images you have permission
+to publish. Do not upload videos to D1; an optional public YouTube link is supported
+for stories, with a click-to-load privacy-enhanced player.
+The original checked-in 28 books, 22 releases and 6 articles remain managed by
+`content/*.json`; studio entries can be edited and archived independently.
+This is a shared operator key, not separate editor accounts. Following authors
+and series is local to each reader's browser; it does not send alerts.
+
+Moderation now has pending/reported, published, rejected history, and all views
+with search and pagination. Remove posts directly from the published view;
+permanently delete rejected posts from history after confirming.
+
+### Test
+Run `node --test tools/community.test.mjs tools/editor.test.mjs` for SQLite-backed
+endpoint tests and `python3 tools/check_site.py` to validate generated routes.
+For live responsive browser checks, install Playwright and its Chromium browser,
+then run `node tools/mobile-check.mjs https://after-the-last-page.pages.dev` from
+the repository root after deployment. This does not submit content or cast votes.
+The test checks horizontal overflow, navigation, and persisted themes at
+320/360/390/430/768/1280px widths. Physical phone testing is still recommended.
+
+### Original visual assets
+`assets/reading-table.webp` and `assets/stormside-editorial.webp` are original
+AI-assisted editorial photos (not official cover artwork). Prompt direction:
+natural reading-table photography with an open cream book, burgundy bookmark and
+iced coffee; stormy coastal window with an unmarked burgundy notebook, rain, paper
+and pencil. Built-in image generation was used, then optimized as WebP.
+The original page-turn logo and social card were composed as raster assets.
+`assets/stormside-short.mp4` is an original 15-second vertical motion graphic with
+original instrumental bed and captions; no borrowed music or voiceover.
