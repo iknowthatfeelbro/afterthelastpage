@@ -146,8 +146,7 @@ The Love Hypothesis 9780593336823, Lights Out 9781638932239, Heated Rivalry
 9781335534637). Open Library hosts the thumbnails; do not bulk download them.
 The image-only CSP permits Internet Archive hosts as well, because the Covers API
 redirects some JPEG requests to archive.org storage servers. Harlequin-hosted
-cover thumbnails for Heated Rivalry and The Long Game are linked directly from
-the publisher product pages; the browser falls back to Open Library if they fail.
+cover thumbnails for the six homepage selections and The Long Game are linked from publisher or distributor catalogues; the browser falls back to Open Library after a failure, an invalid image, or a five-second timeout. Shelf images start loading only near the viewport. The title card remains visible if both sources fail.
 Additional verified ISBNs map Iron Flame, Onyx Storm, and Rites of the Starling.
 Covers may differ by edition or be unavailable, and the layout retains a clearly
 labeled text tile instead of a broken image. No new account or paid API key is

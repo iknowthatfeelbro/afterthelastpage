@@ -6,7 +6,7 @@
  function update(){const b=document.getElementById('theme-toggle');if(b){b.textContent=root.dataset.theme==='dark'?'☀ Light':'☾ Dark';b.setAttribute('aria-label','Switch to '+(root.dataset.theme==='dark'?'light':'dark')+' mode');}document.querySelector('meta[name="theme-color"]')?.setAttribute('content',root.dataset.theme==='dark'?'#211e29':'#fffcfa');}
 
  // ISBNs correspond to identifiable editions in publisher listings (or library/book distribution catalogues).
- // Covers are loaded on demand from Open Library or selected publisher listings.
+ // Covers use independently hosted publisher/distributor thumbnails and Open Library fallbacks.
  // An absent cover never becomes a broken image or a fabricated jacket.
  const editions=Object.freeze({
   wing:'9781649377371',court:'9781635575569',serpent:'9781250343178',
@@ -17,39 +17,76 @@
   hate:'9781728274881',hating:'9780349414263',charlie:'9781464219351',
   butcher:'9781638931737',caught:'9781638932253',starside:'9781037202377',
   'mist-fury':'9781635575583','splintered-harmony':'9781639739134','long-game':'9781335534644',
-  'iron-flame':'9781649374172','onyx-storm':'9781649377159','rites-starling':'9781649378095'
+  'iron-flame':'9781649374172','onyx-storm':'9781649377159','rites-starling':'9781649378095',
+  'wings-ruin':'9781635575606','frost-starlight':'9781635575620','silver-flames':'9781681196282',
+  gothikana:'9781250334206',firebird:'9781250339966',bloodsinger:'9781250339881',brimstone:'9781538776001',
+  'knight-moth':'9780316573757',alchemised:'9780593972700',bride:'9780593641033','divine-rivals':'9781250857439'
  });
  const coverHref=isbn=>'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false';
  const publisherCovers=Object.freeze({
+  wing:{url:'https://img.raincoastgroup.com/Covers/ecatalogue/978164937/9781649377371_cfl.jpg',page:'https://www.raincoastgroup.com/item/9781649377371',credit:'Raincoast / Entangled'},
+  hypothesis:{url:'https://images.penguinrandomhouse.com/cover/9780593336823',page:'https://www.penguinrandomhouse.com/books/840944/the-love-hypothesis-by-ali-hazelwood/',credit:'Penguin Random House'},
+  court:{url:'https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781635575569.jpg',page:'https://www.bloomsbury.com/us/court-of-thorns-and-roses-9781635575569/',credit:'Bloomsbury'},
+  ice:{url:'https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781668026038/icebreaker-9781668026038_lg.jpg',page:'https://www.simonandschuster.biz/books/Icebreaker/Hannah-Grace/The-Maple-Hills-Series/9781668026038',credit:'Simon & Schuster'},
+  lights:{url:'https://images.penguinrandomhouse.com/cover/9781638932239',page:'https://www.penguinrandomhouseretail.com/book/?isbn=9781638932239',credit:'Penguin Random House / Zando'},
+  bride:{url:'https://images.penguinrandomhouse.com/cover/9780593641033',page:'https://www.penguinrandomhouse.com/books/721699/bride-by-ali-hazelwood/',credit:'Penguin Random House'},
+  alchemised:{url:'https://images.penguinrandomhouse.com/cover/9780593972700',page:'https://www.penguinrandomhouse.com/books/769257/alchemised-by-senlinyu/9780593972700/',credit:'Penguin Random House'},
   heated:{url:'https://harlequin.com/cdn/shop/files/9781335534637.jpg?v=1781821450&width=250',page:'https://harlequin.com/products/heated-rivalry?variant=44992799637680',credit:'Harlequin'},
   'long-game':{url:'https://harlequin.com/cdn/shop/files/9780369704436_5269399f-4df6-4fce-9fc0-f078cce3f371.jpg?v=1781821449&width=200',page:'https://harlequin.com/products/the-long-game',credit:'Harlequin'}
  });
  const mounted=new WeakSet();
+ // Don't start a timeout on a lazy image far below the fold: observe it first.
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   observer.unobserve(entry.target);loadCover(entry.target);
+  }
+ },{rootMargin:'300px'}):null;
  function showCover(target){
   if(mounted.has(target))return;
   mounted.add(target);
+  if(!editions[target.dataset.coverBook])return;
+  if(target.classList.contains('radar-cover')||target.classList.contains('book-jacket-inner')||!observer)loadCover(target);
+  else observer.observe(target);
+ }
+ function loadCover(target){
+  if(!target.isConnected)return;
   const id=target.dataset.coverBook,isbn=editions[id];if(!isbn)return;
   const library={url:coverHref(isbn),page:'https://openlibrary.org/isbn/'+isbn,credit:'Open Library'};
-  const sources=publisherCovers[id]?[publisherCovers[id],library]:[library];let n=0;
-  const img=document.createElement('img');img.className='edition-cover';img.alt=(target.dataset.coverTitle||'Book')+' cover';
-  img.loading=target.classList.contains('radar-cover')?'eager':'lazy';img.decoding='async';img.referrerPolicy='no-referrer';
-  function next(){if(++n<sources.length)img.src=sources[n].url;else img.remove();}
-  img.addEventListener('load',()=>{
-   if(img.naturalWidth<30||img.naturalHeight<45){next();return;}
-   target.classList.add('has-cover');const placeholder=target.querySelector('.cover-placeholder');if(placeholder)placeholder.setAttribute('aria-hidden','true');
-   if(target.classList.contains('book-jacket-inner')){
-    const caption=target.parentElement.querySelector(':scope > small');
-    if(caption){const a=document.createElement('a');a.href=sources[n].page;a.textContent='Edition cover via '+sources[n].credit;caption.replaceChildren(a);}
-   }
-  });
-  img.addEventListener('error',next);img.src=sources[0].url;target.append(img);
+  const sources=publisherCovers[id]?[publisherCovers[id],library]:[library];
+  function attempt(n){
+   if(!target.isConnected||n>=sources.length)return;
+   const source=sources[n],img=document.createElement('img');
+   img.className='edition-cover';img.alt=(target.dataset.coverTitle||'Book')+' cover';
+   img.loading='eager';img.decoding='async';img.referrerPolicy='no-referrer';
+   let finished=false;let timer;
+   const failure=()=>{
+    if(finished)return;finished=true;clearTimeout(timer);
+    img.remove();attempt(n+1);
+   };
+   img.addEventListener('error',failure,{once:true});
+   img.addEventListener('load',()=>{
+    if(finished)return;
+    if(img.naturalWidth<30||img.naturalHeight<45){failure();return;}
+    finished=true;clearTimeout(timer);
+    target.classList.add('has-cover');
+    const placeholder=target.querySelector('.cover-placeholder');
+    if(placeholder)placeholder.setAttribute('aria-hidden','true');
+    if(target.classList.contains('book-jacket-inner')){
+     const caption=target.parentElement.querySelector(':scope > small');
+     if(caption){const a=document.createElement('a');a.href=source.page;a.textContent='Edition cover via '+source.credit;caption.replaceChildren(a);}
+    }
+   },{once:true});
+   timer=setTimeout(failure,5000);
+   target.append(img);img.src=source.url;
+  }
+  attempt(0);
  }
  function enhanceCoverTree(node){
   if(node.nodeType!==1)return;
   if(node.matches('[data-cover-book]'))showCover(node);
   node.querySelectorAll('[data-cover-book]').forEach(showCover);
  }
- document.addEventListener('DOMContentLoaded',()=>{
+ function init(){
   update();document.getElementById('theme-toggle')?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('atlp-theme',root.dataset.theme);}catch{}update();});
   const menu=document.getElementById('nav-toggle'),nav=document.getElementById('site-nav');
   if(menu&&nav){
@@ -71,5 +108,6 @@
    const list=document.getElementById(id);if(!list)continue;
    new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)enhanceCoverTree(node);}).observe(list,{childList:true,subtree:true});
   }
- });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();

@@ -7,7 +7,7 @@ test('dedicated book browser expands shelf and preserves filtering, recommendati
  vm.runInContext(readFileSync(new URL('books-data.js',site),'utf8'),ctx);vm.runInContext(readFileSync(new URL('site.js',site),'utf8'),ctx);
  assert.equal(nodes.trope.value,'Enemies to lovers');
  assert.ok(vm.runInContext('matches.length',ctx)>0);
- vm.runInContext('resetFilters()',ctx);assert.equal(vm.runInContext('matches.length',ctx),28);
+ vm.runInContext('resetFilters()',ctx);assert.equal(vm.runInContext('matches.length',ctx),vm.runInContext('books.length',ctx));assert.ok(vm.runInContext('books.length',ctx)>=39);
  assert.equal((nodes.books.innerHTML.match(/<article class="card"/g)||[]).length,6);
  vm.runInContext('visibleLimit+=6;drawBooks()',ctx);assert.equal((nodes.books.innerHTML.match(/<article class="card"/g)||[]).length,12);
  vm.runInContext('ensureVisible("peculiar-stars")',ctx);assert.match(nodes.books.innerHTML,/book-peculiar-stars/);

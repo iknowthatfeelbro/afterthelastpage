@@ -16,9 +16,11 @@ names=sorted(set(b['author'] for b in books+releases),key=str.casefold)
 author_data=[{'id':slug(name),'name':name} for name in names]
 series=[
  ('The Empyrean','Rebecca Yarros',[('Fourth Wing','wing'),('Iron Flame','iron-flame'),('Onyx Storm','onyx-storm')],'Book four has no verified date.', 'empyrean-book-four'),
- ('A Court of Thorns and Roses','Sarah J. Maas',[('A Court of Thorns and Roses','court'),('A Court of Mist and Fury','mist-fury'),('A Court of Wings and Ruin',None),('A Court of Frost and Starlight',None),('A Court of Silver Flames',None),('A Court of Splintered Harmony','splintered-harmony'),('A Court of Forgotten Melody',None)],'The next volume is listed for January 2027.','acotar-january'),
+ ('A Court of Thorns and Roses','Sarah J. Maas',[('A Court of Thorns and Roses','court'),('A Court of Mist and Fury','mist-fury'),('A Court of Wings and Ruin','wings-ruin'),('A Court of Frost and Starlight','frost-starlight'),('A Court of Silver Flames','silver-flames'),('A Court of Splintered Harmony','splintered-harmony'),('A Court of Forgotten Melody',None)],'The next volume is listed for January 2027.','acotar-january'),
  ('Shield of Sparrows','Devney Perry',[('Shield of Sparrows','shield'),('Rites of the Starling','rites-starling'),('Seven and the Swift',None)],'The finale is listed for March 2027.','seven-and-the-swift'),
  ('Starside','Alex Aster',[('Starside','starside'),('Stormside',None)],'Stormside is listed for April 20, 2027.','stormside'),
+ ('Fae & Alchemy','Callie Hart',[('Quicksilver','quicksilver'),('Brimstone','brimstone')],'Start with Quicksilver; the film adaptation is in development.','fae-alchemy-screen-watch'),
+ ('Verenmore','RuNyx',[('Gothikana','gothikana'),('Arkana',None)],'Publication order; Arkana is a prequel listed for January 2027.','arkana-gothikana'),
  ('Game Changers','Rachel Reid',[('Game Changer',None),('Heated Rivalry','heated'),('Tough Guy',None),('Common Goal',None),('Role Model',None),('The Long Game','long-game'),('Unrivaled',None)],'For Shane and Ilya, read Heated Rivalry before The Long Game. Unrivaled is listed for June 2027.','unrivaled-news')
 ]
 series_data=[dict(id=slug(name),name=name,author=author,items=items) for name,author,items,note,article in series]
@@ -108,7 +110,7 @@ for p in SITE.rglob('*.html'):
  s=re.sub(r'<footer class="wrap footer">.*?</footer>',footer,s,count=1,flags=re.S)
  s=re.sub(r'\?v=(?:midnight-1|edition-2|companion-1|social-1|daily-1)', '?v=daily-1',s)
  s=re.sub(r'<link rel="icon"[^>]*>|<link rel="apple-touch-icon"[^>]*>|<link rel="stylesheet" href="/edition.css[^"]*">|<script src="/brand.js[^"]*"></script>|<script src="/catalog.js[^"]*" defer></script>|<script src="/directory-data.js[^"]*" defer></script>|<script src="/share-page.js[^"]*" defer></script>|<link rel="alternate" type="application/rss\+xml"[^>]*>','',s)
- s=s.replace('<head>','<head><script src="/brand.js?v=daily-1"></script><link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/touch-icon.png">',1)
+ s=s.replace('<head>','<head><script src="/brand.js?v=cover-2"></script><link rel="icon" href="/assets/favicon.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/assets/touch-icon.png">',1)
  s=s.replace('</head>','<link rel="stylesheet" href="/edition.css?v=daily-1"></head>',1)
  if 'property="og:image"' not in s and 'noindex' not in s:s=s.replace('</head>',f'<meta property="og:image" content="{BASE}/assets/social-card.jpg"><meta name="twitter:card" content="summary_large_image"></head>',1)
  if p.name=='index.html' and 'property="og:title"' not in s:s=s.replace('</head>',f'<meta property="og:title" content="After the Last Page"><meta property="og:description" content="The story doesn’t end here. Book news, reviews, releases and community."><meta property="og:url" content="{BASE}/"><link rel="canonical" href="{BASE}/"></head>',1)

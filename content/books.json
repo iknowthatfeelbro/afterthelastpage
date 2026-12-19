@@ -482,5 +482,192 @@
     "hook": "A disastrous sailing trip strands Callista and other passengers on an island, forcing her to reconsider the life she thought she wanted.",
     "notes": "Standalone. A survival romance, distinct from the Empyrean series. Publisher and author descriptions are available without relying on a spice estimate.",
     "url": "https://rebeccayarros.com/coming-soon/"
+  },
+  {
+    "id": "wings-ruin",
+    "title": "A Court of Wings and Ruin",
+    "author": "Sarah J. Maas",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "❧",
+    "color": "#375e48",
+    "tags": [
+      "Fae courts",
+      "Political intrigue",
+      "War"
+    ],
+    "hook": "Feyre must navigate dangerous alliances as the conflict threatening Prythian draws closer.",
+    "notes": "ACOTAR book three. Read A Court of Mist and Fury first; avoid the full publisher synopsis until caught up. Expect fantasy violence.",
+    "url": "https://www.bloomsbury.com/us/court-of-wings-and-ruin-9781635575606/"
+  },
+  {
+    "id": "frost-starlight",
+    "title": "A Court of Frost and Starlight",
+    "author": "Sarah J. Maas",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "❄",
+    "color": "#48667a",
+    "tags": [
+      "Fae courts",
+      "Found family",
+      "Holiday"
+    ],
+    "hook": "Winter Solstice offers the Night Court a chance to pause and rebuild after the conflict.",
+    "notes": "A shorter bridge novella between A Court of Wings and Ruin and A Court of Silver Flames, not the next full-length novel.",
+    "url": "https://www.bloomsbury.com/us/court-of-frost-and-starlight-9781635575620/"
+  },
+  {
+    "id": "silver-flames",
+    "title": "A Court of Silver Flames",
+    "author": "Sarah J. Maas",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "♜",
+    "color": "#64515d",
+    "tags": [
+      "Fae courts",
+      "Forced proximity",
+      "Healing"
+    ],
+    "hook": "Nesta Archeron struggles to adapt to a changed life while facing new threats in Prythian.",
+    "notes": "Read Frost and Starlight first. This installment shifts the focus to Nesta. Check content warnings for trauma and violence.",
+    "url": "https://www.bloomsbury.com/us/court-of-silver-flames-9781681196282/"
+  },
+  {
+    "id": "gothikana",
+    "title": "Gothikana",
+    "author": "RuNyx",
+    "genre": "Dark romance",
+    "spice": null,
+    "art": "☾",
+    "color": "#423451",
+    "tags": [
+      "Dark academia",
+      "Forbidden love",
+      "Mystery"
+    ],
+    "hook": "Corvina starts over at a secluded mountain university where disappearances and a mysterious professor draw her into its secrets.",
+    "notes": "Adult gothic romance with dark subject matter and a professor-student dynamic. Arkana is the upcoming prequel; check publisher content information.",
+    "url": "https://us.macmillan.com/books/9781250334206/gothikana/"
+  },
+  {
+    "id": "firebird",
+    "title": "Firebird",
+    "author": "Juliette Cross",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "♜",
+    "color": "#7c3930",
+    "tags": [
+      "Dragons",
+      "Political intrigue",
+      "Forbidden love"
+    ],
+    "hook": "In an alternate Roman empire ruled by dragon shifters, a captive woman crosses paths with a powerful commander.",
+    "notes": "The Fire That Binds, book one. Adult dark romantasy; expect slavery, violence and coercive themes.",
+    "url": "https://us.macmillan.com/books/9781250339966/firebird/"
+  },
+  {
+    "id": "bloodsinger",
+    "title": "Bloodsinger",
+    "author": "Juliette Cross",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "✧",
+    "color": "#783844",
+    "tags": [
+      "Dragons",
+      "Witches",
+      "Revenge"
+    ],
+    "hook": "A witch with an unusual blood-based power must decide if she can trust a Roman dragon who offers her protection.",
+    "notes": "The Fire That Binds, book two. The hardcover was released in April 2026; a paperback is scheduled for 2027. Includes dark themes; check publisher warnings.",
+    "url": "https://us.macmillan.com/books/9781250339881/bloodsinger/"
+  },
+  {
+    "id": "brimstone",
+    "title": "Brimstone",
+    "author": "Callie Hart",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "✦",
+    "color": "#664449",
+    "tags": [
+      "Fae courts",
+      "Magic",
+      "Political intrigue"
+    ],
+    "hook": "Saeris and Kingfisher confront dangerous obligations and threats to their worlds.",
+    "notes": "Fae & Alchemy book two. Read Quicksilver first. The publisher warns of graphic violence and adult situations.",
+    "url": "https://www.hachettebookgroup.com/titles/callie-hart/brimstone-standard-edition/9781538776001/?lens=grand-central-publishing"
+  },
+  {
+    "id": "knight-moth",
+    "title": "The Knight and the Moth",
+    "author": "Rachel Gillig",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "☾",
+    "color": "#4c5552",
+    "tags": [
+      "Gothic fantasy",
+      "Quest",
+      "Slow burn"
+    ],
+    "hook": "A cathedral prophetess must undertake a perilous quest with a knight whose future her visions cannot reveal.",
+    "notes": "Gothic romantasy by the author of One Dark Window. Choose this for atmosphere, magic and an unlikely traveling companion.",
+    "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/the-knight-and-the-moth/9780316573757/"
+  },
+  {
+    "id": "alchemised",
+    "title": "Alchemised",
+    "author": "SenLinYu",
+    "genre": "Fantasy",
+    "spice": null,
+    "art": "✧",
+    "color": "#685c48",
+    "tags": [
+      "Alchemy",
+      "War",
+      "Dark fantasy"
+    ],
+    "hook": "A former Resistance healer with missing memories is held captive by a necromancer after a devastating war.",
+    "notes": "Adult dark fantasy with a romantic element, not a light romance. Check content warnings before reading, particularly for captivity, war and trauma.",
+    "url": "https://www.penguinrandomhouse.com/books/769257/alchemised-by-senlinyu/9780593972700/"
+  },
+  {
+    "id": "bride",
+    "title": "Bride",
+    "author": "Ali Hazelwood",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "☾",
+    "color": "#694c81",
+    "tags": [
+      "Arranged marriage",
+      "Werewolves",
+      "Vampires"
+    ],
+    "hook": "A marriage between a Vampyre and a werewolf leader is supposed to broker peace; trust is a much harder bargain.",
+    "notes": "A paranormal romance from the author of The Love Hypothesis. A different world from her contemporary STEM romances.",
+    "url": "https://www.penguinrandomhouse.com/books/721699/bride-by-ali-hazelwood/"
+  },
+  {
+    "id": "divine-rivals",
+    "title": "Divine Rivals",
+    "author": "Rebecca Ross",
+    "genre": "Romantasy",
+    "spice": null,
+    "art": "✉",
+    "color": "#5b696f",
+    "tags": [
+      "Rivals to lovers",
+      "Magical letters",
+      "War"
+    ],
+    "hook": "Two rival young journalists form an anonymous correspondence with the help of mysterious magic as gods go to war.",
+    "notes": "Young-adult fantasy romance, first in Letters of Enchantment. A gentler alternative to explicit adult romantasy, but it includes grief and war.",
+    "url": "https://us.macmillan.com/books/9781250857439/divinerivals/"
   }
 ]

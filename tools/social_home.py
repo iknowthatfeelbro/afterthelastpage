@@ -54,7 +54,7 @@ def build_home(books, releases, articles, events):
       <div id="quiz-box" class="quiz-box"><img class="featured-quiz-art" src="/featured-quiz.webp" alt="Four illustrated heroine archetypes, from dragon riders and fae courts to a contemporary scholar" width="1200" height="800" loading="lazy" decoding="async"><button id="start" class="pill primary" type="button">Start the quiz <span aria-hidden="true">→</span></button></div>
     </section>'''
     row='<div class="wrap social-features">'+news+quiz+'</div>'
-    release_rows=''.join(f'<a class="brief-release" href="/news.html#release-{e(r["id"])}"><time datetime="{e(r["date"])}">{e(pretty_date(r["date"]))}</time><span><strong>{e(r["title"])}</strong><small>{e(r["author"])}</small></span></a>' for r in releases[:3])
+    release_rows=''.join(f'<a class="brief-release" href="/news.html#release-{e(r["id"])}"><time datetime="{e(r["date"])}">{e(pretty_date(r["date"]))}</time><span><strong>{e(r["title"])}</strong><small>{e(r["author"])}</small></span></a>' for r in sorted(releases,key=lambda r:r["date"])[:3])
     event_rows=''.join(f'<article><p class="event-type">{e(v["kind"])}</p><h3><a href="/events.html#{e(v["id"])}">{e(v["title"])}</a></h3><p class="notes">{e(pretty_date(v["start"]))} · {e(v["location"])}</p></article>' for v in events[:1])
     schedule=f'''<section class="wrap daily-bottom" aria-label="Releases, events and community">
       <section class="daily-releases">{head('Upcoming releases','/news.html','Full calendar')}<div id="home-releases">{release_rows}</div></section>
