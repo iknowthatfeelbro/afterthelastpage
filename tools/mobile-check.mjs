@@ -2,8 +2,8 @@ import {createRequire} from 'node:module';
 const {chromium}=createRequire(import.meta.url)('playwright');
 import assert from 'node:assert/strict';
 const base=(process.argv[2]||'https://after-the-last-page.pages.dev').replace(/\/$/,'');
-const paths=['/','/search.html','/authors.html','/authors/rebecca-yarros.html','/series.html','/books/wing.html','/news.html','/editorial.html','/journal/stormside.html','/quizzes.html','/club.html','/room.html','/shop.html','/videos.html','/moderate.html','/editor-studio.html'];
-const browser=await chromium.launch();
+const paths=['/','/search.html','/authors.html','/authors/rebecca-yarros.html','/series.html','/books/wing.html','/news.html','/editorial.html','/journal/stormside.html','/quizzes.html','/club.html','/room.html','/shop.html','/videos.html','/events.html','/curation.html','/moderate.html','/editor-studio.html'];
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
 try{
  for(const width of [320,360,390,430,768,1280]){
   const context=await browser.newContext({viewport:{width,height:850},deviceScaleFactor:1,isMobile:width<680,hasTouch:width<680});

@@ -1,0 +1,16 @@
+(()=>{
+ const $=id=>document.getElementById(id),form=$('curation-form'),status=$('curation-status'),workspace=$('curation-workspace'),field=n=>form.elements.namedItem(n);
+ let key='',epoch=0,busy=false;
+ const node=(tag,text,cl)=>{const o=document.createElement(tag);if(text!==undefined)o.textContent=text;if(cl)o.className=cl;return o;};
+ const safeUrl=raw=>{try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}};
+ async function api(data){const response=await fetch('/api/curation?admin=1',{method:data?'POST':'GET',headers:{Authorization:'Bearer '+key,...data&&{'Content-Type':'application/json'}},...(data?{body:JSON.stringify(data)}:{})});const j=await response.json();if(!response.ok)throw Error(j.error||'Unable to connect.');return j;}
+ function switchFields(){const isClip=field('kind').value==='clip';$('event-fields').hidden=isClip;$('clip-notes').hidden=!isClip;for(const a of $('event-fields').querySelectorAll('input,select'))a.disabled=isClip;field('reviewed').checked=false;$('review-source').hidden=true;}
+ function lock(){epoch++;key='';workspace.hidden=true;form.reset();$('curation-list').replaceChildren();$('curation-key').value='';status.textContent='Curator locked.';switchFields();}
+ function setBusy(v){busy=v;$('curation-publish').disabled=v;}
+ async function refresh(){const at=epoch,j=await api();if(at!==epoch)return;const root=$('curation-list');root.replaceChildren();for(const r of j.records){const row=node('div',undefined,'studio-entry');row.append(node('strong',r.title),node('p',(r.recordType==='clip'?r.creator:r.location+' · '+r.start)+' · '+(r.active?'Published':'Archived'),'notes'));const source=node('a','Open source ↗');source.href=r.url;source.target='_blank';source.rel='noopener noreferrer';row.append(source);if(r.active){const b=node('button','Archive','pill secondary');b.type='button';b.onclick=async()=>{if(busy||!confirm('Remove this item from the public feed?'))return;setBusy(true);try{await api({action:'archive',id:r.id});await refresh();status.textContent='Archived.';}catch(e){status.textContent=e.message;}finally{setBusy(false);}};row.append(b);}root.append(row);}if(!j.records.length)root.append(node('p','No editor-added videos or events yet.','notes'));}
+ $('curation-login').onsubmit=async e=>{e.preventDefault();key=$('curation-key').value;$('curation-key').value='';try{await refresh();workspace.hidden=false;status.textContent='Curator unlocked.';}catch(error){lock();status.textContent=error.message;}};
+ $('curation-lock').onclick=lock;field('kind').onchange=switchFields;
+ field('url').addEventListener('input',()=>{field('reviewed').checked=false;const u=safeUrl(field('url').value);const a=$('review-source');a.hidden=!u;if(u)a.href=u;});
+ form.onsubmit=async e=>{e.preventDefault();if(!key||busy)return;if(!field('reviewed').checked){status.textContent='Review the original before publishing.';return;}const p=Object.fromEntries(new FormData(form));p.action='publish';p.reviewed=true;setBusy(true);const at=epoch;try{await api(p);if(at!==epoch)return;await refresh();form.reset();switchFields();status.textContent='Published. The public feed will load the new listing.';}catch(error){status.textContent=error.message;}finally{setBusy(false);}};
+ switchFields();
+})();

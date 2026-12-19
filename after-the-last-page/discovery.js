@@ -9,6 +9,8 @@
    ...base.articles.map(x=>({type:'Article',title:x.title,author:x.category,summary:x.dek,tags:x.status,href:'/journal/'+x.id+'.html'})),
    ...base.authors.map(x=>({type:'Author',title:x.name,summary:'Books, releases and coverage',href:'/authors/'+x.id+'.html'})),
    ...base.series.map(x=>({type:'Series',title:x.name,summary:x.items.map(i=>i[0]).join(' · '),href:'/series.html#'+x.id})),
+   ...(base.events||[]).map(x=>({type:'Event',title:x.title,author:x.location,summary:x.summary,tags:x.kind+' '+x.start,href:'/events.html#'+x.id})),
+   ...Object.entries(base.bibliographies||{}).flatMap(([author,b])=>b.groups.filter(g=>!g.unordered).flatMap(g=>g.titles.filter(t=>!base.books.some(x=>x.title.toLowerCase()===t.toLowerCase()&&x.author===author)).map(t=>({type:'Backlist',title:t,author,summary:g.name,tags:'Previous work '+g.name,href:'/authors/'+ATLP.slug(author)+'.html#backlist'})))),
    ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'}))
   ];
   for(const x of ATLP.entries){items.push({type:x.kind==='book'?'Book':x.kind==='article'?'Article':'Release',title:x.title,author:x.author,summary:x.summary,tags:[x.genre,x.category,x.series,...(x.tags||[])].filter(Boolean).join(' '),href:ATLP.entryHref(x.id)});}
@@ -36,7 +38,7 @@
  }
  function editorial(){
   const root=$('managed-articles');if(root){const entries=ATLP.entries.filter(x=>x.kind==='article');root.replaceChildren();for(const e of entries)root.append(ATLP.card(e,ATLP.entryHref(e.id),e.category||'Article'));root.closest('section').hidden=!entries.length;}
-  const trend=$('trending-books');if(trend){const set=typeof books!=='undefined'?books:[],valid=ATLP.trending.filter(t=>set.some(b=>b.id===t.id));trend.replaceChildren();for(const item of valid){const b=set.find(x=>x.id===item.id);const row=ATLP.node('div',undefined,'follow-row');row.append(ATLP.link(b.title,ATLP.bookHref(b)),ATLP.node('span',item.posts+' approved post'+(item.posts===1?'':'s'),'notes'));trend.append(row);}if(!valid.length)trend.append(ATLP.node('p','No approved reader activity to rank yet. Explore books and start the conversation.','notes'));}
+  const trend=$('trending-books');if(trend){const set=typeof books!=='undefined'?books:[],valid=ATLP.trending.filter(t=>set.some(b=>b.id===t.id));trend.replaceChildren();for(const item of valid){const b=set.find(x=>x.id===item.id);const row=ATLP.node('div',undefined,'follow-row');row.append(ATLP.link(b.title,ATLP.bookHref(b)),ATLP.node('span',item.posts+' approved post'+(item.posts===1?'':'s'),'notes'));trend.append(row);}if($('home-trending'))$('home-trending').hidden=!valid.length;else if(!valid.length)trend.append(ATLP.node('p','No approved reader activity to rank yet. Explore books and start the conversation.','notes'));}
  }
  function releasesView(){
   const root=$('managed-release-groups'),watch=$('managed-watchlist');if(!root||!watch)return;
