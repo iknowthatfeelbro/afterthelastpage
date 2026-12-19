@@ -113,6 +113,11 @@ play.addEventListener('click', event => {
   if (!button) return;
   if (button.hasAttribute('data-retry')) start(active);
   else if (button.hasAttribute('data-share')) resultShare.copy(button, `${quizIds[active]}.${selectedOutcome}`, 'play');
+  else if (button.hasAttribute('data-download')) {
+    const {label, outcomes} = lineup[active];
+    const [name, description] = outcomes[selectedOutcome];
+    return resultShare.download(button, {label, name, description});
+  }
   else if (button.hasAttribute('data-close')) {
     resultShare.clear();
     play.hidden = true;

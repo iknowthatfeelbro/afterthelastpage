@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#260f21">
 <meta name="description" content="A late-night reading club for BookTok fans. Find your fictional twin and your next romance by trope or spice level.">
 <title>After the Last Page | A late-night reading club</title>
-<link rel="stylesheet" href="style.css?v=release-radar">
-<script src="result-share.js" defer></script>
-<script src="site.js?v=release-radar" defer></script>
+<link rel="stylesheet" href="style.css?v=hangover-cards">
+<script src="result-share.js?v=hangover-cards" defer></script>
+<script src="site.js?v=hangover-cards" defer></script>
 </head>
 <body id="top">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MBRTBPCX" title="Google Tag Manager" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap">
   <a class="logo" href="#top">After the <i>Last Page</i><span>.</span></a>
-  <nav aria-label="Main"><a href="#shelf">Spice shelf</a><a href="/quizzes.html">Quizzes</a><a href="/news.html">Book news</a></nav>
+  <nav aria-label="Main"><a href="#shelf">Spice shelf</a><a href="/#hangover">Next read</a><a href="/quizzes.html">Quizzes</a><a href="/news.html">Book news</a></nav>
 </header>
 <main id="main">
   <section class="hero wrap" aria-labelledby="hero-title">
@@ -38,6 +38,26 @@
     </figure>
   </section>
   <div class="strip" aria-hidden="true"><span>ENEMIES TO LOVERS</span><b>✦</b><span>FAKE DATING</span><b>✦</b><span>HOCKEY RIVALS</span><b>✦</b><span>FAE COURTS</span><b>✦</b><span>VAMPIRE TRIALS</span></div>
+  <section id="hangover" class="hangover wrap" aria-labelledby="hangover-title">
+    <div class="hangover-intro">
+      <p class="kicker"><span class="dot"></span> THE NEXT CHAPTER</p>
+      <h2 id="hangover-title" tabindex="-1">Book <em>hangover?</em></h2>
+      <p>When you're not quite ready to leave that world behind, find three more books with a similar feeling.</p>
+    </div>
+    <form id="hangover-form" class="hangover-form">
+      <label for="finished-book">The book you just finished</label>
+      <select id="finished-book" required><option value="">Choose a book from the shelf</option></select>
+      <label for="hangover-priority">What should we match first?</label>
+      <select id="hangover-priority"><option value="balanced">A little of everything</option><option value="tropes">Similar tropes</option><option value="genre">Same genre</option><option value="spice">Similar spice level</option></select>
+      <button class="pill primary" type="submit">Find my next read ↗</button>
+      <p class="hangover-note">Recommendations are based on our current shelf, not a complete book catalog. No ending spoilers.</p>
+    </form>
+    <div id="hangover-results" class="hangover-results" hidden>
+      <h3 id="hangover-heading" tabindex="-1">Your next reads</h3>
+      <p id="hangover-status" role="status"></p>
+      <div id="hangover-cards" class="cards"></div>
+    </div>
+  </section>
   <section id="shelf" class="shelf wrap" aria-labelledby="shelf-title">
     <p class="kicker"><span class="dot"></span> 01 / FIND YOUR NEXT READ</p>
     <div class="section-head"><h2 id="shelf-title">The spice <em>shelf.</em></h2><p>Want two people who can’t stand each other? Start with enemies to lovers. Or pick a rink rivalry, a fake date, or a dangerously slow burn.</p></div>
@@ -56,7 +76,7 @@
   </section>
   <section id="quiz" class="quiz-section" aria-labelledby="quiz-title"><div class="wrap quiz-layout">
     <div><p class="kicker"><span class="dot"></span> 02 / FEATURED QUIZ</p><h2 id="quiz-title">Who’s your<br><em>BookTok twin?</em></h2><p>Six choices, four heroines. Find out who you’d be when the plot gets messy.</p><div class="actions"><a class="pill secondary" href="/quizzes.html">Browse all nine quizzes ↗</a></div></div>
-    <div id="quiz-box" class="quiz-box"><button id="start" class="pill primary" type="button">Start the quiz <span aria-hidden="true">↗</span></button></div>
+    <div id="quiz-box" class="quiz-box"><img class="featured-quiz-art" src="featured-quiz.webp" alt="Four illustrated heroine archetypes, from dragon riders and fae courts to a contemporary scholar" width="1200" height="800" loading="lazy" decoding="async"><button id="start" class="pill primary" type="button">Start the quiz <span aria-hidden="true">↗</span></button></div>
   </div></section>
   <section class="news-teaser wrap" aria-labelledby="news-title"><p class="kicker"><span class="dot"></span> 03 / BOOK NEWS</p><h2 id="news-title">Release <em>radar.</em></h2><p>See what’s coming to romance and romantasy, with spoiler-free previews and release countdowns.</p><div class="actions"><a class="pill secondary" href="/news.html">See upcoming releases ↗</a></div></section>
   <noscript><p class="wrap">Enable JavaScript to use the book filters and play the character quiz.</p></noscript>
