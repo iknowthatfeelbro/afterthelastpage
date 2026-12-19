@@ -163,3 +163,17 @@ and coming-soon shop under More.
 The homepage now has a compact hero, six book picks, trope links, news, one playable quiz, three upcoming releases and short event/video/club previews. The dedicated `/books.html` page contains the catalog, filters, save controls, TBR Roulette, similar-book finder, and follow/trending updates. Legacy homepage shelf and recommendation anchors redirect to the new route. Homepage quiz code is independent from the book tools.
 
 The public root IndexNow key file verifies the site for free search engine URL notifications. It is not a login secret. Submit the canonical homepage and changed public URLs only after production deploy; acceptance does not guarantee indexing or ranking.
+
+## Public contact, sharing and syndication
+
+The public contact page is /contact and uses our dedicated contact mailbox.
+Email links use the visitor's default email client; no contact form database is needed.
+Public page share controls use the native share sheet when supported and copy a
+clean URL otherwise. Book filters can be shared; admin and personal room data
+are never included. Existing quiz result links remain available.
+
+The editorial RSS feed is /feed.xml. The Pages Function includes only currently
+published articles, combines these with the six (or more) curated JSON articles,
+and keeps drafts, future items, archived posts and reader data out of the feed.
+The content builder also regenerates a static XML fallback for static hosts.
+For feed directories, submit https://after-the-last-page.pages.dev/feed.xml.
