@@ -1,7 +1,7 @@
 const $ = (id) => document.getElementById(id);
 const escBook=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pageFor=b=>b.managed?'/read/'+encodeURIComponent(b.id):'/books/'+encodeURIComponent(b.id)+'.html';
-const coverFor=b=>b.managed&&b.image?'<img class="shelf-image" src="'+escBook(b.image)+'" alt="'+escBook(b.imageAlt)+'" loading="lazy">':`<div class="cover" style="--cover:${escBook(b.color)}"><span>${escBook(b.genre.toUpperCase())}</span><b aria-hidden="true">${escBook(b.art)}</b></div>`;
+const coverFor=b=>b.managed&&b.image?'<div class="shelf-cover-frame"><img class="shelf-image" src="'+escBook(b.image)+'" alt="'+escBook(b.imageAlt)+'" loading="lazy"></div>':`<div class="shelf-cover-frame cover-art" data-cover-book="${escBook(b.id)}" data-cover-title="${escBook(b.title)}" data-cover-genre="${escBook(b.genre)}"><span class="cover-placeholder"><span>${escBook(b.genre)}</span><strong>${escBook(b.title)}</strong><small>${escBook(b.author)}</small></span></div>`;
 const tropeSelect = $('trope');
 const tropeOptions = [...new Set(books.flatMap(b => b.tags))].sort((a,b) => a.localeCompare(b));
 tropeOptions.forEach(t => tropeSelect.add(new Option(t, t)));
@@ -45,6 +45,11 @@ $('quick-tropes').addEventListener('click', e => {
   if (!b) return;
   tropeSelect.value = tropeSelect.value === b.dataset.trope ? '' : b.dataset.trope;
   renderBooks();
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-home-trope]');if(!a)return;
+ e.preventDefault();resetFilters();tropeSelect.value=a.dataset.homeTrope;renderBooks();
+ const title=$('shelf-title');title.focus({preventScroll:true});$('shelf').scrollIntoView({block:'start'});
 });
 tropeSelect.addEventListener('change',renderBooks);
 $('clear').addEventListener('click', resetFilters);

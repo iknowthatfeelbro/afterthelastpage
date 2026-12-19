@@ -13,7 +13,19 @@ try{
    await page.locator('main').waitFor();
    const sizes=await page.evaluate(()=>({body:document.documentElement.scrollWidth,viewport:window.innerWidth}));
    assert.ok(sizes.body<=sizes.viewport+2,path+' at '+width+' overflows: '+JSON.stringify(sizes));
-   if(width<680&&path==='/'){await page.locator('#nav-toggle').click();assert.equal(await page.locator('#nav-toggle').getAttribute('aria-expanded'),'true');await page.locator('#nav-toggle').click();}
+   if(path==='/'){
+     if(width<=760){await page.locator('#nav-toggle').click();assert.equal(await page.locator('#nav-toggle').getAttribute('aria-expanded'),'true');await page.locator('#nav-toggle').click();}
+     assert.equal(await page.locator('.radar-book').count(),6);
+     const rail=await page.locator('.radar-rail').evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth}));
+     if(width<=430)assert.ok(rail.scroll>rail.width,'Mobile books should be horizontally browsable');
+     await page.locator('[data-home-trope="Enemies to lovers"]').click();
+     assert.equal(await page.locator('#trope').inputValue(),'Enemies to lovers');
+     await page.locator('#clear').click();
+     assert.equal(await page.locator('#trope').inputValue(),'');
+     await page.locator('#start').click();assert.ok(await page.locator('#quiz-heading').isVisible());
+     await page.locator('.choices button').first().click();
+     assert.match(await page.locator('#quiz-box .kicker').textContent(),/QUESTION 2/);
+    }
   }
   await page.goto(base+'/');await page.locator('#theme-toggle').click();
   const theme=await page.locator('html').getAttribute('data-theme');await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),theme);

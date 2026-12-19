@@ -122,3 +122,35 @@ original instrumental bed and captions; no borrowed music or voiceover.
 - From **Editorial Studio**, choose **Manage BookTok videos & events** (`/curation.html`). Unlock with the same existing moderation key, paste a full public TikTok URL (`https://www.tiktok.com/@creator/video/...`) or an official event link, review the original, confirm suitability and publish. Archive an item to remove it. This dashboard uses a separate D1 table automatically created on the first authenticated request; no new binding or password is necessary. Do not add third-party material that you have not reviewed or that cannot be embedded.
 - Selected author backlists are maintained in `content/bibliographies.json`. These are not exhaustive, and titles without a full book page are not presented as reviewed. Follows are browser-local; My Room and the homepage show matching releases and coverage instead of promising alerts.
 - Build: `python tools/build_content.py`; check: `python tools/check_site.py` and `node --test tools/community.test.mjs tools/editor.test.mjs tools/curation.test.mjs tools/companion.test.mjs`. For viewport checks run `CHROMIUM_PATH=/path/to/chromium node tools/mobile-check.mjs <preview-url>`.
+
+## Social discovery design
+The home layout lives in `tools/social_home.py`; the regular build regenerates it
+using the existing content JSON. The editorial rail's selection is the `PICKS`
+tuple, not a measured ranking or a claim of reader activity. Adjust it to feature
+other existing catalog IDs as coverage changes.
+
+The shared palette, navigation, type and two-column discovery layout are in the
+last section of `after-the-last-page/edition.css`. The new photo-style asset
+`after-the-last-page/assets/book-club-cafe.webp` was generated with the built-in
+image generator, from the prompt direction "candid film-like bookstore café
+photograph of three adult friends chatting over paperbacks and iced coffee, natural
+light, genuine casual smiles, no readable titles or watermark." It is editorial
+illustration rather than a photo of real community members.
+
+Book jackets are loaded lazily using the ISBN-to-edition mapping in
+`after-the-last-page/brand.js` and the
+[Open Library Covers API](https://openlibrary.org/dev/docs/api/covers).
+ISBNs come from the corresponding publisher listings in `content/books.json`
+where provided, or the linked publisher/distributor catalogues for alternate
+editions (e.g. Fourth Wing paperback 9781649377371, ACOTAR 9781635575569,
+The Love Hypothesis 9780593336823, Lights Out 9781638932239, Heated Rivalry
+9781335534637). Open Library hosts the thumbnails; do not bulk download them.
+Covers may differ by edition or be unavailable, and the layout retains a clearly
+labeled text tile instead of a broken image. No new account or paid API key is
+needed. The policy explains the external image requests. Do not use book jackets
+as merchandise artwork; use original or properly licensed designs.
+
+The editor studio, moderation, D1 community database, video curation, author
+follows and reading-room storage are unchanged. The global nav still includes
+all destinations, with the author directory, series guides, edition watches,
+and coming-soon shop under More.
