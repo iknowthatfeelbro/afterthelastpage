@@ -120,6 +120,10 @@ for p in SITE.rglob('*.html'):
  s=s.replace('</head>','<link rel="stylesheet" href="/edition.css?v=daily-1"></head>',1)
  if 'property="og:image"' not in s and 'noindex' not in s:s=s.replace('</head>',f'<meta property="og:image" content="{BASE}/assets/social-card.jpg"><meta name="twitter:card" content="summary_large_image"></head>',1)
  if p.name=='index.html' and 'property="og:title"' not in s:s=s.replace('</head>',f'<meta property="og:title" content="After the Last Page"><meta property="og:description" content="The story doesn’t end here. Book news, reviews, releases and community."><meta property="og:url" content="{BASE}/"><link rel="canonical" href="{BASE}/"></head>',1)
+ if p.name=='quizzes.html':
+  quiz_meta=(('rel="canonical"','<link rel="canonical" href="'+BASE+'/quizzes">'),('property="og:title"','<meta property="og:title" content="BookTok Quizzes | After the Last Page">'),('property="og:description"','<meta property="og:description" content="Discover your BookTok twin, book boyfriend, favorite romance tropes and next read with spoiler-light quizzes.">'),('property="og:url"','<meta property="og:url" content="'+BASE+'/quizzes">'))
+  for marker,tag in quiz_meta:
+   if marker not in s:s=s.replace('</head>',tag+'</head>',1)
  s=re.sub(r'<nav class="mobile-dock"[^>]*>.*?</nav>','',s,flags=re.S)
  s=re.sub(r'<script src="/account-store.js[^"]*" defer></script>','',s)
  s=re.sub(r'<link rel="stylesheet" href="/account.css[^"]*">','',s)
