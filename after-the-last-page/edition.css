@@ -598,3 +598,16 @@ h3,.card h3,.card-body h3{font-size:1.07rem;line-height:1.32;letter-spacing:-.01
 .page-share-status input{max-width:100%;min-width:0}
 .footer-links{align-items:center}
 .article-page>.page-share-control,.article-page header>.page-share-control,.book-overview>.page-share-control{margin:.65rem 0}
+
+
+/* The editorial shelf stays a single horizontal rail at every viewport. */
+.daily-home .radar-rail {display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 5 * 18px) / 6);gap:18px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding:4px 3px 9px;}
+.daily-home .radar-book{scroll-snap-align:start}
+@media(max-width:850px){.daily-home .radar-rail{grid-auto-columns:minmax(134px,26%);gap:13px}}
+@media(max-width:520px){.daily-home .radar-rail{grid-auto-columns:minmax(124px,32%);gap:11px}}
+.release-cover{position:relative;overflow:hidden;width:100px;aspect-ratio:2/3;background:var(--soft);border-radius:4px;margin:14px 14px 0}
+.release-cover .edition-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.release-cover .cover-placeholder{font-size:.73rem}
+.release-cover .cover-placeholder strong{font-size:.78rem}
+.blind-shell{max-width:790px;margin:auto}.blind-options{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:22px 0}.blind-options label{flex:1;min-width:200px}.blind-options button{min-height:44px}.blind-card{display:grid;grid-template-columns:minmax(130px,200px) minmax(0,1fr);align-items:center;gap:24px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:265px}.blind-packet,.blind-cover{position:relative;aspect-ratio:2/3;width:100%;max-width:200px;overflow:hidden;border-radius:7px;box-shadow:0 3px 12px #0002}.blind-packet{background:#ad8f71;color:#2f2620;border:1px solid #85684d;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:14px;gap:8px;background-image:linear-gradient(90deg,transparent 48%,#70543c30 49%,#70543c30 51%,transparent 52%)}.blind-packet strong{font-family:var(--serif);font-size:4rem;line-height:1}.blind-packet small{font-size:.66rem;letter-spacing:.08em;font-weight:650}.blind-cover{background:var(--soft)}.blind-copy{min-width:0}.blind-copy h2{font-size:clamp(1.4rem,3.5vw,2.1rem);margin:.3em 0}.blind-copy p{margin:.55em 0}.blind-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.blind-actions>*{min-height:44px}.policy-page{max-width:760px}.policy-page h2{font-size:1.35rem;margin-top:1.7rem}.policy-page p{line-height:1.7}
+@media(max-width:480px){.blind-card{grid-template-columns:minmax(94px,35%) minmax(0,1fr);gap:13px;padding:14px;min-height:180px}.blind-packet strong{font-size:3rem}.blind-packet small{font-size:.52rem}.blind-actions>*{flex:1 1 100%;text-align:center}.blind-options label{min-width:100%}.blind-options button{width:100%}}

@@ -7,7 +7,7 @@ import re
 def e(value): return escape(str(value), quote=True)
 
 # Editor's selection, not a popularity ranking. All are existing catalog IDs.
-PICKS = ('wing', 'hypothesis', 'court', 'ice', 'lights', 'heated')
+PICKS = ('wing', 'one-dark-window', 'hypothesis', 'court', 'bridge-kingdom', 'ice', 'lights', 'heated', 'seven-year-slip', 'mate')
 TROPES = ('Enemies to lovers', 'Rivals to lovers', 'Fake dating', 'Forced proximity', 'Slow burn')
 
 def head(title, href, label):
@@ -34,11 +34,11 @@ def build_home(books, releases, articles, events):
       <div class="social-hero-copy"><h1 id="hero-title">Find your next read.</h1>
         <p>Romance, romantasy, book news and a community of readers.</p>
         <form action="/search.html" method="get" class="home-search"><label class="sr-only" for="home-query">Search books, authors and tropes</label><input id="home-query" name="q" type="search" placeholder="Search books, authors, tropes…" maxlength="150"><button type="submit" class="pill primary">Search</button></form>
-        <div class="home-quick-tools"><a href="/books.html">Browse all books</a><a href="/match.html">Book Match →</a><a href="/daily.html">Today’s poll →</a></div>
+        <div class="home-quick-tools"><a href="/books.html">Browse all books</a><a href="/match.html">Book Match →</a><a href="/blind-date.html">Blind date with a book →</a></div>
       </div>
       <img class="social-hero-photo" src="/assets/reading-nook.webp" alt="An open, tabbed novel, stacked hardbacks and iced coffee in a sunlit reading nook" width="1440" height="810" fetchpriority="high">
     </section>'''
-    radar='<section class="wrap radar-shelf" aria-labelledby="radar-title"><div class="section-head"><h2 id="radar-title">Books on our radar</h2><a href="/books.html">All books <span aria-hidden="true">→</span></a></div><div class="radar-rail" aria-label="Editorial book picks" tabindex="0">'+''.join(picks)+'</div><p class="cover-credit">Editorial picks · Covers via <a href="https://openlibrary.org/">Open Library</a>; editions may vary.</p></section>'
+    radar='<section class="wrap radar-shelf" aria-labelledby="radar-title"><div class="section-head"><h2 id="radar-title">Books on our radar</h2><a href="/books.html">All books <span aria-hidden="true">→</span></a></div><div class="radar-rail" aria-label="Editorial book picks" tabindex="0">'+''.join(picks)+'</div><p class="cover-credit">Swipe or scroll for more · Covers via <a href="https://openlibrary.org/">Open Library</a>; editions may vary.</p></section>'
     browse='<div class="wrap home-discovery-links"><span>Browse by trope:</span>'+''.join(f'<a href="/books.html?trope={quote(t)}#shelf">{e(t)}</a>' for t in TROPES[:3])+'<a href="/books.html#hangover">Find similar books →</a></div>'
     stories=''.join(f'<a href="/journal/{e(a["id"])}.html"><span class="event-type">{e(a["category"])}</span><strong>{e(a["title"])}</strong></a>' for a in articles[1:4])
     news=f'''<section class="social-news" aria-label="Book news and rumors">
@@ -83,3 +83,4 @@ def build_books(shelf,hangover):
     shelf=shelf.replace('<h2 id="shelf-title" tabindex="-1">Explore all books</h2>','<h1 id="shelf-title" tabindex="-1">Discover books</h1>')
     hangover=hangover.replace('<p class="kicker"><span class="dot"></span> RECOMMENDATIONS</p>','')
     return re.sub(r"[ \t]+(?=\n)","",shelf)+hangover+follows+'<noscript><p class="wrap">Enable JavaScript for filters, book recommendations and saving books.</p></noscript>'
+

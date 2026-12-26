@@ -48,6 +48,136 @@
     "release": "stormside"
   },
   {
+    "id": "december-29-romantasy",
+    "title": "Two more romantasy releases before the year ends",
+    "category": "Book news",
+    "status": "Publisher listings checked",
+    "date": "2026-12-25",
+    "theme": "storm",
+    "glyph": "✧",
+    "dek": "December 29 has a pair of fantasy romances for anyone not quite ready to call the 2026 reading year finished.",
+    "sections": [
+      {
+        "heading": "The last week of the year is not empty",
+        "paragraphs": [
+          "If your last book of 2026 is still undecided, you have two more options. Penguin Random House lists Falon Ballard’s What Light Breaks for December 29. It returns to the world of Idle Reputations, this time following a princess whose ability to manipulate memories makes family politics particularly dangerous. A political marriage is exactly the kind of setup we want to go into knowing as little as possible.",
+          "On the same date, Macmillan lists Harper L. Woods’s The Divine, the next installment in Coven of Bones. If the darker side of witchy romance is more your thing, this is the one for the calendar. The title belongs later in the series, so this is not a suggestion to start the books there."
+        ]
+      },
+      {
+        "heading": "If you’re new to either series",
+        "paragraphs": [
+          "The Coven is the entry point for Woods’s series. Ballard’s Idle Reputations begins with Something Wicked. The publisher pages can be a little spoilery for a sequel, so bookmark the dates and read the earlier books first.",
+          "Release-day delivery is not guaranteed, and special editions may have different schedules. We’ll keep the listings labeled rather than pretend every edition comes out together."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Penguin Random House — What Light Breaks",
+        "url": "https://www.penguinrandomhouse.com/books/773269/what-light-breaks-by-falon-ballard/9780593854709/"
+      },
+      {
+        "label": "Idle Reputations series",
+        "url": "https://www.penguinrandomhouse.com/series/0ZP/idle-reputations/"
+      },
+      {
+        "label": "Macmillan — The Divine",
+        "url": "https://us.macmillan.com/books/9781250365279/thedivine/"
+      }
+    ],
+    "related": "the-coven",
+    "release": "what-light-breaks"
+  },
+  {
+    "id": "hercules-2027-watch",
+    "title": "Battle for Hercules has a date. The classroom is not looking any safer.",
+    "category": "Rumor watch",
+    "status": "Author confirmed · speculation labeled",
+    "date": "2026-12-25",
+    "theme": "gold",
+    "glyph": "⚔",
+    "dek": "Jasmine Mas has announced June 22, 2027, for book three. Here is where to start, and what we are curious about.",
+    "sections": [
+      {
+        "heading": "The date we can actually circle",
+        "paragraphs": [
+          "Jasmine Mas’s official site lists Battle for Hercules for June 22, 2027. Harlequin’s on-sale listing agrees. It is the third Villains of Lore installment, after Blood of Hercules and Bonds of Hercules. If you’re deciding whether to commit to another series, at least the next date is something you can put in your calendar.",
+          "A warning for the uninitiated: this series is dark romantasy, not a cozy Greek-myth retelling. Check content warnings before you start."
+        ]
+      },
+      {
+        "heading": "The part we are not calling a leak",
+        "paragraphs": [
+          "The public description sets up more danger at the university, but we are deliberately staying away from specific sequel spoilers here. The question we want answered is whether any of the existing allegiances will stand up when the conflict really kicks off. That is a reader question, not advance knowledge.",
+          "Are you reading this series for the mythology, the academy chaos or the romance? Tell us below, but mark anything that would spoil the first two books."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Jasmine Mas — official release announcement",
+        "url": "https://jasminemasbooks.com/"
+      },
+      {
+        "label": "Harlequin — Battle for Hercules",
+        "url": "https://harlequin.com/products/untitled-3"
+      },
+      {
+        "label": "Harlequin — Blood of Hercules",
+        "url": "https://harlequin.com/products/blood-of-hercules"
+      }
+    ],
+    "related": "blood-hercules",
+    "release": "battle-hercules"
+  },
+  {
+    "id": "gothic-romantasy-starter",
+    "title": "A gothic romantasy starter shelf for a cold night in",
+    "category": "Book news",
+    "status": "Reading guide · editorial picks",
+    "date": "2026-12-25",
+    "theme": "storm",
+    "glyph": "☾",
+    "dek": "A few books to reach for when you want the atmosphere, not just another familiar fandom.",
+    "sections": [
+      {
+        "heading": "Start with the atmosphere",
+        "paragraphs": [
+          "If you like the idea of a magical kingdom wrapped in fog, One Dark Window is an easy place to begin. Rachel Gillig puts the magic system and its cost right in the middle of the story. The Shepherd King duology is complete, which is a genuine relief if you are already waiting on three other series. Follow it with Two Twisted Crowns, not the sequel synopsis.",
+          "If you want a different world by Gillig, The Knight and the Moth opens another gothic romantasy series. The setting is a cathedral, the heroine is a prophetess, and the premise involves a knight she cannot read through her magic."
+        ]
+      },
+      {
+        "heading": "For a darker campus instead",
+        "paragraphs": [
+          "The Coven has a secret magic university, family revenge and a dangerous headmaster. Gothikana takes you to a secluded university where the gothic atmosphere and mysteries are part of the appeal. Both lend themselves to darker reading moods, but check warnings rather than assuming every book with a moody cover is the same kind of romance.",
+          "This is a guide to premises and reading order, not a set of star ratings. We’d rather let readers tell us what they actually thought of each book on its dedicated page."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Orbit — One Dark Window",
+        "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/one-dark-window/9780316312486/"
+      },
+      {
+        "label": "Orbit — Two Twisted Crowns",
+        "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/two-twisted-crowns/9780316312714/"
+      },
+      {
+        "label": "Orbit — The Knight and the Moth",
+        "url": "https://www.hachettebookgroup.com/titles/rachel-gillig/the-knight-and-the-moth/9780316573757/"
+      },
+      {
+        "label": "Macmillan — The Coven",
+        "url": "https://us.macmillan.com/books/9781250358936/thecoven/"
+      }
+    ],
+    "related": "one-dark-window",
+    "release": null
+  },
+  {
     "id": "january-2027-reading-list",
     "title": "Five January releases worth making room for",
     "category": "Book news",
