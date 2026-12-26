@@ -1,6 +1,6 @@
 import {sameOrigin,fingerprint} from '../_shared/community-util.js';
 import {ensureReaderSchema} from '../_shared/reader-schema.js';
-import {applyChanges} from '../_shared/reader-state.js';
+import {applyChanges,restoreReaderBackup} from '../_shared/reader-state.js';
 const encoder=new TextEncoder(),COOKIE='__Host-atlp-reader',LIFE=30*86400;
 const now=()=>Math.floor(Date.now()/1000);
 const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
@@ -20,12 +20,13 @@ async function hash(env,purpose,value){
 function equal(a,b){let diff=a.length^b.length;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^(b.charCodeAt(i)||0);return diff===0;}
 async function getBody(req){
  if(!req.headers.get('Content-Type')?.toLowerCase().startsWith('application/json'))throw Error('JSON required.');
- if(Number(req.headers.get('Content-Length'))>65000)throw Error('Request too large.');
+ const bodyLimit=tokenOf(req)?800000:65000;
+ if(Number(req.headers.get('Content-Length'))>bodyLimit)throw Error('Request too large.');
  const reader=req.body?.getReader();if(!reader)throw Error('Missing request.');
  const dec=new TextDecoder();let length=0,raw='';
- try{while(true){const {value,done}=await reader.read();if(done)break;length+=value.byteLength;if(length>65000){await reader.cancel();throw Error('Request too large.');}raw+=dec.decode(value,{stream:true});}raw+=dec.decode();}
+ try{while(true){const {value,done}=await reader.read();if(done)break;length+=value.byteLength;if(length>bodyLimit){await reader.cancel();throw Error('Request too large.');}raw+=dec.decode(value,{stream:true});}raw+=dec.decode();}
  finally{reader.releaseLock();}
- const body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');return body;
+ const body=JSON.parse(raw);if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.action!=='restore'&&length>65000)throw Error('Request too large.');return body;
 }
 async function limit(env,req,kind,cap){
  const bucket=Math.floor(now()/3600),key=await fingerprint(env,req,'reader:'+kind+':'+bucket);
@@ -56,7 +57,7 @@ export async function onRequest({request,env}){
   if(!sameOrigin(request))return error('Invalid origin.',403);
   let body;try{body=await getBody(request);}catch(e){return error(e.message);}
   const action=body.action,user=normalize(body.username);
-  if(!['signup','login','recover','logout','sync','delete'].includes(action))return error('Unknown action.');
+  if(!['signup','login','recover','logout','sync','delete','restore'].includes(action))return error('Unknown action.');
   await ensureReaderSchema(env.DB);
   if(action==='signup'||action==='login'||action==='recover'){
    if(!userValid(user))return error('Use 3–24 letters, numbers or underscores for your username.');
@@ -104,10 +105,11 @@ export async function onRequest({request,env}){
    if(!removed)return error('Account changed. Please sign in again.',409);
    return respond({enabled:true,account:null},200,setCookie('',0));
   }
+  if(action==='restore'&&!await limit(env,request,'restore:'+a.id,8))return error('Too many restore attempts. Try again in an hour.',429);
   if(!await limit(env,request,'sync:'+a.id,400))return error('Too many saves this hour. Try again later.',429);
   // Apply independently keyed item changes, with optimistic compare-and-swap to prevent lost updates.
   for(let attempt=0;attempt<4;attempt++){
-   let data;try{data=applyChanges(JSON.parse(a.data),body.changes,body.mergeOnly===true);}catch(e){return error(e.message);}
+   let data;try{data=action==='restore'?restoreReaderBackup(JSON.parse(a.data),body.backup):applyChanges(JSON.parse(a.data),body.changes,body.mergeOnly===true);}catch(e){return error(e.message);}
    const updated=await env.DB.prepare('UPDATE reader_accounts SET data=?,revision=revision+1 WHERE id=? AND revision=? AND auth_version=? RETURNING id,username,data,revision').bind(JSON.stringify(data),a.id,a.revision,a.auth_version).first();
    if(updated)return respond(state(updated));
    a=await auth(env,request);if(!a)return error('Sign in again to continue.',401);

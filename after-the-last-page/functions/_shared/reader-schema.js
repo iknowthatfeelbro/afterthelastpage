@@ -6,9 +6,11 @@ export const readerSchema=[
  'CREATE INDEX IF NOT EXISTS reader_session_account ON reader_sessions(account_id)',
  'CREATE INDEX IF NOT EXISTS reader_session_expiry ON reader_sessions(expires)',
  'CREATE TABLE IF NOT EXISTS reader_limits (key TEXT PRIMARY KEY, expires INTEGER NOT NULL, used INTEGER NOT NULL)',
- 'CREATE INDEX IF NOT EXISTS reader_limit_expiry ON reader_limits(expires)'
+ 'CREATE INDEX IF NOT EXISTS reader_limit_expiry ON reader_limits(expires)',
+ // Future authenticated identities attach to the same account ID, never replace its reading data.
+ 'CREATE TABLE IF NOT EXISTS reader_identities (provider TEXT NOT NULL, subject TEXT NOT NULL, account_id TEXT NOT NULL REFERENCES reader_accounts(id) ON DELETE CASCADE, linked INTEGER NOT NULL, PRIMARY KEY(provider,subject), UNIQUE(account_id,provider))'
 ];
 export async function ensureReaderSchema(db){
- try{await db.prepare('SELECT id FROM reader_accounts LIMIT 1').first();}
+ try{await db.prepare('SELECT a.id FROM reader_accounts a LEFT JOIN reader_identities i ON i.account_id=a.id LIMIT 1').first();}
  catch{await db.batch(readerSchema.map(sql=>db.prepare(sql)));}
 }

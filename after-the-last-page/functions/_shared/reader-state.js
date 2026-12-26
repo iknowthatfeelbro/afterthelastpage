@@ -53,3 +53,38 @@ export function applyChanges(state,changes,mergeOnly=false){
  if(JSON.stringify(data).length>220000)throw Error('Your reading data has reached the storage limit.');
  return data;
 }
+
+
+// Backups contain reading preferences alone, never credentials or identity claims.
+export function restoreReaderBackup(state,backup){
+ let incoming=backup;
+ if(Array.isArray(backup))incoming={[room]:backup}; // older bookshelf-only download
+ else if(plain(backup)&&Object.hasOwn(backup,'format')){
+  if(backup.format!=='atlp-reader-backup'||backup.version!==1)throw Error('Unsupported backup format.');
+  incoming=backup.data;
+ }
+ if(!plain(incoming))throw Error('Invalid reader backup.');
+ const entries=Object.entries(incoming);
+ if(entries.length>300)throw Error('Too many backup sections.');
+ let safe={};
+ for(const [key,value] of entries){
+  if(!allowed(key))throw Error('Unsupported backup section.');
+  if(listKeys.includes(key)){
+   const cap=key===challenge?9:key===match?250:500;
+   if(!Array.isArray(value)||value.length>cap)throw Error('Invalid backup list or too many entries.');
+   for(let i=0;i<value.length;i+=100)safe=applyChanges(safe,[{key,put:value.slice(i,i+100),remove:[]}]);
+  }else{
+   if(typeof value!=='string')throw Error('Invalid backup preference.');
+   safe=applyChanges(safe,[{key,value}]);
+  }
+ }
+ // Validate the ENTIRE backup first. The returned snapshot is applied by one
+ // optimistic compare-and-swap; duplicates in the live account always win.
+ let next=state;
+ for(const [key,value] of Object.entries(safe)){
+  if(listKeys.includes(key)){
+   for(let i=0;i<value.length;i+=100)next=applyChanges(next,[{key,put:value.slice(i,i+100),remove:[]}],true);
+  }else next=applyChanges(next,[{key,value}],true);
+ }
+ return next;
+}

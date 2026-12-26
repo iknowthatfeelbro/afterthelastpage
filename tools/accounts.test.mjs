@@ -66,3 +66,46 @@ test('generated account and public pages load adapter first and never include an
  }
  assert.match(read('room.html'),/id="room-account"/);assert.match(read('moderate.html'),/value="accounts"/);assert.match(read('moderate.html'),/id="mod-refresh"/);assert.match(read('sw.js'),/room\|account\|entry/);
 });
+
+test('legacy account IDs, sessions and shelves survive additive identity migration and portable restore',async()=>{
+ const {sqlite,DB}=database(),env={DB,COMMUNITY_SALT:'a separate secret long enough for migration tests'};
+ const send=async(body,cookie='')=>{
+  const headers={Cookie:cookie,Origin:origin,'CF-Connecting-IP':'192.0.2.42'};
+  if(body)headers['Content-Type']='application/json';
+  const r=await onRequest({request:new Request(origin+'/api/account',{method:body?'POST':'GET',headers,...(body?{body:JSON.stringify(body)}:{})}),env});
+  return {status:r.status,body:await r.json(),cookie:(r.headers.get('Set-Cookie')||'').split(';')[0]};
+ };
+ const signup=await send({action:'signup',username:'portable_reader'});
+ assert.equal(signup.status,201);
+ const owner=signup.body.account.id,cookie=signup.cookie;
+ const completed={...book('wing','Fourth Wing'),status:'Read',finishedAt:'2026-12-12',loved:true};
+ await send({action:'sync',owner,changes:[{key:room,put:[completed],remove:[]},{key:'atlp-reader-nickname',value:'Original'}]},cookie);
+ const prior=sqlite.prepare('SELECT * FROM reader_accounts WHERE id=?').get(owner);
+ // Simulate the actual pre-migration database: existing account and session, no identity table.
+ sqlite.exec('DROP TABLE reader_identities');
+ const migrated=await send(undefined,cookie);assert.equal(migrated.status,200);assert.equal(migrated.body.account.id,owner);
+ assert.deepEqual(sqlite.prepare('SELECT * FROM reader_accounts WHERE id=?').get(owner),prior);
+ assert.equal(sqlite.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='reader_identities'").get().name,'reader_identities');
+ const another=await send({action:'signup',username:'another_reader'});
+ sqlite.prepare('INSERT INTO reader_identities(provider,subject,account_id,linked) VALUES(?,?,?,?)').run('future-provider','verified-user-1',owner,1);
+ sqlite.prepare('INSERT INTO reader_identities(provider,subject,account_id,linked) VALUES(?,?,?,?)').run('next-provider','verified-user-2',owner,1);
+ assert.throws(()=>sqlite.prepare('INSERT INTO reader_identities(provider,subject,account_id,linked) VALUES(?,?,?,?)').run('future-provider','verified-user-1',another.body.account.id,1));
+ assert.throws(()=>sqlite.prepare('INSERT INTO reader_identities(provider,subject,account_id,linked) VALUES(?,?,?,?)').run('future-provider','different-user',owner,1));
+ const backup={format:'atlp-reader-backup',version:1,exportedAt:'2026-12-25T00:00:00Z',data:{[room]:[book('wing','Old copy'),book('court','A Court of Thorns and Roses')],'atlp-reader-nickname':'Older nickname','atlp-month-goal:2027-01':'5','atlp-follows':[{id:'author:rebecca-yarros',type:'author',name:'Rebecca Yarros',href:'javascript:bad'}],'atlp-challenge-v1':[2],'atlp-match-v1':[{id:'wing',choice:'save'}]}};
+ const result=await send({action:'restore',owner,backup},cookie);assert.equal(result.status,200);assert.equal(result.body.account.id,owner);
+ assert.equal(result.body.data[room].length,2);assert.equal(result.body.data[room].find(x=>x.sourceId==='wing').status,'Read');
+ assert.equal(result.body.data['atlp-reader-nickname'],'Original');assert.equal(result.body.data['atlp-month-goal:2027-01'],'5');assert.match(result.body.data['atlp-follows'][0].href,/^\/author.html/);
+ const beforeBad=sqlite.prepare('SELECT * FROM reader_accounts WHERE id=?').get(owner);
+ assert.equal((await send({action:'restore',owner,backup:{data:backup.data,format:'atlp-reader-backup',version:999}},cookie)).status,400);
+ assert.equal((await send({action:'restore',owner,backup:{[room]:[book('ice','Icebreaker')],evil:'not reader data'}},cookie)).status,400);
+ assert.deepEqual(sqlite.prepare('SELECT * FROM reader_accounts WHERE id=?').get(owner),beforeBad);
+ assert.equal((await send({action:'restore',owner,backup},another.cookie)).status,409);
+ const array=await send({action:'restore',owner,backup:[book('ice','Icebreaker')]},cookie);assert.equal(array.status,200);assert.equal(array.body.data[room].length,3);
+ const rawLegacy=await send({action:'restore',owner,backup:{'atlp-month-goal:2027-02':'7'}},cookie);assert.equal(rawLegacy.status,200);assert.equal(rawLegacy.body.data['atlp-month-goal:2027-02'],'7');
+ const keysStillWork=await send({action:'login',username:'portable_reader',key:signup.body.accessKey});assert.equal(keysStillWork.status,200);assert.equal(keysStillWork.body.account.id,owner);
+ assert.equal(keysStillWork.body.data[room].length,3);
+ assert.equal((await send({action:'delete',owner,key:signup.body.accessKey},cookie)).status,200);
+ assert.equal(sqlite.prepare('SELECT count(*) n FROM reader_identities WHERE account_id=?').get(owner).n,0);
+ assert.equal((await send(undefined,another.cookie)).body.account.id,another.body.account.id);
+ sqlite.close();
+});
