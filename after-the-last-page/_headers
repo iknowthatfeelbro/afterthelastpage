@@ -1,7 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; frame-src https://www.googletagmanager.com https://www.youtube-nocookie.com https://www.tiktok.com; media-src 'self'; img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org https://harlequin.com https://images.penguinrandomhouse.com https://images.randomhouse.com https://res.cloudinary.com https://d28hgpri8am2if.cloudfront.net https://img.raincoastgroup.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; frame-src https://www.googletagmanager.com https://www.youtube-nocookie.com https://www.tiktok.com; media-src 'self'; img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org https://harlequin.com https://images.penguinrandomhouse.com https://images.randomhouse.com https://res.cloudinary.com https://d28hgpri8am2if.cloudfront.net https://img.raincoastgroup.com https://mpd-biblio-covers.imgix.net; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'
 
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
@@ -12,3 +12,4 @@
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
+

@@ -467,5 +467,51 @@
         ]
       }
     ]
+  },
+  "Danielle L. Jensen": {
+    "source": "https://www.penguinrandomhouse.com/books/773273/the-bridge-kingdom-deluxe-edition-by-danielle-l-jensen/",
+    "bio": "Fantasy romance with political intrigue and mythology-inspired worlds.",
+    "groups": [
+      {
+        "name": "The Bridge Kingdom — start here",
+        "titles": [
+          "The Bridge Kingdom"
+        ]
+      },
+      {
+        "name": "Saga of the Unfated — start here",
+        "titles": [
+          "A Fate Inked in Blood",
+          "A Curse Carved in Bone"
+        ]
+      }
+    ]
+  },
+  "Jasmine Mas": {
+    "source": "https://jasminemasbooks.com/",
+    "bio": "Dark romantasy, mythology retellings and academy settings.",
+    "groups": [
+      {
+        "name": "Villains of Lore",
+        "titles": [
+          "Blood of Hercules",
+          "Bonds of Hercules",
+          "Battle for Hercules"
+        ]
+      }
+    ]
+  },
+  "Harper L. Woods": {
+    "source": "https://www.harperlwoods.com/contact",
+    "bio": "Adult fantasy romance with darker themes.",
+    "groups": [
+      {
+        "name": "Coven of Bones — first duet",
+        "titles": [
+          "The Coven",
+          "The Cursed"
+        ]
+      }
+    ]
   }
 }

@@ -9,6 +9,7 @@
  // Covers use independently hosted publisher/distributor thumbnails and Open Library fallbacks.
  // An absent cover never becomes a broken image or a fabricated jacket.
  const editions=Object.freeze({
+  'one-dark-window':'9780316312486','two-twisted-crowns':'9780316312714','bridge-kingdom':'9780593975206','fate-inked-blood':'9780593599853','ashes-star-cursed':'9781250343161','blood-hercules':'9781335474728','bonds-hercules':'9781335629456','the-coven':'9781250344267','mate':'9780593955017','seven-year-slip':'9780593638842','release-songbird-sorrows':'9798217153831','release-dawn-wolf-knight':'9798217093366','release-hedgewitch':'9798217190577','release-firstdawn':'9780593955789','release-saint-silence':'9780593982600','release-hunger-blood':'9798217375592','release-what-light-breaks':'9780593854693','release-the-divine':'9781250365262','release-six-bullets-crown':'9781649378736','release-ashes-fallen':'9798217299997','release-battle-hercules':'9781488241505','release-unknowable':'9780486858241','release-forgotten-melody':'9798260200568',
   wing:'9781649377371',court:'9781635575569',serpent:'9781250343178',
   hypothesis:'9780593336823',ice:'9781668026038',lights:'9781638932239',
   daggermouth:'9798347122363',quicksilver:'9781538774212',heated:'9781335534637',
@@ -24,6 +25,25 @@
  });
  const coverHref=isbn=>'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false';
  const publisherCovers=Object.freeze({
+  "one-dark-window":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978031631/9780316312486_cfl.jpg",page:"https://www.raincoastgroup.com/item/9780316312486",credit:"Raincoast / publisher"},
+  "two-twisted-crowns":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978031631/9780316312714_cfl.jpg",page:"https://www.raincoastgroup.com/item/9780316312714",credit:"Raincoast / publisher"},
+  "bridge-kingdom":{url:"https://images.penguinrandomhouse.com/cover/9780593975206",page:"https://www.penguinrandomhouse.com/books/773273/the-bridge-kingdom-deluxe-edition-by-danielle-l-jensen/",credit:"Penguin Random House"},
+  "fate-inked-blood":{url:"https://images.penguinrandomhouse.com/cover/9780593599853",page:"https://www.penguinrandomhouse.com/books/722235/a-fate-inked-in-blood-by-danielle-l-jensen/paperback/",credit:"Penguin Random House"},
+  "ashes-star-cursed":{url:"https://mpd-biblio-covers.imgix.net/9781250343161.jpg",page:"https://us.macmillan.com/books/9781250343161/theashesthestarcursedking/",credit:"Macmillan"},
+  "the-coven":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978125034/9781250344267_cfl.jpg",page:"https://www.raincoastgroup.com/item/9781250344267",credit:"Raincoast / publisher"},
+  "mate":{url:"https://images.penguinrandomhouse.com/cover/9780593955017",page:"https://www.penguinrandomhouse.com/books/775877/mate-by-ali-hazelwood/",credit:"Penguin Random House"},
+  "seven-year-slip":{url:"https://images.penguinrandomhouse.com/cover/9780593638842",page:"https://www.penguinrandomhouse.com/books/673063/the-seven-year-slip-by-ashley-poston/9780593638842/",credit:"Penguin Random House"},
+  "release-songbird-sorrows":{url:"https://images.penguinrandomhouse.com/cover/9798217153831",page:"https://www.penguinrandomhouse.com/books/801339/songbird-of-the-sorrows-by-braidee-otto/",credit:"Penguin Random House"},
+  "release-dawn-wolf-knight":{url:"https://images.penguinrandomhouse.com/cover/9798217093366",page:"https://www.penguinrandomhouse.com/books/801250/a-dawn-with-the-wolf-knight-by-elise-kova/9798217093366/",credit:"Penguin Random House"},
+  "release-hedgewitch":{url:"https://images.penguinrandomhouse.com/cover/9798217190577",page:"https://www.penguinrandomhouse.com/books/813911/hedgewitch-by-brigitte-knightley/",credit:"Penguin Random House"},
+  "release-firstdawn":{url:"https://images.penguinrandomhouse.com/cover/9780593955789",page:"https://www.penguinrandomhouse.com/books/788254/firstdawn-by-lana-harper/",credit:"Penguin Random House"},
+  "release-saint-silence":{url:"https://images.penguinrandomhouse.com/cover/9780593982600",page:"https://www.penguinrandomhouse.com/books/778532/the-saint-of-silence-by-heba-al-wasity/",credit:"Penguin Random House"},
+  "release-hunger-blood":{url:"https://images.penguinrandomhouse.com/cover/9798217375592",page:"https://www.penguinrandomhouse.com/books/833849/hunger-in-his-blood-by-zoey-draven/",credit:"Penguin Random House"},
+  "release-what-light-breaks":{url:"https://images.penguinrandomhouse.com/cover/9780593854693",page:"https://www.penguinrandomhouse.com/books/773269/what-light-breaks-by-falon-ballard/9780593854709/",credit:"Penguin Random House"},
+  "release-the-divine":{url:"https://mpd-biblio-covers.imgix.net/9781250365262.jpg",page:"https://us.macmillan.com/books/9781250365279/thedivine/",credit:"Macmillan"},
+  "release-six-bullets-crown":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978164937/9781649378736_cfl.jpg",page:"https://entangledpublishing.com/books/six-bullets-and-a-crown",credit:"Raincoast / Entangled"},
+  "release-ashes-fallen":{url:"https://images.penguinrandomhouse.com/cover/9798217299997",page:"https://www.penguinrandomhouse.com/books/817784/ashes-of-the-fallen-by-olivia-rose-darling/9798217299997/",credit:"Penguin Random House"},
+  "release-forgotten-melody":{url:"https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9798260200568.jpg",page:"https://www.bloomsbury.com/us/court-of-forgotten-melody-9798260200568/",credit:"Bloomsbury"},
   wing:{url:'https://img.raincoastgroup.com/Covers/ecatalogue/978164937/9781649377371_cfl.jpg',page:'https://www.raincoastgroup.com/item/9781649377371',credit:'Raincoast / Entangled'},
   hypothesis:{url:'https://images.penguinrandomhouse.com/cover/9780593336823',page:'https://www.penguinrandomhouse.com/books/840944/the-love-hypothesis-by-ali-hazelwood/',credit:'Penguin Random House'},
   court:{url:'https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781635575569.jpg',page:'https://www.bloomsbury.com/us/court-of-thorns-and-roses-9781635575569/',credit:'Bloomsbury'},
@@ -112,3 +132,4 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+

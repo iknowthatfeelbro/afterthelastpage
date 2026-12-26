@@ -14,6 +14,7 @@
    ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'})),
    {type:'Feature',title:'Daily BookTok',summary:'Daily poll, book of the day and weekly character matchups',href:'/daily.html'},
    {type:'Feature',title:'Book Match',summary:'Swipe right to discover and save your next read',href:'/match.html'},
+   {type:'Feature',title:'Blind Date with a Book',summary:'Choose a mystery book by its genre and clues, reveal the cover and save to your shelf',href:'/blind-date.html'},
    {type:'Feature',title:"What's new",summary:'Changelog, app installation and feature suggestions',href:'/whats-new.html'}
   ];
   for(const x of ATLP.entries){items.push({type:x.kind==='book'?'Book':x.kind==='article'?'Article':'Release',title:x.title,author:x.author,summary:x.summary,tags:[x.genre,x.category,x.series,...(x.tags||[])].filter(Boolean).join(' '),href:ATLP.entryHref(x.id)});}
@@ -55,3 +56,4 @@
  function boot(){if($('global-query')){const q=$('global-query');q.value=new URLSearchParams(location.search).get('q')||'';const type=$('search-type');const selected=new URLSearchParams(location.search).get('type');if([...type.options].some(o=>o.value===selected))type.value=selected;$('global-search-form').addEventListener('submit',e=>{e.preventDefault();renderSearch();});q.addEventListener('input',renderSearch);type.addEventListener('change',renderSearch);renderSearch();}authors();editorial();releasesView();}
  document.addEventListener('atlp-catalog',boot);
 })();
+

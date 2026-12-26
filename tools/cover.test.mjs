@@ -37,9 +37,10 @@ test('all sources unavailable keeps the book title card visible',()=>{
  const a=simulate();a.requests[0].fire('error');a.requests[1].fire('error');
  assert.equal(a.target.children.length,0);assert.equal(a.classes.has('has-cover'),false);assert.equal(a.placeholder.hidden,false);
 });
-test('all six homepage picks have independent publisher sources allowed by CSP',()=>{
- const ids=[...site.matchAll(/data-cover-book="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,6);
- for(const id of ids)assert.match(script,new RegExp('\\b'+id+':\\{url:'));
+test('all homepage picks have independent publisher sources allowed by CSP',()=>{
+ const ids=[...site.matchAll(/data-cover-book="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,10);
+ for(const id of ids)assert.match(script,new RegExp(`['"]?${id}['"]?:\\{url:`));
  for(const domain of ['img.raincoastgroup.com','images.penguinrandomhouse.com','res.cloudinary.com','d28hgpri8am2if.cloudfront.net','harlequin.com','covers.openlibrary.org'])assert.ok(header.includes('https://'+domain));
- assert.match(site,/brand\.js\?v=mobile-1/);
+ assert.match(site,/brand\.js\?v=dec25-1/);
 });
+
