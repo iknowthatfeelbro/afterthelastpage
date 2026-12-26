@@ -353,5 +353,77 @@
     "description": "A princess, a rogue mage and a grumpy dragon get caught up in a rebellion in this cozy fantasy romance.",
     "url": "https://us.macmillan.com/books/9781250485373/unleashed/",
     "status": "Publisher listed"
+  },
+  {
+    "id": "songbird-sorrows",
+    "title": "Songbird of the Sorrows",
+    "author": "Braidee Otto",
+    "genre": "Romantasy",
+    "date": "2027-02-02",
+    "precision": "day",
+    "kind": "Paperback edition",
+    "description": "An exiled princess infiltrates a rival kingdom as a spy.",
+    "url": "https://www.penguinrandomhouse.com/books/801339/songbird-of-the-sorrows-by-braidee-otto/",
+    "status": "Publisher listed"
+  },
+  {
+    "id": "dawn-wolf-knight",
+    "title": "A Dawn with the Wolf Knight",
+    "author": "Elise Kova",
+    "genre": "Romantasy",
+    "date": "2027-02-23",
+    "precision": "day",
+    "kind": "Paperback edition",
+    "description": "A witch and a wolf knight navigate ancient magic and forbidden romance.",
+    "url": "https://www.penguinrandomhouse.com/books/801250/a-dawn-with-the-wolf-knight-by-elise-kova/",
+    "status": "Publisher listed"
+  },
+  {
+    "id": "hedgewitch",
+    "title": "Hedgewitch",
+    "author": "Brigitte Knightley",
+    "genre": "Romantasy",
+    "date": "2027-08-10",
+    "precision": "day",
+    "kind": "Novel",
+    "description": "A witch goes undercover as a governess in a witch-hunter's household.",
+    "url": "https://www.penguinrandomhouse.com/books/813911/hedgewitch-by-brigitte-knightley/",
+    "status": "Publisher listed"
+  },
+  {
+    "id": "firstdawn",
+    "title": "Firstdawn",
+    "author": "Lana Harper",
+    "genre": "Romantasy",
+    "date": "2027-01-19",
+    "precision": "day",
+    "kind": "Novel",
+    "description": "A Chicago private investigator enters a demonic realm with two unlikely allies.",
+    "url": "https://www.penguinrandomhouse.com/books/788254/firstdawn-by-lana-harper/",
+    "status": "Publisher listed"
+  },
+  {
+    "id": "saint-silence",
+    "title": "The Saint of Silence",
+    "author": "Heba Al-Wasity",
+    "genre": "Romantasy",
+    "date": "2027-04-06",
+    "precision": "day",
+    "kind": "Series sequel",
+    "description": "Leena searches for a way to free Bram in the second Weavingshaw novel.",
+    "url": "https://www.penguinrandomhouse.com/the-read-down/science-fiction-fantasy-coming-soon/",
+    "status": "Publisher listed"
+  },
+  {
+    "id": "hunger-blood",
+    "title": "Hunger in His Blood",
+    "author": "Zoey Draven",
+    "genre": "Romantasy",
+    "date": "2027-06-08",
+    "precision": "day",
+    "kind": "Paperback edition",
+    "description": "A human worker discovers a fated bond with a winged alien lord.",
+    "url": "https://www.penguinrandomhouse.com/books/833849/hunger-in-his-blood-by-zoey-draven/",
+    "status": "Publisher listed"
   }
 ]
