@@ -66,3 +66,82 @@ test('generated account and public pages load adapter first and never include an
  }
  assert.match(read('room.html'),/id="room-account"/);assert.match(read('moderate.html'),/value="accounts"/);assert.match(read('moderate.html'),/id="mod-refresh"/);assert.match(read('sw.js'),/room\|account\|entry/);
 });
+
+
+test('managed authentication is feature gated; verified identities link without replacing existing shelves',async()=>{
+ const {sqlite,DB}=database(),env={DB,COMMUNITY_SALT:'a separate secret long enough for reader tests',FIREBASE_API_KEY:'fake-local-test-not-a-real-key'};
+ const users=new Map(),tokens=new Map(),calls=[];let failRemoval=false;
+ const originalFetch=globalThis.fetch;
+ globalThis.fetch=async(url,opts)=>{
+  assert.match(url,/^https:\/\/identitytoolkit\.googleapis\.com\/v1\/accounts:/);
+  const op=new URL(url).pathname.split(':')[1],body=JSON.parse(opts.body);calls.push(op);
+  const payload=(data,status=200)=>new Response(JSON.stringify(data),{status});
+  const invalid=message=>payload({error:{message}},400);
+  const token=profile=>{const idToken='token-'+profile.localId;tokens.set(idToken,profile);return {idToken,localId:profile.localId};};
+  let profile=tokens.get(body.idToken);
+  if(op==='signUp'){
+   if(users.has(body.email))return invalid('EMAIL_EXISTS');
+   const p={email:body.email,password:body.password,localId:'provider-'+users.size+'-'+crypto.randomUUID(),emailVerified:false};users.set(body.email,p);return payload(token(p));
+  }
+  if(op==='signInWithPassword'){
+   profile=users.get(body.email);return profile&&profile.password===body.password?payload(token(profile)):invalid('INVALID_LOGIN_CREDENTIALS');
+  }
+  if(op==='update'){profile.displayName=body.displayName;return payload(token(profile));}
+  if(op==='lookup')return payload({users:profile?[{localId:profile.localId,emailVerified:profile.emailVerified,displayName:profile.displayName}]:[]});
+  if(op==='sendOobCode')return body.requestType==='PASSWORD_RESET'&&!users.has(body.email)?invalid('EMAIL_NOT_FOUND'):payload({});
+  if(op==='delete'){if(failRemoval)return payload({error:{message:'UNAVAILABLE'}},503);users.delete(profile.email);tokens.delete(body.idToken);return payload({});}
+  throw Error('Unexpected test provider operation '+op);
+ };
+ const send=async(body,cookie='',from=origin)=>{
+  const headers={Cookie:cookie,Origin:from,'CF-Connecting-IP':'192.0.2.7'};if(body)headers['Content-Type']='application/json';
+  const r=await onRequest({request:new Request(origin+'/api/account',{method:body?'POST':'GET',headers,...(body?{body:JSON.stringify(body)}:{})}),env});
+  return {status:r.status,body:await r.json(),cookie:(r.headers.get('Set-Cookie')||'').split(';')[0]};
+ };
+ const password='a long test password only',email='test@example.invalid',other='other@example.invalid';
+ const credential={email,password};
+ try{
+  assert.equal((await send()).body.managedAuth,false);
+  assert.equal((await send({action:'managed-signup',username:'test',accepted:true,...credential})).status,503);
+  assert.equal(calls.length,0);
+  const legacy=await send({action:'signup',username:'testreader'});
+  const owner=legacy.body.account.id,legacyCookie=legacy.cookie;
+  await send({action:'sync',owner,changes:[{key:room,put:[book('wing','Fourth Wing')],remove:[]}]},legacyCookie);
+  // Enable service with existing schema and data in place.
+  env.READER_MANAGED_AUTH='enabled';
+  assert.equal((await send()).body.managedAuth,true);
+  assert.equal((await send({action:'signup',username:'another'})).status,409);
+  assert.equal((await send({action:'managed-signup',username:'testreader',accepted:true,...credential},legacyCookie,'https://evil.test')).status,403);
+  assert.equal((await send({action:'managed-signup',username:'testreader',accepted:false,...credential},legacyCookie)).status,400);
+  const sign=await send({action:'managed-signup',username:'testreader',accepted:true,...credential},legacyCookie);
+  assert.equal(sign.status,200);assert.equal(sign.body.account.id,owner);assert.match(sign.body.message,/verify|verification/i);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM reader_accounts').get().n,1);
+  assert.equal((await send({action:'managed-login',...credential})).status,403);
+  users.get(email).emailVerified=true;
+  assert.equal((await send({action:'managed-link',owner,key:'0'.repeat(48),...credential},legacyCookie)).status,401);
+  const linked=await send({action:'managed-link',owner,key:legacy.body.accessKey,...credential},legacyCookie);
+  assert.equal(linked.status,200);assert.equal(linked.body.account.id,owner);assert.equal(linked.body.account.managed,true);
+  const login=await send({action:'managed-login',...credential});assert.equal(login.status,200);assert.equal(login.body.account.id,owner);assert.equal(login.body.data[room][0].title,'Fourth Wing');
+  assert.equal((await send({action:'login',username:'testreader',key:legacy.body.accessKey})).status,200);
+  assert.equal((await send({action:'managed-reset',email:other})).status,200);
+  assert.equal((await send({action:'managed-reset',email})).body.message,'If this email has an account, a password reset link will be sent.');
+  const secondCredential={email:other,password};
+  await send({action:'managed-signup',username:'testreader',accepted:true,...secondCredential});
+  users.get(other).emailVerified=true;
+  const second=await send({action:'managed-login',...secondCredential});
+  assert.equal(second.status,200);assert.notEqual(second.body.account.id,owner);assert.notEqual(second.body.account.username,'testreader');assert.equal(second.body.account.hasLegacyKey,false);
+  assert.deepEqual(second.body.data,{});
+  assert.equal((await send({action:'managed-delete',owner:second.body.account.id,confirmed:true,...credential},second.cookie)).status,401);
+  assert.equal((await send({action:'delete',owner,key:legacy.body.accessKey},legacyCookie)).status,400);
+  const dbRows=JSON.stringify(sqlite.prepare('SELECT * FROM reader_accounts').all())+JSON.stringify(sqlite.prepare('SELECT * FROM reader_identities').all());
+  assert.doesNotMatch(dbRows,/test@example|other@example|long test password|token-provider-/);
+  failRemoval=true;
+  const removed=await send({action:'managed-delete',owner:second.body.account.id,confirmed:true,...secondCredential},second.cookie);
+  assert.equal(removed.status,200);assert.match(removed.body.message,/incomplete/);
+  assert.equal((await send(undefined,second.cookie)).body.account,null);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM reader_accounts').get().n,1);
+  failRemoval=false;
+  const retry=await send({action:'managed-login',...secondCredential});assert.equal(retry.status,200);assert.equal(retry.body.account,null);assert.equal(users.has(other),false);
+  assert.equal(sqlite.prepare('SELECT count(*) AS n FROM reader_identity_deletions').get().n,1);
+  const oldData=await send(undefined,login.cookie);assert.equal(oldData.body.account.id,owner);assert.equal(oldData.body.data[room].length,1);
+ }finally{globalThis.fetch=originalFetch;sqlite.close();}
+});

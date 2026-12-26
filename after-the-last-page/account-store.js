@@ -3,7 +3,7 @@
  const lists=['atlp-room-v1','atlp-follows','atlp-match-v1','atlp-challenge-v1'];
  const valid=k=>lists.includes(k)||k==='atlp-reader-nickname'||/^atlp-month-goal:\d{4}-\d{2}$/.test(k);
  const id=(k,x)=>k==='atlp-challenge-v1'?String(x):x.id;
- let mode='loading',account=null,server={},revision=-1,pending=[],running=null,problem='',retryTimer=null,refreshing=false;
+ let mode='loading',managedAuth=false,account=null,server={},revision=-1,pending=[],running=null,problem='',retryTimer=null,refreshing=false;
  const event=()=>document.dispatchEvent(new Event('atlp-account-change'));
  const status=()=>{
   const copy=mode==='loading'?'Checking account…':mode==='error'?'Account connection unavailable. Guest data stays on this device.':account?(problem?problem:pending.length?'Saving to your account…':'Saved to your account'):'Guest mode · saved on this device';
@@ -28,7 +28,8 @@
  const serialized=(key,value)=>value===undefined?null:lists.includes(key)?JSON.stringify(value):value;
  function apply(response){
   const next=response.account||null,changed=account?.id!==next?.id;
-  if(changed){pending=[];problem='';server={};revision=-1;account=next;}
+  if(changed){pending=[];problem='';server={};revision=-1;}
+  account=next;if(typeof response.managedAuth==='boolean')managedAuth=response.managedAuth;
   mode=account?'account':'guest';
   if(account&&(response.revision??-1)>=revision){server=response.data||{};revision=response.revision;}
   status();event();
@@ -40,7 +41,7 @@
  async function refresh(){
   if(refreshing||running||pending.length)return;refreshing=true;
   try{const response=await api();if(pending.length){if(account?.id===response.account?.id&&response.revision>=revision){server=response.data||{};revision=response.revision;event();}}else apply(response);}
-  catch{if(!account)mode='error';status();}
+  catch{if(!account)mode='error';status();event();}
   finally{refreshing=false;}
  }
  function schedule(){clearTimeout(retryTimer);retryTimer=setTimeout(()=>flush(),5000);}
@@ -101,7 +102,7 @@
   const response=await api(body);apply(response);return response;
  }
  window.ATLPStorage={getItem,setItem};
- window.ATLPAccount={get current(){return account;},get mode(){return mode;},get pending(){return pending.length;},get problem(){return problem;},get snapshot(){return account?data():guestData();},discardPending(){if(running)throw Error('Wait for the current save to finish.');pending=[];problem='';clearTimeout(retryTimer);status();event();refresh();},get hasGuestData(){return Object.values(guestData()).some(x=>Array.isArray(x)?x.length:!!x);},action,refresh,flush,importGuest};
+ window.ATLPAccount={get current(){return account;},get managedAuth(){return managedAuth;},get mode(){return mode;},get pending(){return pending.length;},get problem(){return problem;},get snapshot(){return account?data():guestData();},discardPending(){if(running)throw Error('Wait for the current save to finish.');pending=[];problem='';clearTimeout(retryTimer);status();event();refresh();},get hasGuestData(){return Object.values(guestData()).some(x=>Array.isArray(x)?x.length:!!x);},action,refresh,flush,importGuest};
  document.addEventListener('DOMContentLoaded',status);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(pending.length)flush();else refresh();}});
  window.addEventListener('online',()=>{if(pending.length)flush();else refresh();});
@@ -109,3 +110,4 @@
  document.addEventListener('click',e=>{if(e.target.closest('[data-account-retry]')){if(pending.length)flush();else refresh();}});
  refresh();
 })();
+
