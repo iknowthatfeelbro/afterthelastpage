@@ -31,7 +31,18 @@
  $('recover-form').onsubmit=e=>{e.preventDefault();const username=$('recover-username').value,key=$('recover-key').value;run(async()=>{const response=await account.action({action:'recover',username,key});e.target.reset();credentials(response);inform('New keys created. Old keys and sessions have been revoked. Save both new keys.');});};
  $('account-logout').onclick=()=>run(async()=>{await account.action({action:'logout'});$('hide-keys').click();inform('Signed out. Account data is no longer in this tab.');});
  $('import-guest').onclick=()=>run(async()=>{if(await account.importGuest())inform('Device reading data imported. Existing account entries were kept.');else inform('Some data is waiting to sync. Retry before leaving.');});
- $('export-account').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(account.snapshot,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='after-the-last-page-reader-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+ $('export-account').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({format:'atlp-reader-backup',version:1,exportedAt:new Date().toISOString(),data:account.snapshot})],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='after-the-last-page-reader-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);};
+ if($('restore-account-form'))$('restore-account-form').onsubmit=e=>{
+  e.preventDefault();const file=$('restore-account-file').files[0],owner=account.current?.id;
+  if(!file||!owner)return;
+  if(file.size>750000){inform('That backup is too large. Use a reading data export from this site.');return;}
+  run(async()=>{
+   let backup;try{backup=JSON.parse(await file.text());}catch{throw Error('This file is not valid JSON. Choose an After the Last Page reading backup.');}
+   if(account.current?.id!==owner)throw Error('Account changed; select your backup again.');
+   await account.action({action:'restore',owner,backup});
+   e.target.reset();inform('Backup merged. Existing books and preferences were preserved.');
+  });
+ };
  $('discard-unsynced').onclick=()=>{if(!confirm('Discard unsynced changes in this tab? Export your reading data first if you need a copy.'))return;try{account.discardPending();inform('Unsynced changes discarded.');}catch(e){inform(e.message);}};
  $('delete-account-form').onsubmit=e=>{e.preventDefault();const key=$('delete-key').value;if(!account.current)return;run(async()=>{await account.action({action:'delete',owner:account.current.id,key});e.target.reset();$('hide-keys').click();inform('Your account and private reading data were deleted. Previously approved public comments are not deleted.');});};
  document.addEventListener('atlp-account-change',render);render();
