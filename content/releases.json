@@ -510,5 +510,46 @@
     "url": "https://mghauck.com/",
     "status": "Author confirmed",
     "isbn": "9780486858241"
+  },
+  {
+    "id": "until-stars-burn-out",
+    "title": "Until the Stars Burn Out",
+    "author": "Jordan Lynde",
+    "genre": "Romantasy",
+    "date": "2026-12-29",
+    "precision": "day",
+    "kind": "Series sequel",
+    "description": "Nell and Enver search for a relic as magic becomes increasingly unstable in the follow-up to Until the World Falls Down.",
+    "url": "https://bookshop.org/p/books/until-the-stars-burn-out-jordan-lynde/933c0b6f98b72c64",
+    "secondary": "https://www.harperreach.com/products/until-the-stars-burn-out-jordan-lynde-9780008776060/",
+    "status": "US paperback listed",
+    "isbn": "9780063460126"
+  },
+  {
+    "id": "such-familiar-magic",
+    "title": "Such Familiar Magic",
+    "author": "Natasha Ngan",
+    "genre": "Romantasy",
+    "date": "2027-01-12",
+    "precision": "day",
+    "kind": "Novel",
+    "description": "After accidentally destroying her family’s potion, witch Laila Chu must turn to a childhood rival for help.",
+    "url": "https://www.penguinrandomhouse.com/books/742280/such-familiar-magic-by-natasha-ngan/",
+    "status": "Publisher listed",
+    "isbn": "9780593642092"
+  },
+  {
+    "id": "dragon-of-the-deep",
+    "title": "Dragon of the Deep",
+    "author": "Beth Revis",
+    "genre": "Romantasy",
+    "date": "2027-01-26",
+    "precision": "day",
+    "kind": "Series opener",
+    "description": "A seafaring fantasy romance with dragons and competing romantic interests, opening a new duology.",
+    "url": "https://www.sourcebooks.com/9781464241352-dragon-of-the-deep-deluxe-edition-hc.html",
+    "secondary": "https://books.apple.com/us/book/dragon-of-the-deep/id6760114206",
+    "status": "January 26 listed by bookseller",
+    "isbn": "9781464241352"
   }
 ]

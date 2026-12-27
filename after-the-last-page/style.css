@@ -231,3 +231,6 @@ progress::-moz-progress-bar{background:var(--pink);border-radius:8px}
 .home-edition .edition-teaser:hover h3{text-decoration:underline;color:var(--pink)}
 .club-teaser>.actions{grid-column:1/-1;margin-top:0}
 @media(max-width:760px){.club-teaser{gap:12px}}
+
+/* Book-specific quiz covers, with a readable title fallback when a cover is unavailable. */
+.quiz-art.quiz-book-cover{position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(150deg,var(--book-tone),#251524);padding:14px;color:#fff;isolation:isolate;text-align:center}.quiz-book-cover span{max-width:85%;font:700 1.25rem/1.2 Georgia,serif}.quiz-book-cover img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 5px 9px #0008);background:var(--book-tone)}

@@ -48,6 +48,66 @@
     "release": "stormside"
   },
   {
+    "id": "winter-romantasy-release-watch",
+    "title": "Three more dates for your winter romantasy TBR",
+    "category": "Book news",
+    "status": "Publisher and bookseller listings checked",
+    "date": "2026-12-27",
+    "theme": "storm",
+    "glyph": "❄",
+    "dek": "A December sequel, a witchy January romance and a new dragon-filled duology are joining the release calendar.",
+    "sections": [
+      {
+        "heading": "One last sequel for 2026",
+        "paragraphs": [
+          "We found another book to add to the December 29 lineup: Jordan Lynde’s Until the Stars Burn Out. The U.S. paperback is listed for that date, and the publisher describes Nell and Enver searching for a relic while magic grows unstable around them. If you haven’t started the series yet, Until the World Falls Down comes first."
+        ]
+      },
+      {
+        "heading": "A little witchcraft on January 12",
+        "paragraphs": [
+          "If your January 12 reading plans are already dominated by a certain fae court, save room for Natasha Ngan’s Such Familiar Magic, too. Penguin Random House lists it for the same day. Laila Chu has made a mess of an important family potion, and the person who might help is a childhood rival. It sounds like the sort of magical disaster we’d rather read about than deal with ourselves."
+        ]
+      },
+      {
+        "heading": "Save January 26 for dragons",
+        "paragraphs": [
+          "Beth Revis has a new fantasy romance duology starting with Dragon of the Deep. Sourcebooks lists its deluxe hardcover for January 2027, and the U.S. Apple Books listing gives January 26. Between the seafaring setting, dragons and romantic complications, this is one we’ll keep an eye on. The day is bookseller-listed rather than independently confirmed by the publisher page."
+        ]
+      },
+      {
+        "heading": "Dates, not promises",
+        "paragraphs": [
+          "These are newly added to our radar, not necessarily newly announced. As always, edition dates and preorders can change, so check the linked listings before buying. We’ve added all three to Release Radar so you can save them to your reading room."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Bookshop.org — Until the Stars Burn Out U.S. paperback",
+        "url": "https://bookshop.org/p/books/until-the-stars-burn-out-jordan-lynde/933c0b6f98b72c64"
+      },
+      {
+        "label": "HarperReach — Until the Stars Burn Out",
+        "url": "https://www.harperreach.com/products/until-the-stars-burn-out-jordan-lynde-9780008776060/"
+      },
+      {
+        "label": "Penguin Random House — Such Familiar Magic",
+        "url": "https://www.penguinrandomhouse.com/books/742280/such-familiar-magic-by-natasha-ngan/"
+      },
+      {
+        "label": "Sourcebooks — Dragon of the Deep deluxe hardcover",
+        "url": "https://www.sourcebooks.com/9781464241352-dragon-of-the-deep-deluxe-edition-hc.html"
+      },
+      {
+        "label": "Apple Books — Dragon of the Deep listed date",
+        "url": "https://books.apple.com/us/book/dragon-of-the-deep/id6760114206"
+      }
+    ],
+    "related": "court",
+    "release": "such-familiar-magic"
+  },
+  {
     "id": "december-29-romantasy",
     "title": "Two more romantasy releases before the year ends",
     "category": "Book news",
