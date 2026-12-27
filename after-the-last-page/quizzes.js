@@ -62,16 +62,50 @@ const lineup = [
     ],
   },
   ...classic,
+  {
+    label: 'A Court of Thorns and Roses', title: 'Which ACOTAR character are you?',
+    blurb: "A night in Prythian, a difficult choice, and your place among the Archerons and their allies.",
+    isbn: '9781635575569', tone: '#75433e',
+    outcomes: [["Feyre Archeron","You notice what others overlook and quietly take responsibility for the people you love. Your independence is earned, not borrowed."],["Nesta Archeron","You have a sharp sense of self and refuse to be pushed into someone else’s idea of who you should be. Trust is earned, and your loyalty runs deeper than you let on."],["Elain Archeron","You appreciate small kindnesses and the calm in a noisy world. Your gentle approach is a choice, not a weakness."],["Rhysand","You’re a strategic thinker who uses humor to keep people guessing. You care fiercely about your inner circle and value the freedom to choose your own path."]],
+    questions: [["You arrive in an unfamiliar court. What’s your instinct?","Observe the details and learn how to navigate it.","Make it clear that nobody gets to decide my future.","Find someone approachable and learn the customs.","Read the alliances and keep my own plans private."],["Your friend is having a terrible week. How do you help?","Show up and take something off their plate.","Tell them the truth, even if it’s uncomfortable.","Bring food, listen, and make the room feel safe.","Quietly arrange a solution before they have to ask."],["Choose the room you would claim in a grand estate.","An airy studio filled with paints and windows.","A private library where nobody interrupts me.","A sunny conservatory with a garden outside.","A balcony overlooking the city at night."],["When someone underestimates you, how do you respond?","Put my energy into proving it to myself.","Set a boundary they won’t forget.","Let them think what they want and stay true to myself.","Let them underestimate me until the moment it matters."],["What matters most when you make a difficult decision?","Protecting people without losing myself.","Knowing the choice is actually mine.","The quiet consequences for everyone involved.","The bigger picture and the freedom of my allies."],["Pick the compliment you’d most like to hear.","You see beauty where others don’t.","You never pretend to be someone else.","You make people feel at home.","You make impossible things feel possible."]],
+  },
+  {
+    label: 'Throne of Glass', title: 'Which Throne of Glass character are you?',
+    blurb: "Find your match among the original Throne of Glass cast. No later-series revelations.",
+    isbn: '9781639730957', tone: '#3f423b',
+    outcomes: [["Celaena Sardothien","Competitive, resourceful and unapologetically yourself. You want more than survival: you want a life that feels like yours."],["Dorian Havilliard","Curiosity and compassion sit at the heart of your choices. You question old rules rather than accepting them just because they’ve always existed."],["Chaol Westfall","Reliable and deliberate, you often show affection by doing the hard work nobody sees. You value promises and need time to build trust."],["Nehemia Ytger","You think beyond your immediate circumstances. Thoughtful, principled and observant, you carry conviction into rooms where it would be easier to stay silent."]],
+    questions: [["A competition offers an unexpected opportunity. What’s your approach?","Train hard and make sure nobody doubts I belong.","Find out whether the competition is actually fair.","Study the rules and make a disciplined plan.","Think about what winning might change beyond myself."],["An unexpected afternoon opens up. How do you spend it?","Indulge in something beautiful after all my hard work.","Read a new book and talk with someone interesting.","Practice a skill I’ve been neglecting.","Seek out a conversation that challenges my perspective."],["A friend admits they made a mistake. What comes next?","Help them get unstuck, then give them a hard time about it.","Listen without judging and look for another way forward.","Ask what happened and help them make it right.","Ask why it happened and what needs to change."],["At a formal gathering, where are you most comfortable?","Making an entrance and then slipping away on my own terms.","In an unexpected conversation with someone fascinating.","Near the edge, keeping track of what’s happening.","Speaking with someone who understands the challenges outside the room."],["What gives you confidence?","Remembering all the things I’ve already overcome.","Knowing that I can learn something new.","Preparation and keeping my word.","Standing for something bigger than my own comfort."],["Choose one thing you refuse to give up.","My independence.","My curiosity.","My integrity.","My convictions."]],
+  },
+  {
+    label: 'Quicksilver', title: 'Which Quicksilver character are you?',
+    blurb: "A test of nerve, loyalty and banter in the world of Fae & Alchemy.",
+    isbn: '9781538775790', tone: '#224958',
+    outcomes: [["Saeris Fane","Inventive, independent and protective. When resources are scarce, you find a way to create something useful out of almost nothing."],["Kingfisher","You’re guarded, determined and willing to carry a lot for the people you trust. Your dry humor occasionally gives away the softer side you hide."],["Carrion Swift","Quick on your feet and quicker with a comeback. You know how to lighten a tense room and spot opportunities other people overlook."],["Renfis Orithian","You’re the steady friend who can cut through the chaos. Practical and supportive, you keep everyone focused on what they can actually do next."]],
+    questions: [["A plan falls apart at the last minute. What do you do?","Improvise with whatever is available.","Take charge and shield my people from the fallout.","Crack a joke and find an unexpected way out.","Calm everyone down and divide the next tasks."],["Choose your ideal companion for an unfamiliar journey.","Someone independent who trusts me to hold my own.","Someone loyal who understands silence.","Someone who can make even a long walk entertaining.","Someone dependable who remembers the supplies."],["What is your usual role in the group chat?","Finding solutions no one else considered.","Reading more than I write, then showing up when needed.","Sending the message that makes everyone laugh.","Organizing the plans and making sure everyone is included."],["Someone offers a deal that sounds too good to be true. What matters first?","Whether I can make it work without losing my freedom.","What the hidden cost is for people I care about.","What they’re leaving out, and whether I can negotiate.","Whether the terms are clear and everyone understands them."],["What’s your favorite kind of victory?","Making something impossible work.","Getting my friends home safely.","Outsmarting someone who thought they had the upper hand.","Watching the whole team succeed."],["Choose your strongest instinct.","Make do and keep going.","Protect what matters.","Adapt and keep it light.","Stay steady and help others do the same."]],
+  },
 ];
-const art = i => i < 3
+const art = i => lineup[i].isbn
+  ? `<div class="quiz-art quiz-book-cover" style="--book-tone:${lineup[i].tone}" aria-hidden="true"><span>${lineup[i].label}</span><img src="https://covers.openlibrary.org/b/isbn/${lineup[i].isbn}-M.jpg?default=false" alt="" loading="lazy" width="180" height="270"></div>`
+  : i < 3
   ? `<div class="quiz-art booktok-art booktok-art-${i}" aria-hidden="true"></div>`
   : `<div class="quiz-art art-${i - 3}" aria-hidden="true"></div>`;
-grid.innerHTML = lineup.map(({label, title, blurb, questions}, i) => `<article class="card hub-card">${art(i)}<div class="card-body"><p class="kicker">${label} / ${questions.length} questions</p><h3>${title}</h3><p>${blurb}</p><button type="button" class="pill secondary" data-quiz="${i}" aria-label="Play quiz: ${title}">Play quiz ↗</button></div></article>`).join('');
+grid.innerHTML = [...lineup.keys()].sort((a,b) => Number(Boolean(lineup[b].isbn)) - Number(Boolean(lineup[a].isbn))).map(i => {const {label, title, blurb, questions} = lineup[i]; return `<article class="card hub-card">${art(i)}<div class="card-body"><p class="kicker">${label} / ${questions.length} questions</p><h3>${title}</h3><p>${blurb}</p><button type="button" class="pill secondary" data-quiz="${i}" aria-label="Play quiz: ${title}">Play quiz ↗</button></div></article>`;}).join('');
 // Existing IDs and outcome indices are part of the public link format.
-const quizIds = ['booktok-guy', 'red-flag', 'almost-kiss', 'fourth-wing', 'cruel-prince', 'heated-rivalry', 'romantasy-role', 'trope-weakness', 'next-read'];
+const quizIds = ['booktok-guy', 'red-flag', 'almost-kiss', 'fourth-wing', 'cruel-prince', 'heated-rivalry', 'romantasy-role', 'trope-weakness', 'next-read', 'acotar-character', 'throne-of-glass', 'quicksilver-character'];
 let active, step, scores, answers, selectedOutcome;
+// Keep book titles visible when an external cover is unavailable.
+for (const container of [grid, play]) container.addEventListener('error', event => {
+  if (event.target.matches?.('.quiz-book-cover img')) event.target.remove();
+}, true);
+function setQuizLink(i) {
+  const url = new URL(location.href);
+  if (i == null) { url.searchParams.delete('quiz'); if (url.hash === '#play') url.hash = ''; }
+  else url.searchParams.set('quiz', quizIds[i]);
+  history.replaceState(history.state, '', url);
+}
 function start(i) {
   resultShare.clear();
+  setQuizLink(i);
   active = i; step = 0; scores = lineup[i].outcomes.map(() => 0); answers = [];
   play.hidden = false;
   render();
@@ -120,6 +154,7 @@ play.addEventListener('click', event => {
   }
   else if (button.hasAttribute('data-close')) {
     resultShare.clear();
+    setQuizLink(null);
     play.hidden = true;
     grid.querySelector(`[data-quiz="${active}"]`).focus();
   } else if (button.hasAttribute('data-answer')) {
@@ -138,4 +173,10 @@ if (sharedResult) {
     active = i;
     showHubResult(outcome, true);
   }
+}
+
+// Open a specific quiz from a campaign or direct link; shared results take priority.
+if (active == null) {
+  const selected = quizIds.indexOf(new URLSearchParams(location.search).get('quiz'));
+  if (selected >= 0) start(selected);
 }

@@ -9,6 +9,7 @@
  // Covers use independently hosted publisher/distributor thumbnails and Open Library fallbacks.
  // An absent cover never becomes a broken image or a fabricated jacket.
  const editions=Object.freeze({
+  'release-until-stars-burn-out':'9780063460126','release-such-familiar-magic':'9780593642092','release-dragon-of-the-deep':'9781464241352',
   'one-dark-window':'9780316312486','two-twisted-crowns':'9780316312714','bridge-kingdom':'9780593975206','fate-inked-blood':'9780593599853','ashes-star-cursed':'9781250343161','blood-hercules':'9781335474728','bonds-hercules':'9781335629456','the-coven':'9781250344267','mate':'9780593955017','seven-year-slip':'9780593638842','release-songbird-sorrows':'9798217153831','release-dawn-wolf-knight':'9798217093366','release-hedgewitch':'9798217190577','release-firstdawn':'9780593955789','release-saint-silence':'9780593982600','release-hunger-blood':'9798217375592','release-what-light-breaks':'9780593854693','release-the-divine':'9781250365262','release-six-bullets-crown':'9781649378736','release-ashes-fallen':'9798217299997','release-battle-hercules':'9781488241505','release-unknowable':'9780486858241','release-forgotten-melody':'9798260200568',
   wing:'9781649377371',court:'9781635575569',serpent:'9781250343178',
   hypothesis:'9780593336823',ice:'9781668026038',lights:'9781638932239',
@@ -25,6 +26,7 @@
  });
  const coverHref=isbn=>'https://covers.openlibrary.org/b/isbn/'+isbn+'-M.jpg?default=false';
  const publisherCovers=Object.freeze({
+  "release-such-familiar-magic":{url:"https://images.penguinrandomhouse.com/cover/9780593642092",page:"https://www.penguinrandomhouse.com/books/742280/such-familiar-magic-by-natasha-ngan/",credit:"Penguin Random House"},
   "one-dark-window":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978031631/9780316312486_cfl.jpg",page:"https://www.raincoastgroup.com/item/9780316312486",credit:"Raincoast / publisher"},
   "two-twisted-crowns":{url:"https://img.raincoastgroup.com/Covers/ecatalogue/978031631/9780316312714_cfl.jpg",page:"https://www.raincoastgroup.com/item/9780316312714",credit:"Raincoast / publisher"},
   "bridge-kingdom":{url:"https://images.penguinrandomhouse.com/cover/9780593975206",page:"https://www.penguinrandomhouse.com/books/773273/the-bridge-kingdom-deluxe-edition-by-danielle-l-jensen/",credit:"Penguin Random House"},

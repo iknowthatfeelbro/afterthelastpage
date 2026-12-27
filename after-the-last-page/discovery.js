@@ -11,7 +11,7 @@
    ...base.series.map(x=>({type:'Series',title:x.name,summary:x.items.map(i=>i[0]).join(' · '),href:'/series.html#'+x.id})),
    ...(base.events||[]).map(x=>({type:'Event',title:x.title,author:x.location,summary:x.summary,tags:x.kind+' '+x.start,href:'/events.html#'+x.id})),
    ...Object.entries(base.bibliographies||{}).flatMap(([author,b])=>b.groups.filter(g=>!g.unordered).flatMap(g=>g.titles.filter(t=>!base.books.some(x=>x.title.toLowerCase()===t.toLowerCase()&&x.author===author)).map(t=>({type:'Backlist',title:t,author,summary:g.name,tags:'Previous work '+g.name,href:'/authors/'+ATLP.slug(author)+'.html#backlist'})))),
-   ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'})),
+   ...base.quizzes.map(x=>({type:'Quiz',title:x,summary:'Interactive reading club quiz',href:'/quizzes.html'+({'Which ACOTAR character are you?':'?quiz=acotar-character','Which Throne of Glass character are you?':'?quiz=throne-of-glass','Which Quicksilver character are you?':'?quiz=quicksilver-character'}[x]||'')})),
    {type:'Feature',title:'Daily BookTok',summary:'Daily poll, book of the day and weekly character matchups',href:'/daily.html'},
    {type:'Feature',title:'Book Match',summary:'Swipe right to discover and save your next read',href:'/match.html'},
    {type:'Feature',title:'Blind Date with a Book',summary:'Choose a mystery book by its genre and clues, reveal the cover and save to your shelf',href:'/blind-date.html'},
