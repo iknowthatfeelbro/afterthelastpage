@@ -30,9 +30,17 @@ const resultShare = (() => {
       field.select();
     }
   }
-  // Render an original, brand-only 9:16 card without depending on fonts or
-  // cross-origin images. Result text comes from the quiz's own data.
-  function buildCard({label, name, description}) {
+  // Load only the original same-origin art; a missing image falls back to the brand ornament.
+  async function loadPortrait(path) {
+    if (typeof path !== 'string' || !/^\/assets\/quiz-characters\/[a-z-]+\.webp$/.test(path)) return null;
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = path;
+    });
+  }
+  function buildCard({label, name, description}, portrait = null) {
     const canvas = document.createElement('canvas');
     canvas.width = 1080; canvas.height = 1920;
     const ctx = canvas.getContext('2d');
@@ -76,11 +84,21 @@ const resultShare = (() => {
       ctx.quadraticCurveTo(x+3,y+3,x,y+r); ctx.quadraticCurveTo(x-3,y+3,x-r,y);
       ctx.quadraticCurveTo(x-3,y-3,x,y-r); ctx.fillStyle='#ffa5c0'; ctx.fill();
     };
-    // Crescent, stars and circular ornament echo the site's homepage.
-    ctx.beginPath(); ctx.arc(540,425,142,0,Math.PI*2); ctx.strokeStyle='#b86e8c'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(540,425,165,0,Math.PI*2); ctx.strokeStyle='#77455f'; ctx.stroke();
-    ctx.beginPath(); ctx.arc(540,425,82,.30*Math.PI,1.64*Math.PI); ctx.quadraticCurveTo(505,440,540+82*Math.cos(.30*Math.PI),425+82*Math.sin(.30*Math.PI)); ctx.fillStyle='#ffd1db'; ctx.fill();
-    [[344,390,15],[735,455,19],[670,290,11],[400,548,10],[739,345,7]].forEach(args=>star(...args));
+    if (portrait) {
+      // The website portrait and downloaded card use the same local source.
+      const size=420,x=330,y=220;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(x,y,size,size); ctx.clip();
+      ctx.drawImage(portrait,x,y,size,size);
+      ctx.restore();
+      ctx.strokeStyle='#d49aac';ctx.lineWidth=3;ctx.strokeRect(x,y,size,size);
+    } else {
+      // Crescent, stars and circular ornament echo the site's homepage.
+      ctx.beginPath(); ctx.arc(540,425,142,0,Math.PI*2); ctx.strokeStyle='#b86e8c'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(540,425,165,0,Math.PI*2); ctx.strokeStyle='#77455f'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(540,425,82,.30*Math.PI,1.64*Math.PI); ctx.quadraticCurveTo(505,440,540+82*Math.cos(.30*Math.PI),425+82*Math.sin(.30*Math.PI)); ctx.fillStyle='#ffd1db'; ctx.fill();
+      [[344,390,15],[735,455,19],[670,290,11],[400,548,10],[739,345,7]].forEach(args=>star(...args));
+    }
     text('After the Last Page.',180,'bold 48px Georgia, serif');
     centeredBlock(label.toUpperCase(),690,820,96,35,'bold','system-ui, sans-serif','#ffa5c0');
     centeredBlock(name,925,840,340,104,'bold','Georgia, serif','#fff0ed');
@@ -95,7 +113,8 @@ const resultShare = (() => {
     button.disabled = true;
     slot.textContent = 'Creating your story card…';
     try {
-      const canvas = buildCard(data);
+      const portrait = await loadPortrait(data.portrait);
+      const canvas = buildCard(data, portrait);
       const blob = await new Promise((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('PNG unavailable')), 'image/png'));
       const filename='after-the-last-page-' + data.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.png';
       if(button.dataset.nativeCard==='true' && typeof File!=='undefined' && navigator.canShare && navigator.share){

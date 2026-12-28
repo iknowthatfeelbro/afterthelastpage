@@ -84,19 +84,61 @@ const lineup = [
     questions: [["A plan falls apart at the last minute. What do you do?","Improvise with whatever is available.","Take charge and shield my people from the fallout.","Crack a joke and find an unexpected way out.","Calm everyone down and divide the next tasks."],["Choose your ideal companion for an unfamiliar journey.","Someone independent who trusts me to hold my own.","Someone loyal who understands silence.","Someone who can make even a long walk entertaining.","Someone dependable who remembers the supplies."],["What is your usual role in the group chat?","Finding solutions no one else considered.","Reading more than I write, then showing up when needed.","Sending the message that makes everyone laugh.","Organizing the plans and making sure everyone is included."],["Someone offers a deal that sounds too good to be true. What matters first?","Whether I can make it work without losing my freedom.","What the hidden cost is for people I care about.","What they’re leaving out, and whether I can negotiate.","Whether the terms are clear and everyone understands them."],["What’s your favorite kind of victory?","Making something impossible work.","Getting my friends home safely.","Outsmarting someone who thought they had the upper hand.","Watching the whole team succeed."],["Choose your strongest instinct.","Make do and keep going.","Protect what matters.","Adapt and keep it light.","Stay steady and help others do the same."]],
   },
 ];
-const art = i => lineup[i].isbn
-  ? `<div class="quiz-art quiz-book-cover" style="--book-tone:${lineup[i].tone}" aria-hidden="true"><span>${lineup[i].label}</span><img src="https://covers.openlibrary.org/b/isbn/${lineup[i].isbn}-M.jpg?default=false" alt="" loading="lazy" width="180" height="270"></div>`
-  : i < 3
-  ? `<div class="quiz-art booktok-art booktok-art-${i}" aria-hidden="true"></div>`
-  : `<div class="quiz-art art-${i - 3}" aria-hidden="true"></div>`;
+// Local original fan portraits also serve as a fallback if a remote cover fails.
+const seriesArt = {
+  'A Court of Thorns and Roses': {
+    portraits: ['feyre','nesta','elain','rhysand'],
+    covers: ['https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781635575569.jpg','https://covers.openlibrary.org/b/isbn/9781635575569-M.jpg?default=false']
+  },
+  'Throne of Glass': {
+    portraits: ['celaena','dorian','chaol','nehemia'],
+    covers: ['https://res.cloudinary.com/bloomsbury-atlas/image/upload/w_360,c_scale,dpr_1.5/jackets/9781639730957.jpg','https://covers.openlibrary.org/b/isbn/9781639730957-M.jpg?default=false']
+  },
+  'Quicksilver': {
+    portraits: ['saeris','kingfisher','carrion','renfis'],
+    covers: ['https://www.hachettebookgroup.com/wp-content/uploads/2026/03/9781538774212_f52dc1.jpg?w=426','https://covers.openlibrary.org/b/isbn/9781538774199-M.jpg?default=false','https://covers.openlibrary.org/b/isbn/9781538775790-M.jpg?default=false']
+  }
+};
+const portraitPath = slug => '/assets/quiz-characters/' + slug + '.webp';
+function portraitFor(i, outcome) {
+  const slug = seriesArt[lineup[i]?.label]?.portraits[outcome];
+  return slug ? portraitPath(slug) : null;
+}
+function art(i, outcome) {
+  const book = seriesArt[lineup[i].label];
+  if (book) {
+    const portrait = portraitFor(i, outcome);
+    if (portrait) return `<div class="quiz-art quiz-character-result"><img src="${portrait}" alt="Unofficial fan interpretation of ${lineup[i].outcomes[outcome][0]}" width="362" height="362"></div>`;
+    return `<div class="quiz-art quiz-book-cover" style="--book-tone:${lineup[i].tone}" aria-hidden="true"><div class="quiz-cover-fallback">${book.portraits.map(slug => `<img src="${portraitPath(slug)}" loading="lazy" width="362" height="362" alt="">`).join('')}</div><img class="quiz-jacket" src="${book.covers[0]}" data-cover-quiz="${i}" data-cover-step="0" alt="" loading="lazy" width="180" height="270"></div>`;
+  }
+  return i < 3
+    ? `<div class="quiz-art booktok-art booktok-art-${i}" aria-hidden="true"></div>`
+    : `<div class="quiz-art art-${i - 3}" aria-hidden="true"></div>`;
+}
+// Bind before creating the cards so even a fast cache/network failure has a fallback.
+grid.addEventListener('error', event => {
+  const img = event.target;
+  if (!img.matches?.('.quiz-jacket')) return;
+  const sources = seriesArt[lineup[Number(img.dataset.coverQuiz)]?.label]?.covers || [];
+  const next = Number(img.dataset.coverStep) + 1;
+  if (sources[next]) { img.dataset.coverStep = String(next); img.src = sources[next]; }
+  else { img.closest('.quiz-book-cover')?.classList.remove('has-jacket'); img.remove(); }
+}, true);
+grid.addEventListener('load', event => {
+  const img = event.target;
+  if (!img.matches?.('.quiz-jacket')) return;
+  // Open Library occasionally returns a blank 1px cover instead of an error.
+  if (img.naturalWidth <= 1 || img.naturalHeight <= 1) {
+    const sources = seriesArt[lineup[Number(img.dataset.coverQuiz)]?.label]?.covers || [];
+    const next = Number(img.dataset.coverStep) + 1;
+    if (sources[next]) { img.dataset.coverStep = String(next); img.src = sources[next]; }
+    else { img.closest('.quiz-book-cover')?.classList.remove('has-jacket'); img.remove(); }
+  } else img.closest('.quiz-book-cover')?.classList.add('has-jacket');
+}, true);
 grid.innerHTML = [...lineup.keys()].sort((a,b) => Number(Boolean(lineup[b].isbn)) - Number(Boolean(lineup[a].isbn))).map(i => {const {label, title, blurb, questions} = lineup[i]; return `<article class="card hub-card">${art(i)}<div class="card-body"><p class="kicker">${label} / ${questions.length} questions</p><h3>${title}</h3><p>${blurb}</p><button type="button" class="pill secondary" data-quiz="${i}" aria-label="Play quiz: ${title}">Play quiz ↗</button></div></article>`;}).join('');
 // Existing IDs and outcome indices are part of the public link format.
 const quizIds = ['booktok-guy', 'red-flag', 'almost-kiss', 'fourth-wing', 'cruel-prince', 'heated-rivalry', 'romantasy-role', 'trope-weakness', 'next-read', 'acotar-character', 'throne-of-glass', 'quicksilver-character'];
 let active, step, scores, answers, selectedOutcome;
-// Keep book titles visible when an external cover is unavailable.
-for (const container of [grid, play]) container.addEventListener('error', event => {
-  if (event.target.matches?.('.quiz-book-cover img')) event.target.remove();
-}, true);
 function setQuizLink(i) {
   const url = new URL(location.href);
   if (i == null) { url.searchParams.delete('quiz'); if (url.hash === '#play') url.hash = ''; }
@@ -116,7 +158,7 @@ function showHubResult(winner, shared = false) {
   const [name, copy] = outcomes[winner];
   selectedOutcome = winner;
   play.hidden = false;
-  play.innerHTML = `<div class="hub-result">${art(active)}<div><p class="kicker">${shared ? 'Shared result' : 'Your result'} / ${label}</p><h2 tabindex="-1">${name}</h2><p>${copy}</p><div class="actions"><button class="pill primary" data-retry type="button">${shared ? 'Take this quiz' : 'Retake quiz'}</button><a class="pill secondary" href="/books.html#shelf">Explore the spice shelf</a></div>${resultShare.controls}<button type="button" class="hub-close" data-close>Back to all quizzes</button></div></div>`;
+  play.innerHTML = `<div class="hub-result">${art(active, winner)}<div><p class="kicker">${shared ? 'Shared result' : 'Your result'} / ${label}</p><h2 tabindex="-1">${name}</h2><p>${copy}</p><div class="actions"><button class="pill primary" data-retry type="button">${shared ? 'Take this quiz' : 'Retake quiz'}</button><a class="pill secondary" href="/books.html#shelf">Explore the spice shelf</a></div>${resultShare.controls}<button type="button" class="hub-close" data-close>Back to all quizzes</button></div></div>`;
   play.querySelector('h2').focus({preventScroll:true});
 }
 function render() {
@@ -150,7 +192,7 @@ play.addEventListener('click', event => {
   else if (button.hasAttribute('data-download')) {
     const {label, outcomes} = lineup[active];
     const [name, description] = outcomes[selectedOutcome];
-    return resultShare.download(button, {label, name, description});
+    return resultShare.download(button, {label, name, description, portrait: portraitFor(active, selectedOutcome)});
   }
   else if (button.hasAttribute('data-close')) {
     resultShare.clear();
