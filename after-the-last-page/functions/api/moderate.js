@@ -1,3 +1,4 @@
+import {newsletterOverview,newsletterStats} from '../_shared/newsletter.js';
 import {ensureReaderSchema} from '../_shared/reader-schema.js';
 import {json,ready,sameOrigin,getBody,adminOK} from '../_shared/community-util.js';
 export async function onRequest({request,env}){
@@ -6,6 +7,7 @@ export async function onRequest({request,env}){
  try{
   if(request.method==='GET'){
    const url=new URL(request.url),view=url.searchParams.get('view')||'queue',q=(url.searchParams.get('q')||'').trim().toLowerCase().slice(0,100),offset=Math.max(0,Math.min(10000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
+   if(view==='newsletter')return json(await newsletterOverview(env,offset));
    if(view==='accounts'||view==='overview'){
     await ensureReaderSchema(env.DB);
     const now=Math.floor(Date.now()/1000);
@@ -27,7 +29,7 @@ export async function onRequest({request,env}){
        COALESCE(SUM(CASE WHEN p.status='rejected' THEN 1 ELSE 0 END),0) AS rejected,
        COALESCE(SUM(CASE WHEN p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id) THEN 1 ELSE 0 END),0) AS reported
        FROM community_posts p`).first();
-     return json({stats,signups:results,posts,asOf});
+     const newsletter=await newsletterStats(env).catch(()=>null);return json({stats,signups:results,posts,newsletter,asOf});
     }
     const {results:readers}=await env.DB.prepare(`SELECT a.username,a.created,
       CASE WHEN p.account_id IS NULL THEN 'legacy' ELSE 'password' END AS method,
