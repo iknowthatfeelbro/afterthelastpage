@@ -6,22 +6,40 @@ export async function onRequest({request,env}){
  try{
   if(request.method==='GET'){
    const url=new URL(request.url),view=url.searchParams.get('view')||'queue',q=(url.searchParams.get('q')||'').trim().toLowerCase().slice(0,100),offset=Math.max(0,Math.min(10000,Number.parseInt(url.searchParams.get('offset')||'0',10)||0));
-   if(view==='accounts'){
+   if(view==='accounts'||view==='overview'){
     await ensureReaderSchema(env.DB);
     const now=Math.floor(Date.now()/1000);
     const stats=await env.DB.prepare(`SELECT COUNT(*) AS total,
-     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new24h,
-     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new7d,
-     COALESCE(SUM(CASE WHEN created>=? THEN 1 ELSE 0 END),0) AS new30d,
-     COALESCE(SUM(CASE WHEN revision>0 THEN 1 ELSE 0 END),0) AS withSavedData,
+     COALESCE(SUM(CASE WHEN a.created>=? THEN 1 ELSE 0 END),0) AS new24h,
+     COALESCE(SUM(CASE WHEN a.created>=? THEN 1 ELSE 0 END),0) AS new7d,
+     COALESCE(SUM(CASE WHEN a.created>=? THEN 1 ELSE 0 END),0) AS new30d,
+     COALESCE(SUM(CASE WHEN a.revision>0 THEN 1 ELSE 0 END),0) AS withSavedData,
+     COALESCE(SUM(CASE WHEN p.account_id IS NOT NULL THEN 1 ELSE 0 END),0) AS passwordAccounts,
+     COALESCE(SUM(CASE WHEN p.account_id IS NULL THEN 1 ELSE 0 END),0) AS legacyAccounts,
      (SELECT COUNT(DISTINCT s.account_id) FROM reader_sessions s JOIN reader_accounts a ON a.id=s.account_id AND a.auth_version=s.auth_version WHERE s.expires>?) AS activeAccounts
-     FROM reader_accounts`).bind(now-86400,now-7*86400,now-30*86400,now).first();
+     FROM reader_accounts a LEFT JOIN reader_passwords p ON p.account_id=a.id`).bind(now-86400,now-7*86400,now-30*86400,now).first();
     const {results}=await env.DB.prepare("SELECT strftime('%Y-%m-%d',created,'unixepoch') AS day, COUNT(*) AS count FROM reader_accounts WHERE created>=? GROUP BY day ORDER BY day DESC").bind(now-14*86400).all();
-    return json({stats,signups:results,asOf:new Date(now*1000).toISOString()});
+    const asOf=new Date(now*1000).toISOString();
+    if(view==='overview'){
+     const posts=await env.DB.prepare(`SELECT COUNT(*) AS total,
+       COALESCE(SUM(CASE WHEN p.status='pending' THEN 1 ELSE 0 END),0) AS pending,
+       COALESCE(SUM(CASE WHEN p.status='approved' THEN 1 ELSE 0 END),0) AS published,
+       COALESCE(SUM(CASE WHEN p.status='rejected' THEN 1 ELSE 0 END),0) AS rejected,
+       COALESCE(SUM(CASE WHEN p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id) THEN 1 ELSE 0 END),0) AS reported
+       FROM community_posts p`).first();
+     return json({stats,signups:results,posts,asOf});
+    }
+    const {results:readers}=await env.DB.prepare(`SELECT a.username,a.created,
+      CASE WHEN p.account_id IS NULL THEN 'legacy' ELSE 'password' END AS method,
+      CASE WHEN a.revision>0 THEN 1 ELSE 0 END AS synced,
+      EXISTS(SELECT 1 FROM reader_sessions s WHERE s.account_id=a.id AND s.auth_version=a.auth_version AND s.expires>?) AS active
+      FROM reader_accounts a LEFT JOIN reader_passwords p ON p.account_id=a.id
+      WHERE (?='' OR instr(lower(a.username),?)>0) ORDER BY a.created DESC,a.id LIMIT 51 OFFSET ?`).bind(now,q,q,offset).all();
+    return json({stats,signups:results,readers:readers.slice(0,50),hasMore:readers.length>50,offset,asOf});
    }
-   const filters={queue:"(p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)))",published:"p.status='approved'",history:"p.status='rejected'",all:"1=1"};
+   const filters={queue:"(p.status='pending' OR (p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)))",pending:"p.status='pending'",reported:"p.status='approved' AND EXISTS (SELECT 1 FROM community_reports r WHERE r.post_id=p.id)",published:"p.status='approved'",history:"p.status='rejected'",all:"1=1"};
    if(!Object.hasOwn(filters,view))return json({error:'Unknown moderation view.'},400);
-   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports,(SELECT x.body FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_body,(SELECT x.status FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_status FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(view==='queue'?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
+   const {results}=await env.DB.prepare("SELECT p.id,p.scope,p.kind,p.nickname,p.body,p.spoiler,p.rating,p.spice,p.emotion,p.appeal,p.status,p.created_at,p.moderated_at,(SELECT COUNT(*) FROM community_reports r WHERE r.post_id=p.id) AS reports,(SELECT x.body FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_body,(SELECT x.status FROM community_posts x WHERE p.scope='reply:'||x.id) AS parent_status FROM community_posts p WHERE "+filters[view]+" AND (?='' OR instr(lower(p.scope||' '||p.nickname||' '||p.body),?)>0) ORDER BY p.created_at "+(['queue','pending','reported'].includes(view)?'ASC':'DESC')+" LIMIT 51 OFFSET ?").bind(q,q,offset).all();
    return json({posts:results.slice(0,50),hasMore:results.length>50,offset});
 
   }
