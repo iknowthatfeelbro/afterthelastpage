@@ -1,0 +1,58 @@
+/* Reader account access. The guest control and signed-in menu never share space. */
+.site-header .header-account{position:relative;display:flex;align-items:center;flex:none;min-width:0}
+.site-header .header-account [hidden]{display:none!important}
+.site-header .header-account-signin,.site-header .header-account-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 13px;border:1px solid transparent;border-radius:999px;background:#a52258;color:#fff;text-decoration:none;white-space:nowrap;font-size:.82rem;font-weight:750;line-height:1.2;cursor:pointer;max-width:100%}
+.site-header .header-account-signin:hover,.site-header .header-account-trigger:hover{background:#872047}
+.site-header .header-account-signin:focus-visible,.site-header .header-account-trigger:focus-visible,.site-header .header-account-menu :is(a,button):focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.site-header .header-account-trigger{list-style:none;padding:5px 10px 5px 5px}
+.site-header .header-account-trigger::-webkit-details-marker{display:none}
+.site-header .header-account-avatar{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#fff2;color:white;font-size:.8rem;font-weight:800}
+.site-header .header-account-name{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+.site-header .header-account-chevron{font-size:.75rem}
+.site-header .header-account-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(230px,calc(100vw - 32px));z-index:75;background:var(--panel,#fff);border:1px solid var(--line,#e4d9df);border-radius:12px;box-shadow:0 12px 30px #0003;padding:8px;color:var(--ink,#211e29)}
+.site-header .header-account-details:not([open]) .header-account-menu{display:none}
+.site-header .header-account-fullname{font-size:.92rem;font-weight:750;margin:0;padding:9px 10px 11px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.site-header .header-account-links{display:grid;padding:4px 0}
+.site-header .header-account-links :is(a,button){display:flex;align-items:center;min-height:42px;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:650 .85rem/1.25 system-ui,sans-serif;text-decoration:none;text-align:left;width:100%}
+.site-header .header-account-links :is(a,button):hover{background:var(--soft)}
+.site-header .header-account-signout{color:var(--pink)!important;border-top:1px solid var(--line)!important;border-radius:0!important;margin-top:4px}
+.site-header .header-account-signout:disabled{opacity:.55;cursor:wait}
+.site-header .header-account-message{font-size:.77rem;line-height:1.4;padding:4px 10px 8px;color:var(--muted);overflow-wrap:anywhere}
+/* Keep the navigation from colliding with longer usernames on laptops. */
+@media(min-width:1100px) and (max-width:1350px){
+ .site-header .nav.has-header-account{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 16px;padding:12px 0 0}
+ .site-header .nav.has-header-account .logo{grid-column:1;grid-row:1}
+ .site-header .nav.has-header-account .header-actions{grid-column:2;grid-row:1;justify-self:end}
+ .site-header .nav.has-header-account #site-nav{grid-column:1/-1;grid-row:2;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:8px;gap:8px 22px}
+}
+@media(max-width:760px){
+ .site-header .nav.has-header-account{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0}
+ .site-header .nav.has-header-account .logo{min-width:0}
+ .site-header .nav.has-header-account .wordmark{white-space:normal;line-height:1.08}
+ .site-header .nav.has-header-account .header-actions{gap:5px;min-width:0}
+ .site-header .header-account-signin,.site-header .header-account-trigger{min-height:40px;padding:7px 10px;font-size:.78rem}
+ .site-header .header-account-trigger{padding:5px 7px 5px 5px}
+ .site-header .header-account-name{max-width:96px}
+ .site-header .header-account-avatar{flex-basis:25px;width:25px;height:25px}
+}
+@media(max-width:540px){
+ .site-header .nav.has-header-account{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:6px 8px}
+ .site-header .nav.has-header-account .header-actions{display:contents}
+ .site-header .nav.has-header-account .logo{grid-column:1;grid-row:1;align-self:center}
+ .site-header .nav.has-header-account .header-account{grid-column:2;grid-row:1;justify-self:end}
+ .site-header .nav.has-header-account .header-account-name{max-width:min(40vw,170px)}
+ .site-header .nav.has-header-account .wordmark{max-width:none;font-size:1.12rem}
+ .site-header .nav.has-header-account .nav-search,.site-header .nav.has-header-account #theme-toggle,.site-header .nav.has-header-account #nav-toggle{grid-row:2}
+ /* The three small utilities share one second row, with a visible account control above. */
+ .site-header .nav.has-header-account{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+ .site-header .nav.has-header-account .logo{grid-column:1/3}
+ .site-header .nav.has-header-account .header-account{grid-column:3;min-width:0}
+ .site-header .nav.has-header-account .nav-search{grid-column:1}
+ .site-header .nav.has-header-account #theme-toggle{grid-column:2}
+ .site-header .nav.has-header-account #nav-toggle{grid-column:3}
+ .site-header .nav.has-header-account #site-nav{grid-column:1/-1;grid-row:3}
+ .site-header .nav.has-header-account .header-account-details{min-width:0}
+ .site-header .nav.has-header-account .header-account-trigger{max-width:min(44vw,182px)}
+ .site-header .nav.has-header-account :is(.nav-search,#theme-toggle,#nav-toggle){justify-content:center;min-height:34px;padding:5px 8px;font-size:.75rem}
+}
+@media(max-width:360px){.site-header .nav.has-header-account .wordmark{font-size:1rem}.site-header .header-account-trigger{gap:4px}.site-header .header-account-avatar{width:23px;height:23px;flex-basis:23px}}

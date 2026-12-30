@@ -109,7 +109,55 @@
   node.querySelectorAll('[data-cover-book]').forEach(showCover);
  }
  window.ATLPBrand={enhance:enhanceCoverTree};
+ // Shared account control lives in the actual header on every branded page.
+ function mountAccountHeader(){
+  const header=document.querySelector('.site-header .nav'),actions=header?.querySelector('.header-actions');
+  if(!header||!actions||header.querySelector('.header-account'))return;
+  header.classList.add('has-header-account');
+  const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;};
+  const link=(label,href)=>{const n=node('a',null,label);n.href=href;return n;};
+  const root=node('div','header-account'),guest=link('Sign in','/account'),details=node('details','header-account-details'),summary=node('summary','header-account-trigger'),avatar=node('span','header-account-avatar'),name=node('span','header-account-name'),chevron=node('span','header-account-chevron','▾'),menu=node('div','header-account-menu'),label=node('p','header-account-fullname'),links=node('div','header-account-links'),signout=node('button','header-account-signout','Sign out'),message=node('p','header-account-message');
+  guest.className='header-account-signin';guest.setAttribute('aria-label','Sign in or create a reader account');
+  avatar.setAttribute('aria-hidden','true');chevron.setAttribute('aria-hidden','true');
+  signout.type='button';message.setAttribute('role','status');message.hidden=true;
+  summary.append(avatar,name,chevron);label.setAttribute('aria-label','Signed in username');links.append(link('My Reading Room','/room'),link('My Bookshelf','/room#room-list'),link('Account settings','/account'),link('Newsletter','/newsletter'),signout);menu.append(label,links,message);details.append(summary,menu);details.hidden=true;root.append(guest,details);actions.append(root);
+  let busy=false,generation=0,latest=null;
+  function render(profile){
+   const username=typeof profile?.username==='string'&&/^[a-z0-9_]{3,24}$/i.test(profile.username)?profile.username:'';
+   latest=username||null;guest.hidden=!!username;details.hidden=!username;
+   if(!username){details.open=false;name.textContent='';avatar.textContent='';label.textContent='';summary.removeAttribute('aria-label');summary.removeAttribute('title');return;}
+   avatar.textContent=username[0].toUpperCase();name.textContent=username;label.textContent=username;
+   summary.setAttribute('aria-label','Reader account: '+username);summary.title=username;
+  }
+  async function refreshHeader(){
+   const store=window.ATLPAccount;
+   if(store){generation++;render(store.current);return;}
+   const current=++generation;
+   try{const r=await fetch('/api/account?header=1',{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error();const result=await r.json();if(current===generation&&!busy)render(result.account);}
+   catch{if(current===generation&&!busy)render(null);}
+  }
+  document.addEventListener('atlp-account-change',refreshHeader);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.ATLPAccount)refreshHeader();});
+  window.addEventListener('pageshow',e=>{if(e.persisted)refreshHeader();});
+  document.addEventListener('pointerdown',e=>{if(details.open&&!root.contains(e.target))details.open=false;});
+  details.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){e.preventDefault();e.stopPropagation();details.open=false;summary.focus();}});
+  details.addEventListener('toggle',()=>{if(details.open){const nav=document.getElementById('site-nav');nav?.classList.remove('open');document.getElementById('nav-toggle')?.setAttribute('aria-expanded','false');nav?.querySelector('details[open]')?.removeAttribute('open');}});
+  links.addEventListener('click',e=>{if(e.target.closest('a'))details.open=false;});
+  signout.addEventListener('click',async()=>{
+   if(busy||!latest)return;busy=true;generation++;signout.disabled=true;message.hidden=false;message.textContent='Signing out…';
+   try{
+    const store=window.ATLPAccount;
+    if(store)await store.action({action:'logout'});
+    else{const r=await fetch('/api/account',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});if(!r.ok){let result={};try{result=await r.json();}catch{}throw Error(result.error||'Unable to sign out. Please try again.');}}
+    render(null);location.reload();
+   }catch(e){message.textContent=e.message||'Unable to sign out. Please try again.';signout.disabled=false;busy=false;}
+  });
+  // Load a small standalone stylesheet; the shared brand script covers static and dynamic pages.
+  if(!document.querySelector('link[href^="/header-account.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/header-account.css?v=1';document.head.append(css);}
+  refreshHeader();
+ }
  function init(){
+  mountAccountHeader();
   update();document.getElementById('theme-toggle')?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('atlp-theme',root.dataset.theme);}catch{}update();});
   const menu=document.getElementById('nav-toggle'),nav=document.getElementById('site-nav');
   if(menu&&nav){

@@ -6,6 +6,7 @@
   return result;
  }
  window.ATLPNewsletter={submit};
+ if(location.hash==='#withdraw'){const details=document.getElementById('withdraw');if(details)details.open=true;}
  for(const form of document.querySelectorAll('[data-newsletter-form]')){
   form.addEventListener('submit',async e=>{
    e.preventDefault();const action=form.dataset.newsletterForm,email=form.querySelector('input[type=email]').value,output=form.querySelector('[role=status]'),button=form.querySelector('button[type=submit]'),consent=form.querySelector('[name=consent]')?.checked===true;
