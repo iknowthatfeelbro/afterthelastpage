@@ -28,7 +28,8 @@
  const serialized=(key,value)=>value===undefined?null:lists.includes(key)?JSON.stringify(value):value;
  function apply(response){
   const next=response.account||null,changed=account?.id!==next?.id;
-  if(changed){pending=[];problem='';server={};revision=-1;account=next;}
+  if(changed){pending=[];problem='';server={};revision=-1;}
+  account=next;
   mode=account?'account':'guest';
   if(account&&(response.revision??-1)>=revision){server=response.data||{};revision=response.revision;}
   status();event();
