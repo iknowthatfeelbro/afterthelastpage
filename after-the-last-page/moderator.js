@@ -1,40 +1,45 @@
 (()=>{
- let key=null,view='queue',offset=0,more=false,timer;
- const $=id=>document.getElementById(id),form=$('moderation-form'),input=$('moderation-key'),list=$('mod-list'),status=$('mod-status'),tools=$('mod-controls'),search=$('mod-search');
- const node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
- const request=async (data,path='')=>{const response=await fetch('/api/moderate'+path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+key,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{})});const result=await response.json();if(!response.ok)throw Error(result.error||'Unauthorized.');return result;};
- function lock(message='Locked.'){key=null;input.value='';list.replaceChildren();tools.hidden=true;status.textContent=message;generation++;offset=0;search.value='';}
- let generation=0;
- async function load(){
-  if(!key)return;const current=++generation;status.textContent='Loading…';
-  try{const result=await request(null,'?'+new URLSearchParams({view,q:search.value,offset}));if(current!==generation||!key)return;list.replaceChildren();tools.hidden=false;
-   const accounts=view==='accounts';$('mod-search-label').hidden=accounts;$('mod-pagination').hidden=accounts;$('mod-refresh').hidden=!accounts;
-   if(accounts){
-    const panel=node('section',undefined,'panel');panel.append(node('h2','Reader accounts'));
-    const cards=node('div',undefined,'account-stat-grid');
-    for(const [key,label] of [['total','Registered accounts'],['new24h','New · last 24 hours'],['new7d','New · last 7 days'],['new30d','New · last 30 days'],['activeAccounts','Accounts with active sessions'],['withSavedData','Accounts that have synced data']]){
-     const card=node('div',undefined,'room-stat');card.append(node('strong',String(result.stats[key]||0)),node('span',label));cards.append(card);
-    }
-    panel.append(cards,node('p','Counts reflect existing accounts; deleted accounts are excluded. An active session means a valid login session, not a person currently online.','notes'),node('p','Updated '+new Date(result.asOf).toLocaleString(),'notes'));
-    const recent=node('section',undefined,'panel');recent.append(node('h2','Recent signups (UTC)'));const rows=node('div',undefined,'account-signups');
-    if(!result.signups.length)rows.append(node('p','No accounts registered in the last 14 days.','notes'));
-    for(const day of result.signups){const row=node('div',undefined,'reader-post-meta');row.append(node('span',day.day),node('strong',String(day.count)));rows.append(row);}
-    recent.append(rows);list.append(panel,recent);status.textContent='Account overview loaded.';return;
-   }
-   more=result.hasMore;status.textContent=result.posts.length+' items'+(offset?' (page '+(offset/50+1)+')':'')+'.';$('mod-prev').disabled=offset===0;$('mod-next').disabled=!more;
-   if(!result.posts.length)list.append(node('p','No matching submissions.','notes'));
-   for(const p of result.posts){
-    const card=node('article',undefined,'panel');card.append(node('p',p.scope+' · '+p.kind+' · '+p.status,'kicker'),node('h3',p.nickname),node('p',p.body,'reader-copy'),node('p',(p.spoiler?'Spoiler flagged. ':'')+(p.rating?'Rating '+p.rating+'/5. ':'')+p.reports+' report(s). · '+new Date(p.created_at).toLocaleDateString(),'notes'));
-    if(p.scope.startsWith('reply:'))card.append(node('p','Reply to '+(p.parent_status||'removed')+' post: '+(p.parent_body||'Original post unavailable.').slice(0,250),'notes'));
-    const actions=node('div',undefined,'actions');const choices=p.status==='pending'?[['approve','Approve'],['reject','Reject']]:p.status==='approved'?[['reject','Remove from public view'],...(p.reports?[['dismiss','Dismiss reports']]:[])]:[['purge','Permanently delete']];
-    for(const [decision,label] of choices){const b=node('button',label,'pill '+(decision==='approve'?'primary':'secondary'));b.type='button';b.onclick=async()=>{if(!key)return;if(decision==='purge'&&!window.confirm('Permanently delete this rejected submission? This cannot be undone.'))return;actions.querySelectorAll('button').forEach(x=>x.disabled=true);try{await request({id:p.id,decision});await load();}catch(err){status.textContent=err.message;actions.querySelectorAll('button').forEach(x=>x.disabled=false);}};actions.append(b);}
-    card.append(actions);list.append(card);
-   }
-  }catch(err){lock(err.message||'Could not load moderation queue.');}
- }
- form.addEventListener('submit',e=>{e.preventDefault();key=input.value;input.value='';load();});$('mod-lock').onclick=()=>lock();
- $('mod-view').addEventListener('change',e=>{view=e.target.value;offset=0;load();});
- search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{offset=0;load();},250);});
- $('mod-refresh').onclick=()=>load();
- $('mod-prev').onclick=()=>{offset=Math.max(0,offset-50);load();};$('mod-next').onclick=()=>{if(more){offset+=50;load();}};
+'use strict';
+const $=id=>document.getElementById(id),form=$('moderation-form'),input=$('moderation-key'),list=$('mod-list'),gate=$('mod-gate'),dashboard=$('mod-dashboard'),status=$('mod-status'),gateStatus=$('mod-gate-status'),search=$('mod-search');
+const titles={overview:'Overview',queue:'Needs attention',pending:'Pending submissions',reported:'Reported submissions',published:'Published submissions',history:'Rejected submissions',all:'All submissions',accounts:'Reader accounts'};
+let key=null,view='overview',offset=0,more=false,generation=0,timer;
+const n=(tag,value,cls)=>{const e=document.createElement(tag);if(value!==undefined)e.textContent=String(value);if(cls)e.className=cls;return e;};
+const add=(parent,...nodes)=>{parent.append(...nodes);return parent;};
+const num=x=>Number(x||0).toLocaleString();
+const date=x=>new Date(typeof x==='number'?x*1000:x).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+const btn=(label,fn,cls='desk-button')=>{const b=n('button',label,cls);b.type='button';b.onclick=fn;return b;};
+const fields=(root,items)=>{for(const [k,v] of items)root.append(n('p',k+': '+v,'desk-small'));};
+async function request(data,path=''){
+ const r=await fetch('/api/moderate'+path,{method:data?'POST':'GET',cache:'no-store',credentials:'same-origin',headers:{Authorization:'Bearer '+key,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{})});
+ const out=await r.json().catch(()=>({}));if(!r.ok){const error=new Error(out.error||'Could not complete this request.');error.status=r.status;throw error;}return out;
+}
+function lock(message='Desk locked.'){
+ key=null;generation++;clearTimeout(timer);offset=0;view='overview';more=false;list.replaceChildren();search.value='';input.value='';dashboard.hidden=true;gate.hidden=false;gateStatus.textContent=message;form.querySelector('button').disabled=false;
+}
+function selection(){document.querySelectorAll('[data-mod-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modView===view)));$('mod-view-title').textContent=titles[view];$('mod-search-label').hidden=view==='overview';search.placeholder=view==='accounts'?'Search usernames':'Search book, nickname or text';$('mod-pagination').hidden=true;}
+function navigate(next){if(!key||!Object.hasOwn(titles,next))return;clearTimeout(timer);view=next;offset=0;search.value='';selection();load();}
+function statsGrid(entries){const grid=n('div',undefined,'desk-stats');for(const [label,count,next,attention] of entries){const card=next?btn('',()=>navigate(next),'desk-stat'):n('div',undefined,'desk-stat');if(attention&&Number(count)>0)card.classList.add('desk-attention');add(card,n('strong',num(count)),n('span',label));grid.append(card);}return grid;}
+function readerStats(s){return statsGrid([['Registered readers',s.total,'accounts'],['Joined in last 24 hours',s.new24h],['Joined in last 7 days',s.new7d],['Joined in last 30 days',s.new30d],['Password accounts',s.passwordAccounts],['Legacy-key accounts',s.legacyAccounts],['Valid login sessions',s.activeAccounts],['Readers with synced data',s.withSavedData]]);}
+function chart(signups,asOf){const box=n('section',undefined,'desk-card');box.append(n('h3','Signups · last 14 days (UTC)'));const rows=n('div',undefined,'desk-chart'),counts=Object.fromEntries(signups.map(d=>[d.day,Number(d.count)])),max=Math.max(1,...Object.values(counts));const t=new Date(asOf);t.setUTCHours(0,0,0,0);for(let i=13;i>=0;i--){const d=new Date(t.getTime()-i*86400000),day=d.toISOString().slice(0,10),count=counts[day]||0,track=n('div',undefined,'desk-track'),bar=n('div',undefined,'desk-bar');bar.style.width=(100*count/max)+'%';track.append(bar);rows.append(add(n('div',undefined,'desk-chart-row'),n('span',day),track,n('strong',num(count))));}box.append(rows);return box;}
+function readerNote(){return n('p','A valid session is not a live online visitor. Counts exclude deleted accounts. Passwords, recovery keys and shelf contents are never displayed here.','desk-small');}
+function renderOverview(r){const p=r.posts,s=r.stats;list.append(n('h3','Community'),statsGrid([['Awaiting approval',p.pending,'pending',true],['Reported posts',p.reported,'reported',true],['Published posts',p.published,'published'],['Rejected posts',p.rejected,'history'],['All submissions',p.total,'all']]),n('h3','Reader activity'),readerStats(s),readerNote(),chart(r.signups,r.asOf));}
+function renderReaders(r){list.append(readerStats(r.stats),readerNote(),chart(r.signups,r.asOf));const panel=n('section',undefined,'desk-card');panel.append(n('h3','Registered readers'));if(!r.readers.length){panel.append(n('p','No matching readers.','desk-muted'));list.append(panel);return;}const wrap=n('div',undefined,'desk-table-wrap'),table=n('table',undefined,'desk-table'),head=n('thead'),tr=n('tr');for(const name of ['Username','Joined','Sign-in method','Synced data','Valid session'])tr.append(n('th',name));head.append(tr);const body=n('tbody');for(const person of r.readers){const row=n('tr');for(const value of [person.username,date(person.created),person.method==='password'?'Password':'Legacy key',person.synced?'Yes':'No',person.active?'Yes':'No'])row.append(n('td',value));body.append(row);}add(wrap,add(table,head,body));panel.append(wrap);list.append(panel);}
+function renderPosts(posts){if(!posts.length){list.append(n('p','No matching submissions.','desk-empty'));return;}for(const p of posts){const box=n('article',undefined,'desk-card'),top=n('div',undefined,'desk-post-top'),meta=n('div',undefined,'desk-post-meta');add(meta,n('h3',p.nickname),n('p',p.scope+' · '+p.kind+' · '+date(p.created_at),'desk-small'));add(top,meta,n('span',p.status+(p.reports?' · '+p.reports+' reports':''),'desk-chip'));box.append(top,n('p',p.body,'desk-post-body'));const details=[p.spoiler?'Spoiler flagged':'',p.rating?'Rating: '+p.rating+'/5':'',p.spice?'Spice: '+p.spice+'/5':'',p.emotion?'Emotion: '+p.emotion+'/5':'',p.appeal?'Appeal: '+p.appeal+'/5':''].filter(Boolean);if(details.length)box.append(n('p',details.join(' · '),'desk-small'));if(p.scope.startsWith('reply:'))box.append(n('p','Reply to '+(p.parent_status||'removed')+' post: '+(p.parent_body||'Original post unavailable.').slice(0,250),'desk-parent desk-small'));const actions=n('div',undefined,'desk-actions'),choices=p.status==='pending'?[['approve','Approve'],['reject','Reject']]:p.status==='approved'?[...(p.reports?[['dismiss','Dismiss reports']]:[]),['reject','Remove from public view']]:[['purge','Permanently delete']];for(const [decision,label] of choices){actions.append(btn(label,async()=>{if(!key)return;if(decision==='purge'&&!confirm('Permanently delete this rejected submission? This cannot be undone.'))return;if(decision==='reject'&&p.status==='approved'&&!confirm('Remove this submission from public view?'))return;actions.querySelectorAll('button').forEach(b=>b.disabled=true);try{await request({id:p.id,decision});await load();}catch(e){if(e.status===401)lock('Your moderator key was not accepted.');else{status.textContent=e.message;actions.querySelectorAll('button').forEach(b=>b.disabled=false);}}},'desk-button '+(decision==='approve'?'desk-primary':decision==='purge'||decision==='reject'?'desk-danger':'')));}box.append(actions);list.append(box);}}
+async function load(){
+ if(!key)return;const current=++generation,activeView=view;status.textContent='Loading…';if(!dashboard.hidden){list.replaceChildren();$('mod-pagination').hidden=true;}
+ try{
+  const r=await request(null,'?'+new URLSearchParams({view:activeView,q:search.value,offset}));
+  if(current!==generation||!key)return;gate.hidden=true;dashboard.hidden=false;selection();list.replaceChildren();
+  if(activeView==='overview'){renderOverview(r);status.textContent='Updated '+new Date(r.asOf).toLocaleString();return;}
+  more=Boolean(r.hasMore);const count=activeView==='accounts'?r.readers.length:r.posts.length;
+  if(activeView==='accounts')renderReaders(r);else renderPosts(r.posts);
+  status.textContent=count+' '+(activeView==='accounts'?'readers':'submissions')+(offset?' · page '+(offset/50+1):'')+'.';
+  $('mod-pagination').hidden=!(offset||more);$('mod-prev').disabled=offset===0;$('mod-next').disabled=!more;$('mod-page').textContent='Page '+(offset/50+1);
+ }catch(e){if(current!==generation)return;if(e.status===401||dashboard.hidden){lock(e.message);return;}status.textContent=e.message;list.append(btn('Try again',load));}
+}
+form.addEventListener('submit',e=>{e.preventDefault();key=input.value;input.value='';form.querySelector('button').disabled=true;gateStatus.textContent='Unlocking…';view='overview';offset=0;load();});
+document.querySelectorAll('[data-mod-view]').forEach(b=>b.onclick=()=>navigate(b.dataset.modView));
+$('mod-lock').onclick=()=>lock();$('mod-refresh').onclick=()=>load();$('mod-prev').onclick=()=>{offset=Math.max(0,offset-50);load();};$('mod-next').onclick=()=>{if(more){offset+=50;load();}};
+search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(()=>{offset=0;load();},250);});
+window.addEventListener('pagehide',()=>lock());
 })();
