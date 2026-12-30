@@ -87,7 +87,13 @@ export async function onRequest({request,env}){
  try{
   if(request.method==='GET'){
    if(!tokenOf(request))return respond({enabled:true,account:null});
-   await ensureReaderSchema(env.DB);const a=await auth(env,request);
+   await ensureReaderSchema(env.DB);
+   if(new URL(request.url).searchParams.get('header')==='1'){
+    const tokenHash=await hash(env,'session',tokenOf(request));
+    const profile=await env.DB.prepare('SELECT a.username FROM reader_sessions s JOIN reader_accounts a ON a.id=s.account_id AND a.auth_version=s.auth_version WHERE s.token_hash=? AND s.expires>?').bind(tokenHash,now()).first();
+    return profile?respond({enabled:true,account:{username:profile.username}}):respond({enabled:true,account:null},200,setCookie('',0));
+   }
+   const a=await auth(env,request);
    return a?respond(state(a)):respond({enabled:true,account:null},200,setCookie('',0));
   }
   if(request.method!=='POST')return error('Method not allowed.',405);
