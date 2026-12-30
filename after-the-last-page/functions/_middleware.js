@@ -12,5 +12,14 @@ export async function onRequest(context) {
       return Response.redirect(u.toString(), 301);
     }
   }
-  return context.next();
+  const response=await context.next();
+  // Version the common brand script in existing static and dynamically rendered public headers.
+  // Keep existing redirects, non-HTML assets, API bodies and private admin pages intact.
+  if(context.request.method==='GET'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
+    return new HTMLRewriter().on('script[src]',{element(element){
+      const src=element.getAttribute('src')||'';
+      if(!/^(?:https?:)?\/\//i.test(src)&&/(?:^|\/)brand\.js(?:\?|$)/.test(src))element.setAttribute('src','/brand.js?v=header-account-1');
+    }}).transform(response);
+  }
+  return response;
 }
