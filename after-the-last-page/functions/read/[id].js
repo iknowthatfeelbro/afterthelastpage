@@ -1,6 +1,6 @@
 import {publicDetail,isEditorId} from '../_shared/catalog-store.js';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BASE='https://after-the-last-page.pages.dev';
+const BASE='https://afterlastpage.com';
 const nav=[['/books.html#shelf','Books'],['/news.html','Releases'],['/editorial.html','News'],['/events.html','Events'],['/quizzes.html','Quizzes'],['/daily.html','Today'],['/club.html','Club'],['/room.html','My Room']];
 const more=[['/account.html','Reader account'],['/match.html','Book Match'],['/videos.html','BookTok videos'],['/whats-new.html','What&#39;s new'],['/authors.html','Authors'],['/series.html','Series guides'],['/watch.html','Adaptations &amp; editions'],['/shop.html','Shop'],['/contact.html','Contact']];
 const logo='<a class="logo" href="/"><img src="/assets/brand-mark.png" width="42" height="42" alt=""><span class="wordmark">After the <strong>Last Page.</strong></span></a>';

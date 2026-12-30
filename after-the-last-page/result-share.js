@@ -8,7 +8,7 @@ const resultShare = (() => {
     history.replaceState(history.state, '', url);
   }
   async function copy(button, token, anchor = '') {
-    const url = new URL(location.pathname, 'https://after-the-last-page.pages.dev');
+    const url = new URL(location.pathname, 'https://afterlastpage.com');
     url.searchParams.set('result', token);
     url.hash = anchor;
     const slot = button.closest('[data-sharing]').querySelector('[data-share-feedback]');
@@ -105,7 +105,7 @@ const resultShare = (() => {
     ctx.strokeStyle='#c883a0'; ctx.beginPath(); ctx.moveTo(310,1144); ctx.lineTo(770,1144); ctx.stroke();
     centeredBlock(description,1365,790,330,46,'normal','Georgia, serif','#edc4cf');
     text('Find your result at',1650,'italic 39px Georgia, serif','#edc4cf');
-    text('after-the-last-page.pages.dev',1715,'bold 32px system-ui, sans-serif','#ffa5c0');
+    text('afterlastpage.com',1715,'bold 32px system-ui, sans-serif','#ffa5c0');
     return canvas;
   }
   async function download(button, data) {

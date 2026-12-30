@@ -1,6 +1,6 @@
 /* Share only public URLs; never share admin keys, reading-room data or tracking parameters. */
 (()=>{
- const base='https://after-the-last-page.pages.dev';
+ const base='https://afterlastpage.com';
  const path=location.pathname.replace(/\.html$/,'').replace(/\/$/,'')||'/';
  const privatePage=/^\/(?:moderate|curation|editor-studio|room|entry)(?:\/|$)/.test(path)||(!['/search','/author'].includes(path)&&document.querySelector('meta[name="robots"][content*="noindex"]'));
  if(privatePage)return;
