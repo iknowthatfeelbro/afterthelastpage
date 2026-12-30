@@ -7,7 +7,8 @@
 .site-header .header-account-trigger{list-style:none;padding:5px 10px 5px 5px}
 .site-header .header-account-trigger::-webkit-details-marker{display:none}
 .site-header .header-account-avatar{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:50%;background:#fff2;color:white;font-size:.8rem;font-weight:800}
-.site-header .header-account-name{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+.site-header .header-account-details{min-width:0;max-width:100%}
+.site-header .header-account-name{min-width:0;max-width:200px;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .site-header .header-account-chevron{font-size:.75rem}
 .site-header .header-account-menu{position:absolute;right:0;top:calc(100% + 8px);width:min(230px,calc(100vw - 32px));z-index:75;background:var(--panel,#fff);border:1px solid var(--line,#e4d9df);border-radius:12px;box-shadow:0 12px 30px #0003;padding:8px;color:var(--ink,#211e29)}
 .site-header .header-account-details:not([open]) .header-account-menu{display:none}
