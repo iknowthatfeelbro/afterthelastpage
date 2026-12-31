@@ -7,9 +7,9 @@ const hex=bytes=>Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'
 const asBytes=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
 export const validInput=p=>typeof p==='string'&&p.length>0&&p.length<=256&&encoder.encode(p.normalize('NFC')).length<=512;
 export function passwordProblem(p,user=''){
- if(!validInput(p)||Array.from(p.normalize('NFC')).length<15||Array.from(p.normalize('NFC')).length>128)return 'Use a password with 15–128 characters. A few unrelated words work well.';
+ if(!validInput(p)||Array.from(p.normalize('NFC')).length<8||Array.from(p.normalize('NFC')).length>128)return 'Use a password with 8–128 characters. A few unrelated words work well.';
  const n=p.normalize('NFC').toLowerCase().trim();
- const bad=['passwordpassword','password123456789','123456789012345','qwertyuiopasdfgh','letmeinletmein','iloveyouiloveyou','adminadminadmin','booktokbooktokbooktok'];
+ const bad=['password','password1','password123','12345678','123456789','1234567890','abcdefgh','qwertyui','qwerty123','qwerty1234','iloveyou','letmein1','admin123','booktok1','11111111','00000000','1234abcd','passwordpassword','password123456789','123456789012345','qwertyuiopasdfgh','letmeinletmein','iloveyouiloveyou','adminadminadmin','booktokbooktokbooktok'];
  if(!n||bad.includes(n)||/^(.{1,4})\1{3,}$/.test(n)||n===user||n===user.repeat(2)||n===user.repeat(3))return 'Choose a less predictable password.';
  return '';
 }

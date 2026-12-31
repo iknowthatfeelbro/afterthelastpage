@@ -18,7 +18,7 @@ export async function onRequest(context) {
   if(context.request.method==='GET'&&response.ok&&response.headers.get('Content-Type')?.includes('text/html')){
     return new HTMLRewriter().on('script[src]',{element(element){
       const src=element.getAttribute('src')||'';
-      if(!/^(?:https?:)?\/\//i.test(src)&&/(?:^|\/)brand\.js(?:\?|$)/.test(src))element.setAttribute('src','/brand.js?v=header-account-1');
+      if(!/^(?:https?:)?\/\//i.test(src)&&/(?:^|\/)brand\.js(?:\?|$)/.test(src))element.setAttribute('src','/brand.js?v=nav-2');
     }}).transform(response);
   }
   return response;

@@ -125,7 +125,7 @@ export async function onRequest({request,env}){
    const account=await byUser(env,user);
    if(action==='login'){
     const supplied=body.password??body.key;
-    if(!await verifyLogin(env,account,supplied))return error('Incorrect username or password.',401);
+    if(!await verifyLogin(env,account,supplied))return error('Incorrect username or password. Please try again.',401);
     return session(env,account);
    }
    const supplied=normalize(body.key);

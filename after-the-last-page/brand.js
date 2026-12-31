@@ -153,10 +153,25 @@
    }catch(e){message.textContent=e.message||'Unable to sign out. Please try again.';signout.disabled=false;busy=false;}
   });
   // Load a small standalone stylesheet; the shared brand script covers static and dynamic pages.
-  if(!document.querySelector('link[href^="/header-account.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/header-account.css?v=1';document.head.append(css);}
+  if(!document.querySelector('link[href^="/header-account.css"]')){const css=document.createElement('link');css.rel='stylesheet';css.href='/header-account.css?v=nav-2';document.head.append(css);}
   refreshHeader();
  }
+
+ // Promote the storefront into the main navigation and the mobile quick-access dock.
+ function promoteShop(){
+  const nav=document.getElementById('site-nav');
+  if(nav){
+   const more=nav.querySelector('.nav-more>div'),shop=more?.querySelector('a[href="/shop.html"],a[href="/shop"]'),today=nav.querySelector(':scope > a[href="/daily.html"],:scope > a[href="/daily"]');
+   if(shop){if(today){today.replaceWith(shop);more.prepend(today);}else nav.insertBefore(shop,nav.querySelector('.nav-more'));}
+  }
+  const dock=document.querySelector('.mobile-dock');
+  if(dock&&!dock.querySelector('a[href="/shop.html"],a[href="/shop"]')){
+   const replaced=dock.querySelector('a[href="/match.html"],a[href="/match"]');
+   if(replaced){const shop=document.createElement('a'),icon=document.createElement('span');shop.href='/shop.html';icon.setAttribute('aria-hidden','true');icon.textContent='🛍';shop.append(icon,document.createTextNode('Shop'));if(/^\/shop(?:\.html)?\/?$/.test(location.pathname))shop.setAttribute('aria-current','page');replaced.replaceWith(shop);}
+  }
+ }
  function init(){
+  promoteShop();
   mountAccountHeader();
   update();document.getElementById('theme-toggle')?.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('atlp-theme',root.dataset.theme);}catch{}update();});
   const menu=document.getElementById('nav-toggle'),nav=document.getElementById('site-nav');
