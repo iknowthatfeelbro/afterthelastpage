@@ -34,3 +34,6 @@
 .daily-explore .candle-spotlight-compact #home-candle-line{font-size:.79rem}
 .daily-explore .candle-spotlight-compact .candle-all-link{padding:5px 12px}
 @media(max-width:360px){.daily-explore .candle-spotlight-compact .candle-spotlight-link{grid-template-columns:104px minmax(0,1fr)}.daily-explore .candle-spotlight-compact .candle-spotlight-link img{width:104px;height:140px}}
+
+#bookmarks .bookmark-description,#bookmarks .bookmark-meta{font-size:.82rem;line-height:1.45;margin:0;color:var(--muted)}
+#bookmarks .merch-image img{object-fit:cover}
