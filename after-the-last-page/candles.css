@@ -23,3 +23,14 @@
 @media(max-width:880px){#candles .merch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.home-candle-spotlight{min-height:0}.candle-spotlight-link{grid-template-columns:minmax(0,42%) minmax(0,58%)}.candle-spotlight-link img{min-height:145px;max-height:230px;aspect-ratio:1;object-fit:cover}.candle-spotlight-copy{padding:12px;gap:5px}.candle-spotlight-copy strong{font-size:1.3rem}.candle-all-link{padding:6px 12px}}
 @media(max-width:620px){#candles .merch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#candles .candle-description{font-size:.78rem}#candles .candle-tag{font-size:.8rem}}
+
+/* Keep merchandising secondary to book discovery: a compact sidebar feature. */
+.daily-explore .candle-spotlight-compact{border-radius:10px;border:1px solid #624734}
+.daily-explore .candle-spotlight-compact .candle-spotlight-link{grid-template-columns:122px minmax(0,1fr)}
+.daily-explore .candle-spotlight-compact .candle-spotlight-link img{width:122px;height:142px;max-height:none;min-height:0;aspect-ratio:auto;object-fit:cover}
+.daily-explore .candle-spotlight-compact .candle-spotlight-copy{padding:11px 12px;gap:4px}
+.daily-explore .candle-spotlight-compact .candle-spotlight-copy strong{font-size:1.25rem}
+.daily-explore .candle-spotlight-compact .candle-spotlight-kicker{font-size:.65rem}
+.daily-explore .candle-spotlight-compact #home-candle-line{font-size:.79rem}
+.daily-explore .candle-spotlight-compact .candle-all-link{padding:5px 12px}
+@media(max-width:360px){.daily-explore .candle-spotlight-compact .candle-spotlight-link{grid-template-columns:104px minmax(0,1fr)}.daily-explore .candle-spotlight-compact .candle-spotlight-link img{width:104px;height:140px}}
