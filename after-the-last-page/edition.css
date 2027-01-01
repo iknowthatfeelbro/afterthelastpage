@@ -525,6 +525,7 @@ h3,.card h3,.card-body h3{font-size:1.07rem;line-height:1.32;letter-spacing:-.01
 .daily-home .social-hero h1{font-size:clamp(1.95rem,3vw,2.55rem)}
 .daily-home .social-hero .home-search{margin:13px 0 4px}
 .daily-home .social-hero-photo{min-height:215px;max-height:245px;object-position:center 53%}
+@media(min-width:761px){.daily-home .social-hero-photo{height:0;min-height:100%;max-height:none;align-self:stretch;object-fit:cover}}
 .daily-home .hero-browse{min-height:34px;padding:3px 0}
 .daily-home .radar-shelf{padding:25px 0 10px}
 .daily-home .radar-rail{gap:clamp(12px,2vw,23px)}
