@@ -10,6 +10,7 @@
   let route=path==='/'||path==='/index'?'/':path;
   if(canonical){try{const u=new URL(canonical);if(u.origin===base)route=u.pathname;}catch{}}
   const url=new URL(route,base);const source=new URLSearchParams(location.search);
+  if(path==='/creators'&&/^[a-z0-9][a-z0-9-]{1,39}$/.test(source.get('by')||''))url.searchParams.set('by',source.get('by'));
   if(path==='/books'){
    const genre=document.querySelector('#genres [aria-pressed="true"]')?.dataset.genre;
    for(const [key,value] of [['genre',genre==='All'?'':genre],['trope',get('trope')?.value],['heat',get('heat')?.value],['q',get('search')?.value.trim()]])if(value)url.searchParams.set(key,value.slice(0,150));

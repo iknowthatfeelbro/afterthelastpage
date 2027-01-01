@@ -156,6 +156,7 @@ function start(i) {
 function showHubResult(winner, shared = false) {
   const {label, outcomes} = lineup[active];
   const [name, copy] = outcomes[winner];
+  if(!shared)window.saveReaderQuiz?.(quizIds[active],label+' · '+name);
   selectedOutcome = winner;
   play.hidden = false;
   play.innerHTML = `<div class="hub-result">${art(active, winner)}<div><p class="kicker">${shared ? 'Shared result' : 'Your result'} / ${label}</p><h2 tabindex="-1">${name}</h2><p>${copy}</p><div class="actions"><button class="pill primary" data-retry type="button">${shared ? 'Take this quiz' : 'Retake quiz'}</button><a class="pill secondary" href="/books.html#shelf">Explore the spice shelf</a></div>${resultShare.controls}<button type="button" class="hub-close" data-close>Back to all quizzes</button></div></div>`;

@@ -5,7 +5,7 @@ const text=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
 const slug=v=>typeof v==='string'&&/^[a-z0-9][a-z0-9-]{0,95}$/.test(v);
 const iso=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
 export const listKeys=[room,follows,match,challenge];
-const allowed=key=>listKeys.includes(key)||key==='atlp-reader-nickname'||/^atlp-month-goal:(?:20\d{2})-(?:0[1-9]|1[0-2])$/.test(key);
+const allowed=key=>listKeys.includes(key)||/^atlp-(?:character|year-goal-20[0-9]{2}|quiz-(?:[a-z0-9-]{1,64}))$/.test(key)||key==='atlp-reader-nickname'||/^atlp-month-goal:(?:20\d{2})-(?:0[1-9]|1[0-2])$/.test(key);
 const idOf=(key,item)=>key===challenge?String(item):item.id;
 function item(key,x){
  if(key===challenge){if(Number.isInteger(x)&&x>=0&&x<9)return x;throw Error('Invalid challenge.');}
@@ -45,7 +45,13 @@ export function applyChanges(state,changes,mergeOnly=false){
   }else if(!mergeOnly||!(key in data)){
    const v=op.value;
    if(v===null){if(!mergeOnly)delete data[key];continue;}
-   if(key==='atlp-reader-nickname')data[key]=text(v,40);
+   if(key.startsWith('atlp-quiz-')||key==='atlp-character'){
+    if(typeof v!=='string'||v.length>130||/[<>]/.test(v))throw Error('Invalid profile entry.');
+    data[key]=text(v,130);
+   }else if(key.startsWith('atlp-year-goal-')){
+    if(typeof v!=='string'||!/^[1-9]\d{0,2}$/.test(v))throw Error('Invalid yearly goal.');
+    data[key]=v;
+   }else if(key==='atlp-reader-nickname')data[key]=text(v,40);
    else if(typeof v==='string'&&/^(?:[1-9]|[1-9]\d|100)$/.test(v))data[key]=v;
    else throw Error('Invalid monthly goal.');
   }

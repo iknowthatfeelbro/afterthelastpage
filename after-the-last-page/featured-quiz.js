@@ -26,6 +26,7 @@ function showQuestion() {
 let twin;
 function showResult(winner = Object.keys(scores).sort((a,b) => scores[b]-scores[a] || (lastPick[b] ?? -1)-(lastPick[a] ?? -1))[0]) {
   twin = winner;
+  if(!arguments.length)window.saveReaderQuiz?.('twin','BookTok twin · '+people[winner].name);
   const p = people[winner];
   const book = books.find(b => b.id === p.book);
   quiz.innerHTML = `<p class="kicker">BOOKTOK TWIN RESULT</p><h3 tabindex="-1" id="quiz-heading">${p.name}</h3><p>${p.bio}</p><p>Meet her in <i>${book.title}</i>.</p><div class="result-actions"><a class="pill primary" href="/books/${book.id}.html">See her book</a><button class="pill secondary" id="retry" type="button">Take the quiz</button></div>${resultShare.controls}`;

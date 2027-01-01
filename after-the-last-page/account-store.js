@@ -1,7 +1,7 @@
 /* Guest data remains in localStorage. Authenticated reading data is kept in memory and synced to D1. */
 (()=>{
  const lists=['atlp-room-v1','atlp-follows','atlp-match-v1','atlp-challenge-v1'];
- const valid=k=>lists.includes(k)||k==='atlp-reader-nickname'||/^atlp-month-goal:\d{4}-\d{2}$/.test(k);
+ const valid=k=>lists.includes(k)||/^atlp-(?:character|year-goal-20[0-9]{2}|quiz-(?:[a-z0-9-]{1,64}))$/.test(k)||k==='atlp-reader-nickname'||/^atlp-month-goal:\d{4}-\d{2}$/.test(k);
  const id=(k,x)=>k==='atlp-challenge-v1'?String(x):x.id;
  let mode='loading',account=null,server={},revision=-1,pending=[],running=null,problem='',retryTimer=null,refreshing=false;
  const event=()=>document.dispatchEvent(new Event('atlp-account-change'));

@@ -75,6 +75,7 @@
   const id=target.dataset.coverBook,isbn=editions[id];if(!isbn)return;
   const library={url:coverHref(isbn),page:'https://openlibrary.org/isbn/'+isbn,credit:'Open Library'};
   const sources=publisherCovers[id]?[publisherCovers[id],library]:[library];
+  if(["alchemised", "ashes-star-cursed", "bonds-hercules", "bride", "bridge-kingdom", "butcher", "caught", "charlie", "court", "divine-rivals", "fate-inked-blood", "frost-starlight", "gothikana", "hate", "hating", "heated", "hypothesis", "ice", "iron-flame", "lights", "long-game", "mate", "mist-fury", "one-dark-window", "onyx-storm", "serpent", "seven-year-slip", "shield", "silver-flames", "splintered-harmony", "the-coven", "two-twisted-crowns", "wing", "wings-ruin", "zodiac"].includes(id))sources.unshift({...sources[0],url:'/assets/preview/'+id+'.webp'});
   function attempt(n){
    if(!target.isConnected||n>=sources.length)return;
    const source=sources[n],img=document.createElement('img');
@@ -98,7 +99,7 @@
      if(caption){const a=document.createElement('a');a.href=source.page;a.textContent='Edition cover via '+source.credit;caption.replaceChildren(a);}
     }
    },{once:true});
-   timer=setTimeout(failure,5000);
+   timer=setTimeout(failure,12000);
    target.append(img);img.src=source.url;
   }
   attempt(0);
@@ -164,9 +165,21 @@
    const more=nav.querySelector('.nav-more>div'),shop=more?.querySelector('a[href="/shop.html"],a[href="/shop"]'),today=nav.querySelector(':scope > a[href="/daily.html"],:scope > a[href="/daily"]');
    if(shop){if(today){today.replaceWith(shop);more.prepend(today);}else nav.insertBefore(shop,nav.querySelector('.nav-more'));}
   }
+  if(nav){
+   const extra=nav.querySelector('.nav-more'),menu=extra?.querySelector('div');
+   if(menu){
+    const pick=slug=>nav.querySelector('a[href="/'+slug+'"],a[href="/'+slug+'.html"]');
+    pick('whats-new')?.remove();
+    for(const slug of ['club','events','authors','series','watch','videos']){const a=pick(slug);if(a)menu.append(a)}
+    for(const slug of ['books','match','quizzes','news','editorial','shop','room']){const a=pick(slug);if(a)nav.insertBefore(a,extra)}
+    for(const [slug,title] of [['contributors','Contribute'],['valentines','Valentine’s gifts']]){
+     if(!pick(slug)){const a=document.createElement('a');a.href='/'+slug;a.textContent=title;menu.prepend(a)}
+    }
+   }
+  }
   const dock=document.querySelector('.mobile-dock');
   if(dock&&!dock.querySelector('a[href="/shop.html"],a[href="/shop"]')){
-   const replaced=dock.querySelector('a[href="/match.html"],a[href="/match"]');
+   const replaced=dock.querySelector('a[href="/daily.html"],a[href="/daily"]');
    if(replaced){const shop=document.createElement('a'),icon=document.createElement('span');shop.href='/shop.html';icon.setAttribute('aria-hidden','true');icon.textContent='🛍';shop.append(icon,document.createTextNode('Shop'));if(/^\/shop(?:\.html)?\/?$/.test(location.pathname))shop.setAttribute('aria-current','page');replaced.replaceWith(shop);}
   }
  }

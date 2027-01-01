@@ -12,10 +12,10 @@ const resultShare = (() => {
     url.searchParams.set('result', token);
     url.hash = anchor;
     const slot = button.closest('[data-sharing]').querySelector('[data-share-feedback]');
-    if(navigator.share){try{await navigator.share({title:'My After the Last Page quiz result',url:url.href});slot.textContent='';return;}catch(e){if(e.name==='AbortError')return;}}
+    if(navigator.share){try{await navigator.share({title:'My After the Last Page quiz result',url:url.href});window.atlpEvent?.('share',{content_type:'quiz_result'});slot.textContent='';return;}catch(e){if(e.name==='AbortError')return;}}
     try {
       await navigator.clipboard.writeText(url.href);
-      slot.textContent = 'Result link copied.';
+      window.atlpEvent?.('share',{content_type:'quiz_result',method:'copy'});slot.textContent = 'Result link copied.';
     } catch {
       slot.textContent = '';
       const label = document.createElement('label');
@@ -119,7 +119,7 @@ const resultShare = (() => {
       const filename='after-the-last-page-' + data.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '.png';
       if(button.dataset.nativeCard==='true' && typeof File!=='undefined' && navigator.canShare && navigator.share){
         const file=new File([blob],filename,{type:'image/png'});
-        if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:data.label});slot.textContent='';return;}catch(e){if(e.name==='AbortError'){slot.textContent='Share cancelled.';return;}}}
+        if(navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:data.label});window.atlpEvent?.('share',{content_type:'quiz_result'});slot.textContent='';return;}catch(e){if(e.name==='AbortError'){slot.textContent='Share cancelled.';return;}}}
       }
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -128,7 +128,7 @@ const resultShare = (() => {
       document.body.append(link);
       link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      slot.textContent = 'Story card ready. Share the downloaded PNG on your favorite app.';
+      window.atlpEvent?.('card_download');slot.textContent = 'Story card ready. Share the downloaded PNG on your favorite app.';
     } catch {
       slot.textContent = 'Could not create the image in this browser. You can still copy the result link.';
     } finally {

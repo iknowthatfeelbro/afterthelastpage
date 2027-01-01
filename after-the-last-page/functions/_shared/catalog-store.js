@@ -28,6 +28,13 @@ export function validateEntry(p){
  const meta={source:secureUrl(p.source,kind==='article'&&p.category==='Editorial'||status!=='published'),imageAlt:text(p.imageAlt??'',200),imageCredit:text(p.imageCredit??'',200)};
  if(kind==='book'){meta.genre=enums(p.genre,genres,'genre');meta.tags=Array.isArray(p.tags)?[...new Set(p.tags.map(x=>text(x,40,1)))].slice(0,12):[];meta.spice=p.spice===null||p.spice===''?null:Number(p.spice);if(meta.spice!==null&&(!Number.isInteger(meta.spice)||meta.spice<1||meta.spice>5))throw Error('Spice must be 1–5 or unrated.');meta.series=text(p.series??'',100);}
  if(kind==='release'){meta.genre=enums(p.genre,genres,'genre');meta.precision=enums(p.precision,['day','month','unknown'],'date precision');meta.date=validateDate(p.releaseDate,meta.precision);meta.releaseStatus=enums(p.releaseStatus,statuses,'release status');meta.edition=text(p.edition??'',90);meta.series=text(p.series??'',100);if(meta.releaseStatus==='Unverified / speculation'&&meta.precision!=='unknown')throw Error('Unverified release dates belong on the undated watchlist.');}
+ if(kind==='article'&&p.contributor){
+  const handle=text(p.contributor,41);
+  if(!/^[a-z0-9][a-z0-9-]{1,39}$/.test(handle))throw Error('Use a short lowercase contributor handle.');
+  const portrait=text(p.portrait??'',160);
+  if(portrait&&!/^\/assets\/[a-z0-9_-]+\.(?:webp|jpe?g|png)$/i.test(portrait))throw Error('Use a local portrait in /assets/.');
+  Object.assign(meta,{contributor:handle,portrait,bio:text(p.bio??'',500),social:secureUrl(p.social,true),picks:text(p.picks??'',800)});
+ }
  if(kind==='article'){meta.category=enums(p.category,categories,'article category');meta.releaseStatus=enums(p.releaseStatus,statuses,'article status');meta.relatedAuthor=text(p.relatedAuthor??'',120);const video=secureUrl(p.video??'',true);if(video){const u=new URL(video),id=u.hostname==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)?u.searchParams.get('v')||u.pathname.match(/^\/shorts\/([\w-]{11})$/)?.[1]:null;if(!id||!/^[-\w]{11}$/.test(id))throw Error('Use a public YouTube watch, Shorts, or youtu.be link.');meta.videoId=id;}}
  let publishAt=now();if(p.publishAt){if(!Number.isFinite(Date.parse(p.publishAt)))throw Error('Invalid publishing date.');publishAt=new Date(p.publishAt).toISOString();}
  let image=null;
