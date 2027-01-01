@@ -1,4 +1,4 @@
-/* Public discovery: date-aware briefing, event filters, calendar downloads and opt-in video embeds. */
+/* Public discovery: date-aware briefing, event filters, calendar downloads and local shorts. */
 (()=>{
  const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
  const link=(title,url,external=false)=>{const a=el('a',title);a.href=url;if(external){a.target='_blank';a.rel='noopener noreferrer';}return a;};
@@ -11,7 +11,7 @@
  const originals=[original,
  {id:'midnight-original',title:'Planning an ACOTAR midnight release',creator:'After the Last Page',summary:'January 11 release parties are listed by bookstores. Check local event timing, ticket requirements and book pickup details on our linked calendar.',url:'/events.html',kind:'original',media:'/assets/midnight-guide.mp4',captions:'/assets/midnight-guide.vtt'},
  {id:'yarros-original',title:'What to read after Fourth Wing',creator:'After the Last Page',summary:'The Empyrean begins with Fourth Wing, Iron Flame and Onyx Storm. Rebecca Yarros also wrote Flight & Glory and the Renegades trilogy; our author guide lists their order.',url:'/authors/rebecca-yarros.html#backlist',kind:'original',media:'/assets/yarros-guide.mp4',captions:'/assets/yarros-guide.vtt'}];
- let clips=[...originals],current=original,history=[],remaining=[];
+ let current=original,history=[];
  function createEvent(v){
   const row=el('article',undefined,'event-row');row.id=v.id;Object.assign(row.dataset,{eventCard:'',eventId:v.id,kind:v.kind,start:v.start,end:v.end});
   const date=el('div',undefined,'event-date');date.append(el('time',range(v)));date.firstChild.dateTime=v.start;
@@ -41,20 +41,30 @@
    for(const item of others){const row=link('',item.href);row.append(el('span',item.category,'event-type'),el('strong',item.title));list.append(row);}
   }
  }
- function playable(){const kind=$('clip-filter')?.value||'all';return clips.filter(v=>kind==='all'||v.kind===kind);}
- function showClip(v){const player=$('clip-player');if(!player)return;current=v;player.replaceChildren();const source=$('clip-source');if(!v){$('clip-title').textContent='No reviewed BookTok videos yet';$('clip-credit').textContent='';$('clip-description').textContent='Check back for curated creator posts, or select our original videos.';source.hidden=true;player.append(el('p','No video selected.'));return;}
-  $('clip-title').textContent=v.title;$('clip-credit').textContent=v.creator+(v.kind==='original'?' · Original short':' · TikTok creator');$('clip-description').textContent=v.summary;source.hidden=false;source.href=v.url;source.textContent=v.kind==='original'?'Read the related guide ↗':'Open original TikTok ↗';source.target=v.kind==='original'?'_self':'_blank';source.rel='noopener noreferrer';
-  if(v.kind==='original'){const video=el('video');video.controls=true;video.playsInline=true;video.preload='none';if(v.poster)video.poster=v.poster;const s=el('source');s.src=v.media;s.type='video/mp4';const track=el('track');track.src=v.captions;track.kind='captions';track.srclang='en';track.label='English';track.default=true;video.append(s,track);player.append(video);}
-  else{const b=el('button','Load TikTok video','pill primary');b.type='button';const note=el('p','Connects to TikTok. Their external privacy and content controls apply.','notes');b.onclick=()=>{const iframe=el('iframe');iframe.title=v.title+' — TikTok video';iframe.src='https://www.tiktok.com/player/v1/'+v.videoId+'?autoplay=0&loop=0&rel=0';iframe.allow='fullscreen; encrypted-media';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);$('clip-status').textContent='If this video does not play, use the creator link or shuffle to another.';};player.append(b,note);}
-  $('clip-status').textContent='';
+ function showClip(v){
+  const player=$('clip-player'),source=$('clip-source');
+  current=v;
+  $('clip-title').textContent=v.title;
+  $('clip-credit').textContent=v.creator+' · Original short';
+  $('clip-description').textContent=v.summary;
+  source.href=v.url;
+  const video=el('video');video.controls=true;video.playsInline=true;video.preload='none';video.setAttribute('aria-label',v.title);
+  if(v.poster)video.poster=v.poster;
+  const s=el('source');s.src=v.media;s.type='video/mp4';
+  const track=el('track');track.src=v.captions;track.kind='captions';track.srclang='en';track.label='English';track.default=true;
+  video.append(s,track);player.replaceChildren(video);
+  $('clip-inventory').textContent='Short '+(originals.indexOf(v)+1)+' of '+originals.length;
+  $('shuffle-prev').disabled=!history.length;
  }
- function nextClip(){const pool=playable();if(!pool.length){showClip(null);return;}remaining=remaining.filter(id=>pool.some(v=>v.id===id)&&id!==current?.id);if(!remaining.length)remaining=pool.filter(v=>v.id!==current?.id).map(v=>v.id);if(!remaining.length){if(!current||!pool.some(v=>v.id===current.id))showClip(pool[0]);else $('clip-status').textContent='This is the only approved video in this filter.';return;}const index=Math.floor(Math.random()*remaining.length),id=remaining.splice(index,1)[0];if(current&&pool.some(v=>v.id===current.id))history.push(current.id);if(history.length>80)history.shift();showClip(pool.find(v=>v.id===id));}
- function refreshClipControls(){if(!$('clip-player'))return;const pool=playable();$('clip-inventory').textContent=clips.filter(v=>v.kind==='tiktok').length+' reviewed BookTok videos · '+originals.length+' original shorts';$('shuffle-next').disabled=pool.length<2&&pool.some(v=>v.id===current?.id)||!pool.length;$('shuffle-prev').disabled=!history.some(id=>pool.some(p=>p.id===id));}
  function init(){
   if($('event-list')){const linked=items.find(v=>location.hash.slice(1)===v.id);if(linked&&linked.end<today())$('event-when').value='all';const form=$('event-filters');form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',renderEvents);form.addEventListener('change',renderEvents);$('event-list').addEventListener('click',e=>{const b=e.target.closest('[data-calendar]');if(b){const v=items.find(x=>x.id===b.dataset.calendar);if(v)downloadEvent(v);}});}
   renderEvents();renderBrief();
-  if($('clip-player')){$('shuffle-next').onclick=()=>{nextClip();refreshClipControls();};$('shuffle-prev').onclick=()=>{const pool=playable();while(history.length){const id=history.pop();const v=pool.find(p=>p.id===id);if(v){showClip(v);break;}}refreshClipControls();};$('clip-filter').onchange=()=>{remaining=[];history=[];const pool=playable();if(!pool.some(v=>v.id===current?.id))showClip(pool.length?pool[Math.floor(Math.random()*pool.length)]:null);refreshClipControls();};refreshClipControls();}
-  if($('event-list')||$('home-events')||$('clip-player'))fetch('/api/curation',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{const more=(data.events||[]).filter(v=>v.id&&validURL(v.url)&&v.start&&v.end);items=[...items,...more];renderEvents();if(location.hash&&$('event-list'))document.getElementById(location.hash.slice(1))?.scrollIntoView();clips=[...originals,...(data.clips||[]).filter(v=>/^\d{15,22}$/.test(v.videoId)&&validURL(v.url)).map(v=>({...v,kind:'tiktok'}))];if($('clip-player')){$('clip-inventory').textContent='';if(clips.length>1&&$('clip-filter').value==='all'){remaining=clips.map(v=>v.id);nextClip();}refreshClipControls();}}).catch(()=>{if($('clip-player'))$('clip-status').textContent='Curated video list is unavailable. Our original short is still here.';});
+  if($('clip-player')){
+   showClip(original);
+   $('shuffle-next').onclick=()=>{history.push(current);if(history.length>80)history.shift();showClip(originals[(originals.indexOf(current)+1)%originals.length]);};
+   $('shuffle-prev').onclick=()=>{if(history.length)showClip(history.pop());};
+  }
+  if($('event-list')||$('home-events'))fetch('/api/curation',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{const more=(data.events||[]).filter(v=>v.id&&validURL(v.url)&&v.start&&v.end);items=[...items,...more];renderEvents();if(location.hash&&$('event-list'))document.getElementById(location.hash.slice(1))?.scrollIntoView();}).catch(()=>{});
  }
  document.addEventListener('atlp-catalog',renderBrief);document.addEventListener('DOMContentLoaded',init);
 })();
