@@ -1,6 +1,6 @@
 import {publicList} from './_shared/catalog-store.js';
 import {staticArticles} from './_shared/feed-data.js';
-const BASE='https://after-the-last-page.pages.dev';
+const BASE='https://afterlastpage.com';
 const esc=v=>String(v??'').replace(/[^\x09\x0A\x0D\x20-\uD7FF\uE000-\uFFFD\u{10000}-\u{10FFFF}]/gu,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 export function renderFeed(entries=[]){
  const list=[...staticArticles,...entries.filter(x=>x.kind==='article').map(x=>({title:x.title,summary:x.summary,category:x.category,status:x.releaseStatus,date:x.publishAt,path:'/read/'+encodeURIComponent(x.id)}))]

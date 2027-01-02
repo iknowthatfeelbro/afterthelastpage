@@ -49,8 +49,6 @@
   if(mode==='review')root.append(scoreSummary(data.totals));
   const form=node('form',undefined,'panel community-form');
   const nickname=makeInput('Nickname (optional)','text','nickname',40,'Anonymous reader');
-  try{nickname.querySelector('input').value=(window.ATLPStorage||localStorage).getItem('atlp-reader-nickname')||'';}catch{}
-  document.addEventListener('atlp-account-change',()=>{const input=nickname.querySelector('input');if(input.isConnected&&!input.value)try{input.value=(window.ATLPStorage||localStorage).getItem('atlp-reader-nickname')||'';}catch{}});
   form.append(node('h3',reply?'Write a reply':scope==='club:feedback'?'Suggest an improvement':modes[mode]?.[0]||'Join the conversation'),nickname);
   if(mode==='review'){
    form.append(node('p','Choose ratings for a review, or leave them all blank to write a comment.','notes'));
@@ -61,12 +59,34 @@
   const textLabel=node('label',undefined,'form-field'),text=node('textarea');text.name='body';text.required=true;text.maxLength=1800;text.minLength=12;text.rows=5;text.placeholder=scope==='club:feedback'?'What should we add, change or fix?':reply?'Reply to this reader.':modes[mode]?.[1]||'What do you think?';textLabel.append(node('span','Your thoughts'),text);form.append(textLabel);
   const spoiler=node('label',undefined,'check-field'),checkbox=node('input');checkbox.type='checkbox';checkbox.name='spoiler';spoiler.append(checkbox,node('span','Contains plot spoilers'));form.append(spoiler);
   const honeypot=makeInput('Leave blank','text','website',100,'');honeypot.hidden=true;honeypot.querySelector('input').tabIndex=-1;honeypot.querySelector('input').autocomplete='off';form.append(honeypot);
-  const policy=node('p','Do not post private details, links, or explicit excerpts. Submissions are moderated before publication. ','notes');const rules=node('a','Community guidelines ↗');rules.href='/community-policy.html';policy.append(rules);form.append(policy);
+  const policy=node('p','Keep private details, links and explicit excerpts out of posts. ','notes');const rules=node('a','Community guidelines ↗');rules.href='/community-policy.html';policy.append(rules);form.append(policy);
   const submit=button('Submit for review',true);submit.type='submit';const status=node('p','', 'notes');status.setAttribute('role','status');form.append(submit,status);
-  form.addEventListener('submit',async e=>{e.preventDefault();const values=new FormData(form);const value=x=>values.get(x)?Number(values.get(x)):null;submit.disabled=true;status.textContent='Submitting…';try{const result=await post({action:'post',scope,nickname:values.get('nickname')||'',body:values.get('body'),spoiler:checkbox.checked,rating:value('rating'),spice:value('spice'),emotion:value('emotion'),appeal:value('appeal'),website:values.get('website')||''});status.textContent=result.message||'Submitted for moderation.';form.reset();}catch(err){status.textContent=err.message||'Could not submit.';}finally{submit.disabled=false;}});
+  const identity=node('p',undefined,'post-as'),login=node('a','Sign in to comment instantly →');
+  login.href='/account';form.insertBefore(identity,nickname);
+  let reader=null;
+  function update(){
+   const acc=window.ATLPAccount;
+   reader=mode==='confession'?null:acc?.current;
+   nickname.hidden=!!reader;nickname.querySelector('input').disabled=!!reader;
+   const instant=reader&&(mode==='comment'||(mode==='review'&&!form.elements.rating?.value));
+   identity.textContent=reader?'Posting publicly as @'+reader.username+(instant?' · Posts immediately':' · Reviewed before posting'):mode==='confession'?'Confessions use a guest nickname and are reviewed.':'Guest posts go to review. ';
+   if(!reader&&['comment','review'].includes(mode))identity.append(login);
+   submit.textContent=instant?(reply?'Post reply':'Post comment'):'Submit for review';
+  }
+  document.addEventListener('atlp-account-change',update);form.addEventListener('change',update);update();
+  form.addEventListener('submit',async e=>{e.preventDefault();const values=new FormData(form);const value=x=>values.get(x)?Number(values.get(x)):null;submit.disabled=true;status.textContent='Submitting…';try{const result=await post({action:'post',scope,readerId:reader?.id||null,nickname:values.get('nickname')||'',body:values.get('body'),spoiler:checkbox.checked,rating:value('rating'),spice:value('spice'),emotion:value('emotion'),appeal:value('appeal'),website:values.get('website')||''});status.textContent=result.message||'Submitted for moderation.';form.reset();update();
+   if(result.live){
+    try{
+     const fresh=await get({scope});
+     list.replaceChildren(list.firstElementChild);
+     fresh.posts.forEach(p=>list.append(renderPost(p,scope)));
+     if(reply){const b=root.parentElement.querySelector('[aria-expanded]');if(b)b.textContent='Replies ('+fresh.posts.length+')'}
+    }catch{status.textContent+=' Refresh to see the discussion.'}
+   }
+  }catch(err){status.textContent=err.message||'Could not submit.';}finally{submit.disabled=false;}});
   root.append(form);
-  const list=node('section',undefined,'reader-list');list.append(node('h3',reply?'Approved replies':mode==='review'?'Reader reviews & comments':'Reader comments'));
-  if(!data.posts?.length)list.append(node('p','No approved posts yet. Start the conversation.','notes'));
+  const list=node('section',undefined,'reader-list');list.append(node('h3',reply?'Replies':mode==='review'?'Reader reviews & comments':'Reader comments'));
+  if(!data.posts?.length)list.append(node('p','No posts yet. Start the conversation.','notes'));
   else data.posts.forEach(p=>list.append(renderPost(p,scope)));
   root.append(list);
  }

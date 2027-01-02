@@ -1,0 +1,20 @@
+.community-form [hidden]{display:none!important}
+.post-as{padding:.72rem .85rem;background:color-mix(in srgb,var(--pink) 13%,transparent);border-radius:12px;font-size:.93rem;overflow-wrap:anywhere}
+.post-as a{display:inline-block;font-weight:700}
+.community-form textarea,.community-form input,.community-form select{font-size:16px;max-width:100%;scroll-margin-bottom:100px}
+.reader-post,.reader-post-meta,.reader-list,.reply-thread,.community-form{min-width:0;overflow-wrap:anywhere}
+.reader-post-meta{flex-wrap:wrap}
+#site-nav>a[href="/contributors"]{color:var(--pink)}
+@media(max-width:760px){
+ .creator-landing .cards{display:grid;grid-template-columns:1fr}
+ .creator-landing .creator-hero{padding:22px;border-radius:16px}
+ .creator-landing .creator-hero .pill,.creator-contact .pill,.community-form button[type=submit]{width:100%;min-height:46px;justify-content:center}
+ .creator-landing .detail-section{margin-block:1.2rem}
+ .community-form{padding:14px}.community-form textarea{min-height:118px}
+ .community-form .rating-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .community-form .form-field{min-width:0}.community-form select{width:100%}
+ .reply-thread{margin-left:0;padding-left:8px}.reader-post .small-action{min-height:44px}
+ .site-header #site-nav.open{max-height:65dvh;overflow-y:auto;overscroll-behavior:contain}
+ .reading-story{padding-inline:2px}.reading-story h2{font-size:1.55rem}
+}
+@media(min-width:1120px) and (max-width:1400px){.site-header #site-nav{gap:.55rem;font-size:.88rem}.site-header #site-nav>a{font-size:.84rem}}

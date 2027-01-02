@@ -1,3 +1,4 @@
+import {postingReader} from './account.js';
 import {scopeMode,pollChoices} from '../_shared/community-config.js';
 import {pollOpen} from '../../daily-config.js';
 import {publishedKind} from '../_shared/catalog-store.js';
@@ -76,7 +77,10 @@ export async function onRequest(ctx){
   if(p.action!=='post')return json({error:'Unknown action.'},400);
   const mode=await modeFor(env,p.scope);
   if(!mode)return json({error:'Unknown discussion.'},400);
-  const nickname=cleanText(p.nickname??'',40),body=cleanText(p.body,1800,12);
+  const reader=mode==='confession'?null:await postingReader(env,request);
+  if((reader?.id||null)!==(p.readerId??null))return json({error:'Your sign-in changed. Reload this page before posting.'},409);
+  const nickname=reader?'@'+reader.username:cleanText(p.nickname??'',40),body=cleanText(p.body,1800,12);
+  if(!reader&&nickname?.includes('@'))return json({error:'Sign in to use an @username.'},400);
   if(nickname===null||body===null)return json({error:'Use 12–1800 characters, a short nickname, and no links or contact information.'},400);
   if(typeof p.spoiler!=='boolean')return json({error:'Choose the spoiler setting.'},400);
   const overall=optionalRating(p.rating),spice=optionalRating(p.spice),emotion=optionalRating(p.emotion),appeal=optionalRating(p.appeal);
@@ -87,9 +91,10 @@ export async function onRequest(ctx){
   const parent=typeof p.scope==='string'&&p.scope.startsWith('reply:')?await parentFor(env,p.scope):null;
   if(p.scope.startsWith('reply:')&&!parent)return json({error:'Original comment no longer available.'},400);
   if(!await allowWrite(env,request))return json({error:'Too many submissions. Try again tomorrow.'},429);
+  const live=!!reader&&kind==='comment';
   const id=crypto.randomUUID();
-  await env.DB.prepare("INSERT INTO community_posts(id,scope,kind,nickname,body,spoiler,rating,spice,emotion,appeal,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,'pending',?)")
-   .bind(id,p.scope,kind,nickname||'Anonymous reader',body,(p.spoiler||parent?.spoiler)?1:0,overall,spice,emotion,appeal,new Date().toISOString()).run();
-  return json({success:true,message:'Submitted for moderation. It is not public yet.'},201);
+  await env.DB.prepare("INSERT INTO community_posts(id,scope,kind,nickname,body,spoiler,rating,spice,emotion,appeal,status,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)")
+   .bind(id,p.scope,kind,nickname||'Anonymous reader',body,(p.spoiler||parent?.spoiler)?1:0,overall,spice,emotion,appeal,live?'approved':'pending',new Date().toISOString()).run();
+  return json({success:true,live,id,message:live?'Published as '+nickname+'.':'Submitted for review. It is not public yet.'},201);
  }catch(error){console.error('Community request failed',error?.message);return json({enabled:false,error:'Community is temporarily unavailable.'},503);}
 }

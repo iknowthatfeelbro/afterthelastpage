@@ -71,6 +71,10 @@ async function rotatePassword(env,a,password,recover=false){
  if(!result||result.login_hash!==loginHash)return error('Account changed in another session. Sign in again.',409);
  return respond({...state(result),...(recoveryKey?{recoveryKey}:{})},200,setCookie(token));
 }
+export async function postingReader(env,req){
+ const reader=await auth(env,req);
+ return reader?{id:reader.id,username:reader.username}:null;
+}
 async function auth(env,req){
  const token=tokenOf(req);if(!token)return null;
  const tokenHash=await hash(env,'session',token);

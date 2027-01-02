@@ -175,6 +175,7 @@
     for(const [slug,title] of [['contributors','Contribute'],['valentines','Valentine’s gifts']]){
      if(!pick(slug)){const a=document.createElement('a');a.href='/'+slug;a.textContent=title;menu.prepend(a)}
     }
+    const creator=pick('contributors');if(creator)nav.insertBefore(creator,extra);
    }
   }
   const dock=document.querySelector('.mobile-dock');
